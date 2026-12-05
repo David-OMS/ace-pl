@@ -28,7 +28,9 @@ function ScoreCell(args: {
   const display = args.value === null ? "—" : String(args.value);
   return (
     <div className="flex flex-col items-center gap-0.5">
-      <p className={args.emphasize ? "font-display text-4xl" : "font-display text-2xl"}>{display}</p>
+      <p className={args.emphasize ? "font-display text-4xl" : "font-display text-2xl"}>
+        {display}
+      </p>
       <p className="text-[10px] font-bold tracking-wide text-muted uppercase">{args.label}</p>
     </div>
   );

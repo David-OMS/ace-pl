@@ -47,11 +47,12 @@ AGENTS.md
 .husky/
 commitlint.config.mjs
 mockups/
-docs/
+docs/*
+!docs/HANDOVER.md
 README.md
 DECISIONS.md
-scripts/
+scripts/*
+!scripts/generate-db-types.mjs
+!scripts/push-db.mjs
+!scripts/supabase-cli.mjs
 .env.example
-.github/pull_request_template.md
-tournament-claim-links.csv
-*.claim-links.csv

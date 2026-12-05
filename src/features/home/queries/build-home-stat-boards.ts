@@ -98,9 +98,7 @@ function buildTotals(input: {
         quantity: row.quantity,
       })),
     ),
-    countAssistsFromEvents(
-      scope.events.map((row) => ({ assistPlayerId: row.assist_player_id })),
-    ),
+    countAssistsFromEvents(scope.events.map((row) => ({ assistPlayerId: row.assist_player_id }))),
     cleanSheets,
   );
 }

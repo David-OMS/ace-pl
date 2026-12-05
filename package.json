@@ -18,7 +18,7 @@
     "format:check": "prettier --check .",
     "check": "npm run typecheck && npm run lint && npm run format:check",
     "db:types": "node --env-file=.env.local scripts/generate-db-types.mjs",
-    "db:push": "supabase db push --remote",
+    "db:push": "node --env-file=.env.local scripts/push-db.mjs",
     "db:new": "supabase migration new"
   },
   "dependencies": {

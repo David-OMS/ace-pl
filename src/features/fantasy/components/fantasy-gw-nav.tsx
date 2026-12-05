@@ -40,7 +40,7 @@ export function FantasyGwNav({
       >
         <Icon icon={ChevronLeft} size="md" />
       </NavArrow>
-      <p className="font-display text-lg uppercase tracking-wide">{current.label}</p>
+      <p className="font-display text-lg tracking-wide uppercase">{current.label}</p>
       <NavArrow
         label={fantasyCopy.nextGameweek}
         disabled={index >= options.length - 1}

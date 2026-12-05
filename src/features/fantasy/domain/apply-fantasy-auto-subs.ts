@@ -9,8 +9,8 @@ export type AutoSubPick = {
 };
 
 /**
- * Outfield starter who did not play → first bench outfielder who did (any outfield position).
- * GK never auto-subs.
+ * Blank starter (including GK) → next bench outfielder who played.
+ * Keeper blanks are filled first so the sub is not used up by an outfielder.
  */
 export function applyFantasyAutoSubs(
   picks: readonly AutoSubPick[],
@@ -24,11 +24,13 @@ export function applyFantasyAutoSubs(
 
   const inXi = new Set(starters.map((p) => p.playerId));
   const usedBench = new Set<string>();
+  const blanks = [
+    ...starters.filter((p) => p.position === "GK"),
+    ...starters.filter((p) => p.position !== "GK"),
+  ];
 
-  for (const starter of starters) {
-    if (starter.position === "GK") continue;
+  for (const starter of blanks) {
     if (playedIds.has(starter.playerId)) continue;
-
     const sub = bench.find(
       (b) => b.position !== "GK" && !usedBench.has(b.playerId) && playedIds.has(b.playerId),
     );

@@ -44,10 +44,7 @@ export function FantasyGwHeader(props: FantasyGwHeaderProps): React.JSX.Element 
         </p>
       ) : null}
       {props.showEditActions ? (
-        <EditActions
-          transferWindow={props.transferWindow}
-          freeTransfers={props.freeTransfers}
-        />
+        <EditActions transferWindow={props.transferWindow} freeTransfers={props.freeTransfers} />
       ) : null}
     </>
   );

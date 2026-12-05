@@ -92,9 +92,7 @@ export function FantasyTransfersScreen({
   const pickerOpen = Boolean(draft.activeEmpty || (draft.activeOut && draft.replacing));
 
   return (
-    <FantasyTheme
-      className={`flex flex-col gap-3 px-4 py-3 ${actionSheetOpen ? "pb-36" : "pb-8"}`}
-    >
+    <FantasyTheme className={`flex flex-col gap-3 px-4 py-3 ${actionSheetOpen ? "pb-36" : "pb-8"}`}>
       <header className="flex items-center gap-2">
         <SoftNavLink
           href={FANTASY_PATH}

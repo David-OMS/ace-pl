@@ -98,9 +98,7 @@ function buildCoreStats(scope: {
           quantity: row.quantity,
         })),
       ),
-      countAssistsFromEvents(
-        scope.events.map((row) => ({ assistPlayerId: row.assist_player_id })),
-      ),
+      countAssistsFromEvents(scope.events.map((row) => ({ assistPlayerId: row.assist_player_id }))),
       countCleanSheets(fixtureMeta, appearanceMeta),
     ),
     goalsConceded: countGoalsConceded(fixtureMeta, appearanceMeta),
