@@ -26,7 +26,7 @@ export async function getFantasyTeamById(teamId: string): Promise<PublicFantasyT
   const { data: pickRows, error: picksError } = await supabase
     .from("fantasy_picks")
     .select(
-      "player_id, slot, is_bench, is_captain, is_vice, players!inner(id, name, position, photo_path)",
+      "player_id, slot, is_bench, is_captain, is_vice, purchase_price, players!inner(id, name, position, photo_path)",
     )
     .eq("team_id", team.id)
     .order("slot");

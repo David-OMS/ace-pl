@@ -14,22 +14,20 @@ type SquadPick = {
   isVice: boolean;
 };
 
-export async function persistUnlimitedSquad(args: {
-  teamId: string;
-  formation: FantasyFormation;
-  budget: number;
+function resolveUnlimitedPicks(args: {
   squad: readonly SquadPick[];
   pool: readonly PickablePlayer[];
-}): Promise<"ok" | "save_failed" | "invalid_input"> {
-  const byId = new Map(args.pool.map((p) => [p.id, p]));
-  const resolved = args.squad.flatMap((pick) => {
+  purchasePriceById?: ReadonlyMap<string, number>;
+}) {
+  const byId = new Map(args.pool.map((player) => [player.id, player]));
+  return args.squad.flatMap((pick) => {
     const player = byId.get(pick.playerId);
     if (!player) return [];
     return [
       {
         playerId: pick.playerId,
         position: player.position,
-        price: player.price,
+        price: args.purchasePriceById?.get(pick.playerId) ?? player.price,
         slot: pick.slot,
         isBench: pick.isBench,
         isCaptain: pick.isCaptain,
@@ -38,6 +36,17 @@ export async function persistUnlimitedSquad(args: {
       },
     ];
   });
+}
+
+export async function persistUnlimitedSquad(args: {
+  teamId: string;
+  formation: FantasyFormation;
+  budget: number;
+  squad: readonly SquadPick[];
+  pool: readonly PickablePlayer[];
+  purchasePriceById?: ReadonlyMap<string, number>;
+}): Promise<"ok" | "save_failed" | "invalid_input"> {
+  const resolved = resolveUnlimitedPicks(args);
   if (resolved.length !== args.squad.length) return "invalid_input";
 
   const validated = validateSquad({
@@ -55,12 +64,22 @@ export async function persistUnlimitedSquad(args: {
   });
   if (!slotted) return "invalid_input";
 
-  return writeUnlimitedSquad({
-    teamId: args.teamId,
-    formation: args.formation,
-    bank: validated.value.bank,
-    slotted,
-  });
+  return writeUnlimitedSquad(
+    args.purchasePriceById
+      ? {
+          teamId: args.teamId,
+          formation: args.formation,
+          bank: validated.value.bank,
+          slotted,
+          purchasePriceById: args.purchasePriceById,
+        }
+      : {
+          teamId: args.teamId,
+          formation: args.formation,
+          bank: validated.value.bank,
+          slotted,
+        },
+  );
 }
 
 async function writeUnlimitedSquad(args: {
@@ -68,6 +87,7 @@ async function writeUnlimitedSquad(args: {
   formation: FantasyFormation;
   bank: number;
   slotted: NonNullable<ReturnType<typeof assignSlotsFromSquad>>;
+  purchasePriceById?: ReadonlyMap<string, number>;
 }): Promise<"ok" | "save_failed"> {
   const supabase = await createSupabaseServerClient();
   const { error: deleteError } = await supabase
@@ -87,7 +107,7 @@ async function writeUnlimitedSquad(args: {
       is_bench: pick.isBench,
       is_captain: pick.isCaptain,
       is_vice: pick.isVice,
-      purchase_price: pick.price,
+      purchase_price: args.purchasePriceById?.get(pick.playerId) ?? pick.price,
     })),
   );
   if (insertError) {

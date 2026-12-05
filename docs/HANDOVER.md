@@ -2,7 +2,6 @@
 
 Repo: `https://github.com/David-OMS/ace-pl.git`
 
-
 ---
 
 ## 1. Where Everything Lives
@@ -157,7 +156,6 @@ Edit `src/theme/street.css` (main app), `src/theme/retro.css` (fantasy), or `src
 
 ### Updating the frontend or app
 
-
 Pull the latest code, make the change, run the checks, commit it, and push:
 
 ```bash
@@ -176,7 +174,6 @@ git push -u origin HEAD
 
 You can push straight to `main` or open a pull request.
 After code reaches `main`, Vercel deploys it automatically.
-
 
 ---
 

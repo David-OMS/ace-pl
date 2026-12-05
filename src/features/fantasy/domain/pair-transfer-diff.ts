@@ -8,12 +8,12 @@ export function pairTransferDiff(
   const outs = previousPlayerIds.filter((id) => !next.has(id));
   const ins = nextPlayerIds.filter((id) => !previous.has(id));
   const pairs: { playerOutId: string; playerInId: string }[] = [];
-  const n = Math.min(outs.length, ins.length);
-  for (let i = 0; i < n; i += 1) {
+  const swapCount = Math.min(outs.length, ins.length);
+
+  for (let i = 0; i < swapCount; i += 1) {
     const outId = outs[i];
     const inId = ins[i];
-    if (!outId || !inId) continue;
-    pairs.push({ playerOutId: outId, playerInId: inId });
+    if (outId && inId) pairs.push({ playerOutId: outId, playerInId: inId });
   }
   return pairs;
 }

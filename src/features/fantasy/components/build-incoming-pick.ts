@@ -19,6 +19,7 @@ export function replacePickWithPlayer(
           photoUrl: player.photoUrl,
           rank: player.rank,
           price: player.price,
+          purchasePrice: player.price,
           clubTeamId: player.clubTeamId,
           clubName: player.clubName,
         }
@@ -42,6 +43,7 @@ export function addPickToEmptySlot(args: {
       photoUrl: args.player.photoUrl,
       rank: args.player.rank,
       price: args.player.price,
+      purchasePrice: args.player.price,
       clubTeamId: args.player.clubTeamId,
       clubName: args.player.clubName,
       slot: index >= 0 ? index : args.picks.length,

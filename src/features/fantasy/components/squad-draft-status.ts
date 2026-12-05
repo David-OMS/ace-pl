@@ -16,7 +16,7 @@ export function squadDraftStatus(args: {
     picks: args.picks.map((p) => ({
       playerId: p.playerId,
       position: p.position,
-      price: p.price,
+      price: p.purchasePrice,
       isBench: p.isBench,
       isCaptain: p.isCaptain,
       isVice: p.isVice,

@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- one hook owns one closely related transfer-draft workflow */
 "use client";
 
 import { useMemo, useState } from "react";
@@ -13,6 +14,7 @@ import { canSwapPitchPicks } from "../domain/can-swap-pitch-picks";
 import { listSwapTargets } from "../domain/list-swap-targets";
 import { isFantasyFormation } from "../domain/parse-formation";
 import { picksFingerprint } from "../domain/picks-fingerprint";
+import { sellPrice } from "../domain/sell-price";
 import { setPickRole } from "../domain/set-pick-role";
 import { swapPitchPicks } from "../domain/swap-pitch-picks";
 import type { FantasyPickView, MyFantasyTeam } from "../queries/get-my-fantasy-team";
@@ -21,6 +23,7 @@ import { applyDraftFormation } from "./apply-draft-formation";
 import { addPickToEmptySlot, replacePickWithPlayer } from "./build-incoming-pick";
 import { draftMarketSwaps } from "./draft-market-swaps";
 import type { SwapDraft } from "./swap-draft";
+import { purchaseSpent, removalRefund } from "./transfer-draft-accounting";
 
 export type { SwapDraft } from "./swap-draft";
 
@@ -75,6 +78,10 @@ export function useTransferDraft(args: {
   const [formationError, setFormationError] = useState<string | null>(null);
 
   const priceById = useMemo(() => new Map(pool.map((p) => [p.id, p.price])), [pool]);
+  const purchasePriceById = useMemo(
+    () => new Map(team.picks.map((p) => [p.playerId, p.purchasePrice])),
+    [team.picks],
+  );
   const nameById = useMemo(() => {
     const map = new Map<string, string>();
     for (const p of pool) map.set(p.id, p.name);
@@ -89,15 +96,37 @@ export function useTransferDraft(args: {
     isUnlimited,
     fallback: swaps,
   });
+  const replacementOutIds = new Set(pricedSwaps.map((swap) => swap.playerOutId));
+  const pureRemovalRefund = previousIds
+    .filter((id) => !picks.some((p) => p.playerId === id) && !replacementOutIds.has(id))
+    .reduce((refund, id) => {
+      const outgoing = team.picks.find((p) => p.playerId === id);
+      if (!outgoing) return refund;
+      return refund + sellPrice(outgoing.price);
+    }, 0);
   const preview = applyTransferBatch(
-    { bank: team.bank, freeTransfers: team.freeTransfers, isUnlimited },
-    pricedSwaps.map((s) => ({
-      outPrice: priceById.get(s.playerOutId) ?? 0,
-      inPrice: priceById.get(s.playerInId) ?? 0,
-    })),
+    { bank: team.bank + pureRemovalRefund, freeTransfers: team.freeTransfers, isUnlimited },
+    pricedSwaps.map((s) => {
+      const outgoing = team.picks.find((p) => p.playerId === s.playerOutId);
+      const outPrice = outgoing ? sellPrice(outgoing.price) : (priceById.get(s.playerOutId) ?? 0);
+      return {
+        outPrice,
+        inPrice: priceById.get(s.playerInId) ?? 0,
+      };
+    }),
   );
-  const spent = picks.reduce((sum, p) => sum + p.price, 0);
-  const bank = isUnlimited ? budget - spent : preview.ok ? preview.value.bank : team.bank;
+  const outgoingRefund = removalRefund({
+    previousIds,
+    remainingPicks: picks,
+    teamPicks: team.picks,
+  });
+  const draftPurchaseSpent = purchaseSpent({
+    picks,
+    purchasePriceById,
+  });
+  const purchaseBank = isUnlimited ? budget - draftPurchaseSpent : team.bank + outgoingRefund;
+  const replacementBank = preview.ok ? preview.value.bank : team.bank;
+  const bank = pricedSwaps.length > 0 ? replacementBank : purchaseBank;
 
   const ownedIds = useMemo(() => new Set(picks.map((p) => p.playerId)), [picks]);
   const positions = picks.map((p) => p.position);

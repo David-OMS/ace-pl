@@ -10,6 +10,7 @@ type PickRow = {
   is_bench: boolean;
   is_captain: boolean;
   is_vice: boolean;
+  purchase_price?: number | null;
   players: {
     id: string;
     name: string;
@@ -20,6 +21,16 @@ type PickRow = {
 
 type RankRow = { player_id: string; rank: FantasyRank; price: number };
 type ClubRow = { player_id: string; clubTeamId: string; clubName: string };
+
+function resolvePurchasePrice(
+  purchasePrice: number | null | undefined,
+  rankedPrice: number | undefined,
+): number {
+  if (purchasePrice !== null && purchasePrice !== undefined) {
+    return Number(purchasePrice);
+  }
+  return rankedPrice ?? FANTASY_PRICE_FLOOR;
+}
 
 export function mapFantasyPicks(
   pickRows: readonly PickRow[],
@@ -35,6 +46,7 @@ export function mapFantasyPicks(
     const player = row.players;
     const ranked = rankByPlayer.get(player.id);
     const club = clubByPlayer.get(player.id);
+    const purchasePrice = resolvePurchasePrice(row.purchase_price, ranked?.price);
     return {
       playerId: player.id,
       name: player.name,
@@ -42,6 +54,7 @@ export function mapFantasyPicks(
       photoUrl: playerPhotoUrl(player.photo_path),
       rank: ranked?.rank ?? "C",
       price: ranked?.price ?? FANTASY_PRICE_FLOOR,
+      purchasePrice,
       slot: row.slot,
       isBench: row.is_bench,
       isCaptain: row.is_captain,

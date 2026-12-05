@@ -18,6 +18,7 @@ import { loadTransferContext } from "./load-transfer-context";
 import { persistFantasyTransfers } from "./persist-fantasy-transfers";
 import { persistUnlimitedSquad } from "./persist-unlimited-squad";
 import { priceTransferSwaps } from "./price-transfer-swaps";
+import type { PickablePlayer } from "../queries/list-pickable-players";
 
 export type ApplyFantasyTransfersState = ActionResult<{ hit: number }> | null;
 
@@ -62,22 +63,16 @@ export async function applyFantasyTransfers(
   const marketSwaps = pairTransferDiff(previousIds, nextIds);
   const effectiveSwaps = marketSwaps.length > 0 ? marketSwaps : swaps;
   const budget = await loadTournamentBudget(context.data.team.tournament_id);
+  const previousPurchaseById = new Map(
+    context.data.picks.map((pick) => [pick.player_id, Number(pick.purchase_price)]),
+  );
   const squadCheck = validateSquad({
     formation,
     squadSize: FANTASY_SQUAD_SIZE,
     budget,
-    picks: squad.map((pick) => {
-      const player = context.data.pool.find((p) => p.id === pick.playerId);
-      return {
-        playerId: pick.playerId,
-        position: player?.position ?? "MID",
-        price: player?.price ?? 0,
-        isBench: pick.isBench,
-        isCaptain: pick.isCaptain,
-        isVice: pick.isVice,
-        clubTeamId: player?.clubTeamId ?? null,
-      };
-    }),
+    picks: squad.map((pick) =>
+      resolveDraftPickPrice(pick, context.data.pool, previousPurchaseById),
+    ),
   });
   if (!squadCheck.ok) return fail("invalid_input");
 
@@ -111,6 +106,7 @@ export async function applyFantasyTransfers(
   const batch = priceTransferSwaps({
     swaps: effectiveSwaps,
     pool: context.data.pool,
+    purchasePriceById: previousPurchaseById,
     bank: context.data.team.bank,
     freeTransfers: context.data.team.free_transfers,
     isUnlimited: false,
@@ -143,4 +139,21 @@ async function loadTournamentBudget(tournamentId: string): Promise<number> {
     .maybeSingle();
   if (error) throw error;
   return Number(data?.fantasy_budget ?? FANTASY_DEFAULT_BUDGET);
+}
+
+function resolveDraftPickPrice(
+  pick: { playerId: string; isBench: boolean; isCaptain: boolean; isVice: boolean },
+  pool: readonly PickablePlayer[],
+  purchasePriceById: ReadonlyMap<string, number>,
+) {
+  const player = pool.find((candidate) => candidate.id === pick.playerId);
+  return {
+    playerId: pick.playerId,
+    position: player?.position ?? "MID",
+    price: purchasePriceById.get(pick.playerId) ?? player?.price ?? 0,
+    isBench: pick.isBench,
+    isCaptain: pick.isCaptain,
+    isVice: pick.isVice,
+    clubTeamId: player?.clubTeamId ?? null,
+  };
 }

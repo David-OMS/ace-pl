@@ -1,4 +1,6 @@
 import { applyTransfer } from "../domain/apply-transfer";
+import { sellPrice } from "../domain/sell-price";
+
 import type { PickablePlayer } from "../queries/list-pickable-players";
 
 export type PricedSwap = {
@@ -22,6 +24,7 @@ export function priceTransferSwaps(args: {
   bank: number;
   freeTransfers: number;
   isUnlimited: boolean;
+  purchasePriceById?: ReadonlyMap<string, number>;
 }): PricedBatch | null {
   if (args.swaps.length === 0) {
     return {
@@ -39,7 +42,8 @@ export function priceTransferSwaps(args: {
   const priced: PricedSwap[] = [];
 
   for (const swap of args.swaps) {
-    const outPrice = priceById.get(swap.playerOutId);
+    const currentOutPrice = priceById.get(swap.playerOutId);
+    const outPrice = currentOutPrice === undefined ? undefined : sellPrice(currentOutPrice);
     const inPrice = priceById.get(swap.playerInId);
     if (outPrice === undefined || inPrice === undefined) return null;
 

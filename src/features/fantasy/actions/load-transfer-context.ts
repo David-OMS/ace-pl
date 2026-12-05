@@ -18,6 +18,7 @@ export type TransferContext = {
   picks: {
     player_id: string;
     slot: number;
+    purchase_price: number;
     is_bench: boolean;
     is_captain: boolean;
     is_vice: boolean;
@@ -44,7 +45,7 @@ export async function loadTransferContext(
 
   const { data: picks, error: picksError } = await supabase
     .from("fantasy_picks")
-    .select("player_id, slot, is_bench, is_captain, is_vice")
+    .select("player_id, slot, purchase_price, is_bench, is_captain, is_vice")
     .eq("team_id", teamId);
 
   if (picksError) throw picksError;
