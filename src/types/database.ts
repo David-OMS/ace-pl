@@ -291,6 +291,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"fixture_predictions": {
+                  Row: {
+                    "created_at": string,"fixture_id": string,"id": string,"pick": string,"voter_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"fixture_id": string,"id"?: string,"pick": string,"voter_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"fixture_id"?: string,"id"?: string,"pick"?: string,"voter_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fixture_predictions_fixture_id_fkey"
+      columns: ["fixture_id"]
+isOneToOne: false
+      referencedRelation: "fixtures"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"fixtures": {
                   Row: {
                     "away_team_id": string,"created_at": string,"game_day_id": string,"home_team_id": string,"id": string,"kickoff_time": string,"status": Database["public"]['Enums']["fixture_status"],"tournament_id": string,"updated_at": string,"walkover_winner_team_id": string | null
