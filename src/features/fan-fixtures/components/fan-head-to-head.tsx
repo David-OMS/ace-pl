@@ -1,10 +1,10 @@
 import { FormDots } from "@/features/standings";
-import { formatGameDay } from "@/lib/dates/format-game-day";
 import { Card } from "@/ui/card";
 import { TeamCrest } from "@/ui/team-crest";
 
 import { fanFixturesCopy } from "../copy";
 import type { HeadToHead } from "../queries/load-head-to-head";
+import { HeadToHeadMeeting } from "./head-to-head-meeting";
 
 type Side = { id: string; name: string; color: string };
 type FanHeadToHeadProps = { h2h: HeadToHead; home: Side; away: Side };
@@ -26,15 +26,7 @@ export function FanHeadToHead({ h2h, home, away }: FanHeadToHeadProps): React.JS
         ) : (
           <ul className="flex flex-col">
             {h2h.meetings.map((meeting) => (
-              <li
-                key={meeting.fixtureId}
-                className="flex items-center justify-between gap-2 border-b border-dashed border-line-soft py-2 text-sm last:border-b-0"
-              >
-                <span className="text-muted">{formatGameDay(meeting.playedOn)}</span>
-                <span className="font-display text-lg whitespace-nowrap">
-                  {meeting.aGoals} – {meeting.bGoals}
-                </span>
-              </li>
+              <HeadToHeadMeeting key={meeting.fixtureId} meeting={meeting} />
             ))}
           </ul>
         )}
