@@ -4,6 +4,7 @@ import { fantasyCopy } from "../copy";
 import type { FantasyGameweekView } from "../queries/get-fantasy-team-gameweek";
 import type { MyFantasyTeam } from "../queries/get-my-fantasy-team";
 import type { FantasyGameDayOption } from "../queries/list-fantasy-game-days";
+import type { NextGameweekFixtures } from "../domain/next-gameweek-fixtures";
 import type { GameDayPointsSummary } from "../queries/list-game-day-point-summaries";
 import type { FantasyLeaderboardRow } from "../queries/list-fantasy-leaderboard";
 import type { GameDayTopPlayer } from "../queries/list-game-day-top-players";
@@ -30,6 +31,7 @@ type FantasyTeamScreenProps = {
   topPlayers: readonly GameDayTopPlayer[];
   summaries: readonly GameDayPointsSummary[];
   transfers: readonly FantasyTransferLogRow[];
+  nextFixtures: NextGameweekFixtures | null;
   nowMs: number;
 };
 
@@ -57,6 +59,7 @@ export function FantasyTeamScreen(props: FantasyTeamScreenProps): React.JSX.Elem
         showEditActions
         showDeadline
         showTopPlayers
+        nextFixtures={props.nextFixtures}
         nowMs={props.nowMs}
       />
       <ButtonLink href={FANTASY_LEADERBOARD_PATH} variant="secondary" fullWidth>

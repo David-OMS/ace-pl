@@ -311,6 +311,42 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"fantasy_price_runs": {
+                  Row: {
+                    "changed_count": number,"game_day_id": string,"ran_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "changed_count"?: number,"game_day_id": string,"ran_at"?: string
+                  }
+                  Update: {
+                    "changed_count"?: number,"game_day_id"?: string,"ran_at"?: string
+                  }
+                  Relationships: []
+                },"fantasy_price_changes": {
+                  Row: {
+                    "created_at": string,"game_day_id": string,"id": string,"net_transfers": number,"new_price": number,"old_price": number,"player_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"game_day_id": string,"id"?: string,"net_transfers": number,"new_price": number,"old_price": number,"player_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"game_day_id"?: string,"id"?: string,"net_transfers"?: number,"new_price"?: number,"old_price"?: number,"player_id"?: string
+                  }
+                  Relationships: []
+},"push_subscriptions": {
+                  Row: {
+                    "auth": string,"created_at": string,"endpoint": string,"id": string,"last_reminded_for": string | null,"p256dh": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auth": string,"created_at"?: string,"endpoint": string,"id"?: string,"last_reminded_for"?: string | null,"p256dh": string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "auth"?: string,"created_at"?: string,"endpoint"?: string,"id"?: string,"last_reminded_for"?: string | null,"p256dh"?: string,"user_id"?: string | null
+                  }
+                  Relationships: []
                 },"fixtures": {
                   Row: {
                     "away_team_id": string,"created_at": string,"game_day_id": string,"home_team_id": string,"id": string,"kickoff_time": string,"status": Database["public"]['Enums']["fixture_status"],"tournament_id": string,"updated_at": string,"walkover_winner_team_id": string | null

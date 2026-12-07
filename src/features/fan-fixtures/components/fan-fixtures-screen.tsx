@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { fanFixturePath } from "@/features/fan";
 import type { FixtureListItem, TournamentFixtureBoard } from "@/features/fixtures";
+import type { PollState } from "@/features/predictions";
 import { Card } from "@/ui/card";
 
 import { fanFixturesCopy } from "../copy";
@@ -20,6 +21,8 @@ type FanFixturesScreenProps = {
   tournamentName: string;
   initialGameDayId: string | null;
   todayIso: string;
+  /** Prediction polls by fixture id (open, or closed with votes). */
+  polls: Readonly<Record<string, PollState>>;
 };
 
 export function FanFixturesScreen({
@@ -28,6 +31,7 @@ export function FanFixturesScreen({
   tournamentName,
   initialGameDayId,
   todayIso,
+  polls,
 }: FanFixturesScreenProps): React.JSX.Element {
   const defaultDayId = pickDefaultGameDayId(board.groups, todayIso);
   const [selectedId, setSelectedId] = useState(
@@ -53,12 +57,18 @@ export function FanFixturesScreen({
         <PostponedFixtures fixtures={board.undated} scores={scores} />
       ) : null}
       {selectedGroup ? (
-        <FanFixtureDaySection group={selectedGroup} scores={scores} />
+        <FanFixtureDaySection group={selectedGroup} scores={scores} polls={polls} />
       ) : (
         <p className="text-sm text-muted">{fanFixturesCopy.emptyDay}</p>
       )}
       {pastGroups.map((group) => (
-        <FanFixtureDaySection key={group.gameDay.id} group={group} scores={scores} pill="past" />
+        <FanFixtureDaySection
+          key={group.gameDay.id}
+          group={group}
+          scores={scores}
+          polls={polls}
+          pill="past"
+        />
       ))}
     </div>
   );

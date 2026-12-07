@@ -6,9 +6,11 @@ export type GameDayPointsSummary = {
   gameDayId: string;
   average: number;
   highest: number;
+  /** Team that scored `highest` (first one on ties). */
+  highestTeamId: string;
 };
 
-/** Average and highest fantasy team points per game day in a tournament. */
+/** Average and highest fantasy team points (and who scored it) per game day in a tournament. */
 export async function listGameDayPointSummaries(
   tournamentId: string,
 ): Promise<readonly GameDayPointsSummary[]> {
@@ -23,20 +25,25 @@ export async function listGameDayPointSummaries(
 
   const { data, error } = await supabase
     .from("fantasy_team_gameweeks")
-    .select("game_day_id, points")
+    .select("game_day_id, team_id, points")
     .in("team_id", teamIds);
   if (error) throw error;
 
-  const buckets = new Map<string, number[]>();
+  type Row = { team_id: string; points: number };
+  const buckets = new Map<string, Row[]>();
   for (const row of data ?? []) {
     const list = buckets.get(row.game_day_id) ?? [];
-    list.push(row.points);
+    list.push(row);
     buckets.set(row.game_day_id, list);
   }
 
-  return [...buckets.entries()].map(([gameDayId, points]) => ({
-    gameDayId,
-    average: Math.round(points.reduce((sum, n) => sum + n, 0) / points.length),
-    highest: Math.max(...points),
-  }));
+  return [...buckets.entries()].map(([gameDayId, rows]) => {
+    const top = rows.reduce((best, row) => (row.points > best.points ? row : best));
+    return {
+      gameDayId,
+      average: Math.round(rows.reduce((sum, row) => sum + row.points, 0) / rows.length),
+      highest: top.points,
+      highestTeamId: top.team_id,
+    };
+  });
 }

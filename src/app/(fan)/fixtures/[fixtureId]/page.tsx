@@ -7,6 +7,7 @@ import {
   getFanFixtureDetail,
   loadBorrowTeamNames,
 } from "@/features/fan-fixtures";
+import { PredictionCard } from "@/features/predictions/server";
 
 export const metadata: Metadata = { title: fanFixturesCopy.detailTitle };
 
@@ -22,5 +23,18 @@ export default async function FanFixtureDetailPage({
   );
   const borrowFrom = await loadBorrowTeamNames(detail.match.tournamentId, playerIds);
 
-  return <FanFixtureDetailScreen detail={detail} borrowFrom={borrowFrom} />;
+  const { match } = detail;
+  const poll = (
+    <PredictionCard
+      fixture={{
+        id: match.fixtureId,
+        homeTeamName: match.homeTeamName,
+        homeTeamColor: match.homeTeamColor,
+        awayTeamName: match.awayTeamName,
+        awayTeamColor: match.awayTeamColor,
+      }}
+    />
+  );
+
+  return <FanFixtureDetailScreen detail={detail} borrowFrom={borrowFrom} poll={poll} />;
 }

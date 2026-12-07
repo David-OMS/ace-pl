@@ -72,8 +72,11 @@ export const fantasyCopy = {
   totalPoints: "Total",
   averagePoints: "Average",
   highestPoints: "Highest",
+  viewHighestSquad: "View the highest-scoring squad this gameweek",
   gameweekPoints: "Points",
   gameweekLive: "Live",
+  nextFixturesTitle: (gameweek: number): string => `Gameweek ${gameweek} fixtures`,
+  fixturePostponed: "P-P",
   gameweekLiveHint:
     "Your current squad for the next deadline. Browse past gameweeks with the arrows.",
   prevGameweek: "Previous gameweek",

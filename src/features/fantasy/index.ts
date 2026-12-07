@@ -1,5 +1,6 @@
 export { createFantasyTeam } from "./actions/create-fantasy-team";
 export { applyFantasyTransfers } from "./actions/apply-fantasy-transfers";
+export { runAutomaticPriceChanges } from "./actions/run-automatic-price-changes";
 export { recalculateFantasyGameDay } from "./actions/recalculate-fantasy-game-day";
 export { recalculateFantasyGameweek } from "./actions/recalculate-fantasy-gameweek";
 export {
@@ -22,6 +23,7 @@ export { applyTransfer, applyTransferBatch } from "./domain/apply-transfer";
 export { calculatePriceChanges } from "./domain/calculate-price-changes";
 export { isWithinBudget, remainingBank } from "./domain/fantasy-budget";
 export { formatFantasyPrice } from "./domain/format-fantasy-price";
+export { gameweekDeadlineMs } from "./domain/gameweek-deadline-ms";
 export { parseFormation } from "./domain/parse-formation";
 export { sellPrice } from "./domain/sell-price";
 export { validateSquad } from "./domain/validate-squad";
@@ -36,6 +38,7 @@ export { listFantasyGameDays } from "./queries/list-fantasy-game-days";
 export { listGameDayPointSummaries } from "./queries/list-game-day-point-summaries";
 export { getFantasyTeamGameweek } from "./queries/get-fantasy-team-gameweek";
 export { listGameDayTopPlayers } from "./queries/list-game-day-top-players";
+export { loadNextGameweekFixtures } from "./queries/load-next-gameweek-fixtures";
 export { listTeamGameweeks } from "./queries/list-team-gameweeks";
 export { listMyFantasyTransfers } from "./queries/list-my-fantasy-transfers";
 export { listPickablePlayers } from "./queries/list-pickable-players";

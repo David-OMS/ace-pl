@@ -1,3 +1,5 @@
+import type { Route } from "next";
+
 import { ButtonLink } from "@/ui/button-link";
 
 import { fantasyCopy } from "../copy";
@@ -5,7 +7,7 @@ import { formatFantasyDeadline } from "../domain/format-fantasy-deadline";
 import type { FantasyGameDayOption } from "../queries/list-fantasy-game-days";
 import type { GameDayPointsSummary } from "../queries/list-game-day-point-summaries";
 import type { TransferWindowMode } from "../queries/get-transfer-window";
-import { FANTASY_TRANSFERS_PATH } from "../routes";
+import { FANTASY_TRANSFERS_PATH, fantasyTeamPath } from "../routes";
 import { FantasyGwNav, type FantasyGwNavOption } from "./fantasy-gw-nav";
 import { FantasyGwScoreStrip } from "./fantasy-gw-score-strip";
 
@@ -37,6 +39,7 @@ export function FantasyGwHeader(props: FantasyGwHeaderProps): React.JSX.Element 
         average={summary?.average ?? null}
         points={props.gwPoints}
         highest={summary?.highest ?? null}
+        highestHref={summary ? highestSquadHref(summary) : null}
       />
       {deadlineDay ? (
         <p className="text-center text-xs font-bold text-muted">
@@ -71,6 +74,10 @@ function EditActions(args: {
       {label}
     </ButtonLink>
   );
+}
+
+function highestSquadHref(summary: GameDayPointsSummary): Route {
+  return `${fantasyTeamPath(summary.highestTeamId)}?gw=${summary.gameDayId}` as Route;
 }
 
 function summaryFor(

@@ -6,7 +6,9 @@ import { PredictionPoll } from "./prediction-poll";
 export type PredictionFixture = {
   id: string;
   homeTeamName: string;
+  homeTeamColor: string;
   awayTeamName: string;
+  awayTeamColor: string;
 };
 
 type PredictionCardProps = { fixture: PredictionFixture };
@@ -26,6 +28,7 @@ export async function PredictionCard({
         initial={poll}
         homeName={fixture.homeTeamName}
         awayName={fixture.awayTeamName}
+        colors={{ home: fixture.homeTeamColor, draw: null, away: fixture.awayTeamColor }}
       />
     </section>
   );

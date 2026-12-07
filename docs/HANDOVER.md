@@ -34,7 +34,8 @@ SUPABASE_PROJECT_REF=<the 20-character project id>
 # Direct Postgres URL for CLI migrations and generated types.
 SUPABASE_DB_URL=postgresql://postgres.<project-ref>:<database-password>@<pooler-host>:5432/postgres
 
-# Leave empty unless the later notification features are enabled
+# Push notifications + cron (bell is hidden when the public key is empty)
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=
 VAPID_PRIVATE_KEY=
 VAPID_SUBJECT=
 CRON_SECRET=
@@ -197,4 +198,5 @@ ESLint (`eslint.config.mjs`) enforces these automatically:
 - **Player photos skip Vercel optimization:** upload already crops photos to 512×512 JPEGs in Supabase Storage, and `src/ui/player-avatar.tsx` uses a normal `<img>` tag so Vercel's free 5K/month image transform limit isn't exceeded. Do not change `PlayerAvatar` back to `next/image`.
 - **League table row links:** keep `SoftNavLink` inside table cells (`standing-row.tsx`), not an `absolute inset-0` overlay on `<tr>`, or clicks on the table/header can open the wrong team.
 - **Dates & times:** `created_at`/`updated_at` are UTC (`timestamptz`), while `game_days.played_on` and `fixtures.kickoff_time` are Nigeria (`Africa/Lagos`) dates/times. Use `src/lib/dates/` instead of browser timezone conversions.
-- **Not built yet:** automated Thursday post-deadline fantasy price changes (`calculate-price-changes.ts` has rule logic only; prices are changed manually in Admin → Players → Prices for now).
+- **Automated price changes:** Vercel Cron calls `/api/cron/fantasy-prices` every Thursday 23:30 UTC (00:30 Lagos, just after the deadline). It prices the gameweek whose deadline just passed, once (`fantasy_price_runs`), using that week's net transfers and the rules in `src/config/fantasy.ts`; every change is logged in `fantasy_price_changes`. Admin → Players → Prices still works for manual edits.
+- **Deadline push reminders:** the bell in the fan header subscribes a browser (`push_subscriptions`). Vercel Cron calls `/api/cron/fantasy-deadline` on Thursday 09:00 UTC (10:00 Lagos) and each browser gets one reminder per gameweek. Needs `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` and `CRON_SECRET` in Vercel (generate keys with `npx web-push generate-vapid-keys`). Both cron routes reject requests without `Authorization: Bearer <CRON_SECRET>`.
