@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Route } from "next";
 import { notFound, redirect } from "next/navigation";
 
 import { getCurrentUser } from "@/features/auth";
@@ -34,7 +34,8 @@ export default async function FantasyPublicTeamPage({
   if (!team) notFound();
 
   const user = await getCurrentUser();
-  if (user?.id === team.userId) redirect(FANTASY_PATH);
+  // Own squad: open it on the same gameweek (e.g. from the "Highest" link).
+  if (user?.id === team.userId) redirect(gw ? (`${FANTASY_PATH}?gw=${gw}` as Route) : FANTASY_PATH);
 
   const [gameDays, gameweeks, summaries] = await Promise.all([
     listFantasyGameDays(team.tournamentId),

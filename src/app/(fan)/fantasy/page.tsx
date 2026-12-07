@@ -14,6 +14,7 @@ import {
   listGameDayTopPlayers,
   listMyFantasyTransfers,
   listTeamGameweeks,
+  loadNextGameweekFixtures,
 } from "@/features/fantasy";
 import { resolveFanTournament } from "@/features/home";
 
@@ -37,12 +38,13 @@ export default async function FantasyPage({
   if (!user) return emptyCta("signed_out");
   if (!tournament) return emptyCta("no_tournament");
 
-  const [team, leaderboard, transferWindow, gameDays, summaries] = await Promise.all([
+  const [team, leaderboard, transferWindow, gameDays, summaries, nextFixtures] = await Promise.all([
     getMyFantasyTeam({ tournamentId: tournament.id, userId: user.id }),
     listFantasyLeaderboard(tournament.id),
     getTransferWindow(tournament.id),
     listFantasyGameDays(tournament.id),
     listGameDayPointSummaries(tournament.id),
+    loadNextGameweekFixtures(tournament.id),
   ]);
   if (!team) return emptyCta("no_team");
 
@@ -67,6 +69,7 @@ export default async function FantasyPage({
       topPlayers={topPlayers}
       summaries={summaries}
       transfers={transfers}
+      nextFixtures={nextFixtures}
       nowMs={nowMs}
     />
   );

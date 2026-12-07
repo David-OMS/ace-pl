@@ -1,6 +1,7 @@
 import type { Route } from "next";
 
 import { fanFixturePath } from "@/features/fan";
+import type { PollState } from "@/features/predictions";
 import { Card } from "@/ui/card";
 
 import { fanFixturesCopy } from "../copy";
@@ -16,6 +17,7 @@ type FanFixtureDaySectionProps = {
   scores: Record<string, FixtureListScore>;
   fixtureHref?: (fixtureId: string) => Route;
   pill?: "upcoming" | "past";
+  polls?: Readonly<Record<string, PollState>>;
 };
 
 export function FanFixtureDaySection({
@@ -23,6 +25,7 @@ export function FanFixtureDaySection({
   scores,
   fixtureHref = fanFixturePath,
   pill,
+  polls = {},
 }: FanFixtureDaySectionProps): React.JSX.Element {
   const resolvedPill = pill ?? (selectedDayHasOpenFixtures(group) ? "upcoming" : "past");
 
@@ -50,6 +53,7 @@ export function FanFixtureDaySection({
               fixture={fixture}
               href={fixtureHref(fixture.id)}
               score={scores[fixture.id] ?? null}
+              poll={polls[fixture.id] ?? null}
             />
           ))
         )}

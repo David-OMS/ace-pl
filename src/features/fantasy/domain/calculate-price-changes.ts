@@ -1,21 +1,21 @@
 export type PriceSnapshot = {
   playerId: string;
   price: number;
-  /** Fantasy teams currently owning the player. */
-  ownership: number;
-  /** Transfers in − transfers out since the last evaluation. */
-  netTransfers: number;
+  /** Managers who transferred this player in during the window. */
+  transfersIn: number;
+  /** Managers who transferred this player out during the window. */
+  transfersOut: number;
 };
 
 export type PriceChangeRules = {
-  activeTeams: number;
   floor: number;
   ceiling: number;
   step: number;
+  /** One step up per this many transfers in. */
+  inPerRise: number;
+  /** One step down per this many transfers out. */
+  outPerFall: number;
   maxStepsPerGw: number;
-  riseTeamShare: number;
-  fallOwnershipShare: number;
-  minThreshold: number;
 };
 
 export type PriceChange = {
@@ -23,64 +23,48 @@ export type PriceChange = {
   oldPrice: number;
   newPrice: number;
   delta: number;
+  transfersIn: number;
+  transfersOut: number;
 };
-
-function riseThreshold(rules: PriceChangeRules): number {
-  return Math.max(rules.minThreshold, Math.ceil(rules.activeTeams * rules.riseTeamShare));
-}
-
-function fallThreshold(ownership: number, rules: PriceChangeRules): number {
-  return Math.max(rules.minThreshold, Math.ceil(ownership * rules.fallOwnershipShare));
-}
 
 function clampPrice(price: number, rules: PriceChangeRules): number {
   const stepped = Math.round(price / rules.step) * rules.step;
   return Math.min(rules.ceiling, Math.max(rules.floor, Number(stepped.toFixed(1))));
 }
 
-function stepsFromNet(net: number, threshold: number, maxSteps: number): number {
-  if (threshold <= 0 || net < threshold) return 0;
-  return Math.min(maxSteps, Math.floor(net / threshold));
+/** Net steps for one player: rises from transfers in minus falls from transfers out, capped. */
+export function priceSteps(
+  player: Pick<PriceSnapshot, "transfersIn" | "transfersOut">,
+  rules: PriceChangeRules,
+): number {
+  const rises = Math.floor(player.transfersIn / rules.inPerRise);
+  const falls = Math.floor(player.transfersOut / rules.outPerFall);
+  const steps = rises - falls;
+  return Math.max(-rules.maxStepsPerGw, Math.min(rules.maxStepsPerGw, steps));
 }
 
-/** One gameweek evaluation: ownership-driven rises/falls (ACE PL rules). */
+/** Projected price after applying this window's transfers (no change → same price). */
+export function projectPrice(player: PriceSnapshot, rules: PriceChangeRules): number {
+  return clampPrice(player.price + priceSteps(player, rules) * rules.step, rules);
+}
+
+/** One gameweek evaluation (ACE PL rule: +0.1m per 7 in, −0.1m per 5 out). */
 export function calculatePriceChanges(
   players: readonly PriceSnapshot[],
   rules: PriceChangeRules,
 ): PriceChange[] {
-  const riseT = riseThreshold(rules);
   const out: PriceChange[] = [];
-
   for (const player of players) {
-    let steps = 0;
-    if (player.netTransfers > 0) {
-      steps = stepsFromNet(player.netTransfers, riseT, rules.maxStepsPerGw);
-    } else if (player.netTransfers < 0) {
-      const fallT = fallThreshold(player.ownership, rules);
-      steps = -stepsFromNet(-player.netTransfers, fallT, rules.maxStepsPerGw);
-    }
-    if (steps === 0) continue;
-
-    const oldPrice = player.price;
-    const newPrice = clampPrice(oldPrice + steps * rules.step, rules);
-    if (newPrice === oldPrice) continue;
+    const newPrice = projectPrice(player, rules);
+    if (newPrice === player.price) continue;
     out.push({
       playerId: player.playerId,
-      oldPrice,
+      oldPrice: player.price,
       newPrice,
-      delta: Number((newPrice - oldPrice).toFixed(1)),
+      delta: Number((newPrice - player.price).toFixed(1)),
+      transfersIn: player.transfersIn,
+      transfersOut: player.transfersOut,
     });
   }
-
   return out;
-}
-
-export function priceChangeThresholds(rules: PriceChangeRules): {
-  rise: number;
-  fallForOwnership: (ownership: number) => number;
-} {
-  return {
-    rise: riseThreshold(rules),
-    fallForOwnership: (ownership) => fallThreshold(ownership, rules),
-  };
 }

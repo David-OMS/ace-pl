@@ -32,3 +32,14 @@
   --shadow-offset: 4px 4px 0 var(--ace-offset-shadow);
   --shadow-offset-sm: 3px 3px 0 var(--ace-offset-shadow);
 }
+
+/* Poll result bars grow in once the viewer has voted. */
+@theme {
+  --animate-poll-grow: poll-grow 0.7s ease-out both;
+
+  @keyframes poll-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}

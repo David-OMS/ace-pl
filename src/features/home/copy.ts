@@ -7,14 +7,29 @@ export const homeCopy = {
   nextUp: (label: string, matchCount: number): string =>
     `Next up: ${label} · ${matchCount} match${matchCount === 1 ? "" : "es"}`,
   nextUpIdle: "No upcoming game day yet.",
+  heroEyebrow: (gameweek: string): string => `Current tournament · Gameweek ${gameweek}`,
+  heroIdle: "Current tournament",
+  seasonProgress: (current: number, total: number): string =>
+    `Season progress: gameweek ${current} of ${total}`,
+  fantasyDeadline: (label: string): string => `Fantasy ${label.replace("Deadline", "deadline")}`,
+  editSquad: "Edit my squad",
+  countdown: {
+    days: "Days",
+    hours: "Hrs",
+    minutes: "Min",
+    seconds: "Sec",
+    aria: "Time left until the fantasy deadline",
+  },
   stats: {
     played: "Played",
     goals: "Goals",
+    goalsPerGame: "Goals / game",
   },
   form: "Form",
   table: "Table",
   fullTable: "Full table →",
   nextFixtures: "Next fixtures",
+  whoWillWin: "Who will win?",
   allFixtures: "All →",
   noFixtures: "No upcoming fixtures.",
   rotating: {

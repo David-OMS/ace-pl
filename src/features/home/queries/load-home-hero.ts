@@ -1,5 +1,6 @@
 import "server-only";
 
+import { formatFantasyDeadline, gameweekDeadlineMs } from "@/features/fantasy";
 import { formatGameDay } from "@/lib/dates/format-game-day";
 import { fanPublicCache } from "@/lib/cache/fan-public-cache";
 import { createPublicSupabaseClient } from "@/lib/supabase/public-client";
@@ -9,6 +10,12 @@ import type { FanTournament } from "./resolve-fan-tournament";
 export type HomeHero = {
   tournamentName: string;
   gameweekLabel: string | null;
+  currentGameweek: number;
+  totalGameweeks: number;
+  /** Fantasy deadline (epoch ms) for the next game day; null when none is scheduled. */
+  deadlineMs: number | null;
+  /** e.g. "Deadline · Thu 10 Dec, 23:59". */
+  deadlineLabel: string | null;
   nextUpLabel: string | null;
   nextMatchCount: number;
   played: number;
@@ -46,10 +53,24 @@ async function readHomeHero(tournament: FanTournament): Promise<HomeHero> {
   return {
     tournamentName: tournament.name,
     gameweekLabel: days.length > 0 ? `${gw.currentGw} of ${days.length}` : null,
+    currentGameweek: gw.currentGw,
+    totalGameweeks: days.length,
+    ...deadlineFor(gw.nextDay && gw.nextMatchCount > 0 ? gw.nextDay.played_on : null),
     nextUpLabel: gw.nextDay ? formatGameDay(gw.nextDay.played_on) : null,
     nextMatchCount: gw.nextMatchCount,
     played: countFinished(allFixtures),
     goals: (events.data ?? []).reduce((sum, e) => sum + e.quantity, 0),
+  };
+}
+
+function deadlineFor(playedOn: string | null): {
+  deadlineMs: number | null;
+  deadlineLabel: string | null;
+} {
+  if (!playedOn) return { deadlineMs: null, deadlineLabel: null };
+  return {
+    deadlineMs: gameweekDeadlineMs(playedOn),
+    deadlineLabel: formatFantasyDeadline(playedOn),
   };
 }
 

@@ -1,6 +1,7 @@
 import type { Route } from "next";
 
 import type { FixtureStatus } from "@/config/fixture-status";
+import { PredictionPoll, type PollState } from "@/features/predictions";
 import { formatKickoffTime } from "@/lib/dates/format-kickoff-time";
 import { FixturePairRow } from "@/ui/fixture-pair-row";
 
@@ -22,9 +23,16 @@ type FanFixtureRowProps = {
   fixture: FanFixtureRowData;
   href: Route;
   score: FixtureListScore | null;
+  /** Shown under the row: vote buttons, then live results once voted. */
+  poll?: PollState | null;
 };
 
-export function FanFixtureRow({ fixture, href, score }: FanFixtureRowProps): React.JSX.Element {
+export function FanFixtureRow({
+  fixture,
+  href,
+  score,
+  poll = null,
+}: FanFixtureRowProps): React.JSX.Element {
   return (
     <FixturePairRow
       href={href}
@@ -38,6 +46,17 @@ export function FanFixtureRow({ fixture, href, score }: FanFixtureRowProps): Rea
           <span className="text-[9px] font-bold tracking-wide text-muted uppercase">
             {fanFixturesCopy.statuses.walkover}
           </span>
+        ) : undefined
+      }
+      below={
+        poll ? (
+          <PredictionPoll
+            variant="inline"
+            initial={poll}
+            homeName={fixture.homeTeamName}
+            awayName={fixture.awayTeamName}
+            colors={{ home: fixture.homeTeamColor, draw: null, away: fixture.awayTeamColor }}
+          />
         ) : undefined
       }
     />

@@ -46,7 +46,9 @@ export function FantasyPitchSlot({
         ) : null}
       </div>
       <p className={`w-full truncate text-center text-[10px] font-bold ${nameClass}`}>{name}</p>
-      {meta ? <p className={`text-[10px] font-bold ${metaClass}`}>{meta}</p> : null}
+      {meta ? (
+        <p className={`w-full truncate text-center text-[10px] font-bold ${metaClass}`}>{meta}</p>
+      ) : null}
     </>
   );
 

@@ -11,13 +11,16 @@ import {
 import type { FantasyPickView } from "../queries/get-my-fantasy-team";
 import type { FantasyGameweekView } from "../queries/get-fantasy-team-gameweek";
 import type { FantasyGameDayOption } from "../queries/list-fantasy-game-days";
+import type { NextGameweekFixtures } from "../domain/next-gameweek-fixtures";
 import type { GameDayPointsSummary } from "../queries/list-game-day-point-summaries";
 import type { GameDayTopPlayer } from "../queries/list-game-day-top-players";
 import type { TransferWindowMode } from "../queries/get-transfer-window";
+import { buildLiveOpponentMeta } from "./build-live-opponent-meta";
 import type { PitchPickMeta } from "./build-pitch-points-meta";
 import { FantasyGwHeader } from "./fantasy-gw-header";
 import type { FantasyGwNavOption } from "./fantasy-gw-nav";
 import { FantasyGwTopPlayers } from "./fantasy-gw-top-players";
+import { FantasyNextFixtures } from "./fantasy-next-fixtures";
 import { FantasyPitchView } from "./fantasy-pitch-view";
 import { ScoutingLockedCard } from "./scouting-locked-card";
 import { useFantasyGwBrowse } from "./use-fantasy-gw-browse";
@@ -36,6 +39,8 @@ type FantasyGwPanelProps = {
   showDeadline?: boolean;
   showTopPlayers?: boolean;
   hideLive?: boolean;
+  /** Live tab: next gameweek's fixtures (opponent under each player + fixture list). */
+  nextFixtures?: NextGameweekFixtures | null;
   /** Server clock — used to hide future gameweeks. */
   nowMs: number;
 };
@@ -53,6 +58,7 @@ export function FantasyGwPanel(props: FantasyGwPanelProps): React.JSX.Element {
     ...(props.showTopPlayers !== undefined ? { showTopPlayers: props.showTopPlayers } : {}),
     ...(props.hideLive !== undefined ? { hideLive: props.hideLive } : {}),
   });
+  const next = liveNextFixtures(props, browse.selectedId);
   const canEdit =
     Boolean(props.showEditActions) &&
     (browse.selectedId === null || browse.selectedId === currentGwId);
@@ -76,7 +82,8 @@ export function FantasyGwPanel(props: FantasyGwPanelProps): React.JSX.Element {
         locked={isLockedGw(props.gameweeks, browse.selectedId)}
         formation={browse.formation}
         picks={browse.picks}
-        meta={browse.meta}
+        meta={next ? buildLiveOpponentMeta(browse.picks, next) : browse.meta}
+        next={next}
         showTop={browse.showTop}
         topPending={browse.topPending}
         selectedId={browse.selectedId}
@@ -84,6 +91,15 @@ export function FantasyGwPanel(props: FantasyGwPanelProps): React.JSX.Element {
       />
     </>
   );
+}
+
+/** Next fixtures only apply to the Live tab (own squad, no gameweek selected). */
+function liveNextFixtures(
+  props: FantasyGwPanelProps,
+  selectedId: string | null,
+): NextGameweekFixtures | null {
+  if (props.hideLive || selectedId !== null) return null;
+  return props.nextFixtures ?? null;
 }
 
 function GwBody(args: {
@@ -96,6 +112,7 @@ function GwBody(args: {
   topPending: boolean;
   selectedId: string | null;
   topPlayers: readonly GameDayTopPlayer[];
+  next: NextGameweekFixtures | null;
 }): React.JSX.Element {
   if (args.hideLive && !args.locked) return <ScoutingLockedCard />;
   return (
@@ -105,6 +122,7 @@ function GwBody(args: {
         picks={args.picks}
         {...(args.meta ? { metaByPlayerId: args.meta } : {})}
       />
+      {args.next ? <FantasyNextFixtures next={args.next} /> : null}
       <TopPlayersBlock
         show={args.showTop}
         pending={args.topPending}

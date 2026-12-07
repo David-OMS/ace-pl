@@ -12,6 +12,8 @@ type FixturePairRowProps = {
   centreSub?: React.ReactNode;
   href?: Route;
   trailing?: React.ReactNode;
+  /** Extra content under the row, inside the same divider (e.g. a prediction poll). */
+  below?: React.ReactNode;
 };
 
 /** Shared match row: home | centre | away — fan + admin. */
@@ -24,6 +26,7 @@ export function FixturePairRow({
   centreSub,
   href,
   trailing,
+  below,
 }: FixturePairRowProps): React.JSX.Element {
   const body = (
     <>
@@ -42,8 +45,8 @@ export function FixturePairRow({
     </>
   );
 
-  return (
-    <div className="flex items-center gap-2 border-b border-dashed border-line py-3 first:pt-0 last:border-b-0">
+  const content = (
+    <>
       {href ? (
         <SoftNavLink href={href} className="flex min-w-0 flex-1 items-center gap-2.5">
           {body}
@@ -52,6 +55,15 @@ export function FixturePairRow({
         <div className="flex min-w-0 flex-1 items-center gap-2.5">{body}</div>
       )}
       {trailing}
+    </>
+  );
+
+  const divider = "border-b border-dashed border-line first:pt-0 last:border-b-0";
+  if (!below) return <div className={`flex items-center gap-2 py-3 ${divider}`}>{content}</div>;
+  return (
+    <div className={`py-3 ${divider}`}>
+      <div className="flex items-center gap-2 pb-3">{content}</div>
+      {below}
     </div>
   );
 }
