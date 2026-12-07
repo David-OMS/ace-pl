@@ -15,7 +15,7 @@ import type { HomeTableRow } from "../queries/get-home-snapshot";
 type HomeCompactTableProps = { rows: readonly HomeTableRow[] };
 
 const ROW_GRID =
-  "grid grid-cols-[1.25rem_minmax(0,1fr)_1.5rem_2rem_2rem_3.5rem] items-center gap-1 px-3";
+  "grid grid-cols-[1.25rem_minmax(0,1fr)_1.5rem_2rem_2rem_5.75rem] items-center gap-1 px-3";
 
 export function HomeCompactTable({ rows }: HomeCompactTableProps): React.JSX.Element | null {
   if (rows.length === 0) return null;
@@ -46,7 +46,7 @@ function TableHeader(): React.JSX.Element {
   return (
     <SoftNavLink
       href={FAN_LEAGUE_PATH}
-      className={`${ROW_GRID} border-b border-line-soft py-2 text-[10px] font-extrabold tracking-wide text-muted uppercase`}
+      className={`${ROW_GRID} border-b-2 border-l-[6px] border-b-line border-l-transparent py-2 text-[10px] font-extrabold tracking-wide text-muted uppercase`}
     >
       <span>{standingsCopy.columns.pos}</span>
       <span>{standingsCopy.columns.team}</span>
@@ -60,9 +60,12 @@ function TableHeader(): React.JSX.Element {
 
 function CompactRow({ row }: { row: HomeTableRow }): React.JSX.Element {
   return (
-    <li className="border-b border-line-soft last:border-b-0">
+    <li
+      className={`border-b border-l-[6px] border-b-line-soft last:border-b-0 ${row.position === 1 ? "bg-accent/35" : ""}`}
+      style={{ borderLeftColor: row.teamColor }}
+    >
       <SoftNavLink href={standingsTeamPath(row.teamId)} className={`${ROW_GRID} py-2.5`}>
-        <span className="text-sm font-bold text-muted">{row.position}</span>
+        <span className="text-sm font-bold">{row.position}</span>
         <span className="flex min-w-0 items-center gap-2">
           <TeamCrest name={row.teamName} color={row.teamColor} />
           <span className="truncate text-sm font-bold">{row.teamName}</span>
@@ -71,7 +74,7 @@ function CompactRow({ row }: { row: HomeTableRow }): React.JSX.Element {
         <span className="text-center text-sm font-bold">
           {formatGoalDifference(row.goalDifference)}
         </span>
-        <span className="text-center font-display text-lg">{row.points}</span>
+        <span className="text-center font-display text-xl">{row.points}</span>
         <span className="flex justify-end">
           <FormDots results={row.form} teamId={row.teamId} />
         </span>

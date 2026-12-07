@@ -12,12 +12,18 @@ type FanFixtureDetailScreenProps = {
   borrowFrom: ReadonlyMap<string, string>;
   /** Prediction poll card, rendered by the page (per-browser, uncached). */
   poll?: React.ReactNode;
+  /** Fans' player-of-the-match vote (finished matches only). */
+  motm?: React.ReactNode;
+  /** Head-to-head and form block. */
+  headToHead?: React.ReactNode;
 };
 
 export function FanFixtureDetailScreen({
   detail,
   borrowFrom,
   poll,
+  motm,
+  headToHead,
 }: FanFixtureDetailScreenProps): React.JSX.Element {
   const { match, mode, showScore } = detail;
   return (
@@ -28,6 +34,8 @@ export function FanFixtureDetailScreen({
       />
       <MatchScoreHeader match={match} showLockedNote={false} showScore={showScore} />
       {poll}
+      {motm}
+      {headToHead}
       <FanReadonlyLineups match={match} borrowFrom={borrowFrom} mode={mode} />
       <FanReadonlyEvents match={match} borrowFrom={borrowFrom} />
     </div>

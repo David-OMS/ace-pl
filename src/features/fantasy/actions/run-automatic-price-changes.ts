@@ -2,22 +2,14 @@ import "server-only";
 
 import { revalidatePath } from "next/cache";
 
-import {
-  FANTASY_PRICE_CEILING,
-  FANTASY_PRICE_FALL_OWNERSHIP_SHARE,
-  FANTASY_PRICE_FLOOR,
-  FANTASY_PRICE_MAX_STEPS_PER_GW,
-  FANTASY_PRICE_MIN_THRESHOLD,
-  FANTASY_PRICE_RISE_TEAM_SHARE,
-  FANTASY_PRICE_STEP,
-} from "@/config/fantasy";
 import { rankFromPrice } from "@/config/fantasy-ranks";
+import { FANTASY_PRICE_RULES } from "@/config/fantasy-price-rules";
 import { logger } from "@/lib/logger";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin-client";
 
 import { calculatePriceChanges, type PriceChange } from "../domain/calculate-price-changes";
 import { gameweekDeadlineMs } from "../domain/gameweek-deadline-ms";
-import { netTransfersByPlayer, pickPriceChangeWindow } from "../domain/pick-price-change-window";
+import { pickPriceChangeWindow } from "../domain/pick-price-change-window";
 import { loadPriceInputs } from "./load-price-inputs";
 
 export type PriceRunResult =
@@ -57,34 +49,12 @@ export async function runAutomaticPriceChanges(
   }
 
   const inputs = await loadPriceInputs(tournamentId, window);
-  const net = netTransfersByPlayer(inputs.transfers);
-  const changes = calculatePriceChanges(
-    inputs.prices.map((row) => ({
-      playerId: row.playerId,
-      price: row.price,
-      ownership: inputs.ownership.get(row.playerId) ?? 0,
-      netTransfers: net.get(row.playerId) ?? 0,
-    })),
-    {
-      activeTeams: inputs.activeTeams,
-      floor: FANTASY_PRICE_FLOOR,
-      ceiling: FANTASY_PRICE_CEILING,
-      step: FANTASY_PRICE_STEP,
-      maxStepsPerGw: FANTASY_PRICE_MAX_STEPS_PER_GW,
-      riseTeamShare: FANTASY_PRICE_RISE_TEAM_SHARE,
-      fallOwnershipShare: FANTASY_PRICE_FALL_OWNERSHIP_SHARE,
-      minThreshold: FANTASY_PRICE_MIN_THRESHOLD,
-    },
-  );
-  await applyChanges(window.gameDayId, changes, net);
+  const changes = calculatePriceChanges(inputs.players, FANTASY_PRICE_RULES);
+  await applyChanges(window.gameDayId, changes);
   return { status: "done", gameDayId: window.gameDayId, changes };
 }
 
-async function applyChanges(
-  gameDayId: string,
-  changes: readonly PriceChange[],
-  net: ReadonlyMap<string, number>,
-): Promise<void> {
+async function applyChanges(gameDayId: string, changes: readonly PriceChange[]): Promise<void> {
   const supabase = createSupabaseAdminClient();
   for (const change of changes) {
     const { error } = await supabase
@@ -100,7 +70,9 @@ async function applyChanges(
       game_day_id: gameDayId,
       old_price: change.oldPrice,
       new_price: change.newPrice,
-      net_transfers: net.get(change.playerId) ?? 0,
+      net_transfers: change.transfersIn - change.transfersOut,
+      transfers_in: change.transfersIn,
+      transfers_out: change.transfersOut,
     });
     if (log.error) logger.error("auto_price_log_failed", { error: log.error });
   }

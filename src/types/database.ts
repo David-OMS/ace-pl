@@ -291,7 +291,19 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"fixture_predictions": {
+                },"fixture_motm_votes": {
+                  Row: {
+                    "created_at": string,"fixture_id": string,"id": string,"player_id": string,"voter_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"fixture_id": string,"id"?: string,"player_id": string,"voter_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"fixture_id"?: string,"id"?: string,"player_id"?: string,"voter_id"?: string
+                  }
+                  Relationships: []
+},"fixture_predictions": {
                   Row: {
                     "created_at": string,"fixture_id": string,"id": string,"pick": string,"voter_id": string
                   }
@@ -325,14 +337,14 @@ isOneToOne: false
                   Relationships: []
                 },"fantasy_price_changes": {
                   Row: {
-                    "created_at": string,"game_day_id": string,"id": string,"net_transfers": number,"new_price": number,"old_price": number,"player_id": string
+                    "created_at": string,"game_day_id": string,"id": string,"net_transfers": number,"new_price": number,"old_price": number,"player_id": string,"transfers_in": number,"transfers_out": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"game_day_id": string,"id"?: string,"net_transfers": number,"new_price": number,"old_price": number,"player_id": string
+                    "created_at"?: string,"game_day_id": string,"id"?: string,"net_transfers": number,"new_price": number,"old_price": number,"player_id": string,"transfers_in"?: number,"transfers_out"?: number
                   }
                   Update: {
-                    "created_at"?: string,"game_day_id"?: string,"id"?: string,"net_transfers"?: number,"new_price"?: number,"old_price"?: number,"player_id"?: string
+                    "created_at"?: string,"game_day_id"?: string,"id"?: string,"net_transfers"?: number,"new_price"?: number,"old_price"?: number,"player_id"?: string,"transfers_in"?: number,"transfers_out"?: number
                   }
                   Relationships: []
 },"push_subscriptions": {

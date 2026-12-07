@@ -10,5 +10,7 @@ export default async function HomePage(): Promise<React.JSX.Element> {
     snapshot.nextFixtures.map((fixture) => fixture.id),
     await readVoterId(),
   );
-  return <HomeScreen snapshot={snapshot} polls={polls} />;
+  // eslint-disable-next-line react-hooks/purity -- server request clock
+  const nowMs = Date.now();
+  return <HomeScreen snapshot={snapshot} polls={polls} nowMs={nowMs} />;
 }

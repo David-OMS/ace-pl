@@ -19,18 +19,16 @@ export const FANTASY_DEFAULT_BUDGET = 68;
 
 export const FANTASY_PRICE_FLOOR = 5;
 export const FANTASY_PRICE_CEILING = 20;
-export const FANTASY_PRICE_STEP = 0.5;
+/** Smallest price unit (admin edits and automatic changes). */
+export const FANTASY_PRICE_STEP = 0.1;
 
-/** Max ± steps applied in one gameweek evaluation (2 × 0.5 = ±1.0m). */
-export const FANTASY_PRICE_MAX_STEPS_PER_GW = 2;
-
-/** Rise when net transfers in ≥ max(min, ceil(activeTeams × this)). */
-export const FANTASY_PRICE_RISE_TEAM_SHARE = 0.15;
-
-/** Fall when net transfers out ≥ max(min, ceil(ownership × this)). */
-export const FANTASY_PRICE_FALL_OWNERSHIP_SHARE = 0.2;
-
-export const FANTASY_PRICE_MIN_THRESHOLD = 2;
+/** Automatic price changes after each deadline, from that gameweek's transfers. */
+/** +0.1m for every this-many managers transferring a player in. */
+export const FANTASY_PRICE_TRANSFERS_IN_PER_RISE = 7;
+/** −0.1m for every this-many managers transferring a player out. */
+export const FANTASY_PRICE_TRANSFERS_OUT_PER_FALL = 5;
+/** Cap on movement per gameweek, in steps (3 × 0.1 = ±0.3m). */
+export const FANTASY_PRICE_MAX_STEPS_PER_GW = 3;
 
 /** Unused free transfers do not carry over. */
 export const FANTASY_FREE_TRANSFERS_PER_GW = 1;

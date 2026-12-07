@@ -17,6 +17,7 @@ import { FantasyLeaderboardMini } from "./fantasy-leaderboard-mini";
 import { FantasyScoringTable } from "./fantasy-scoring-table";
 import { FantasyTheme } from "./fantasy-theme";
 import { FantasyTransferLog } from "./fantasy-transfer-log";
+import { ShareSquadButton } from "./share-squad-button";
 
 type FantasyTeamScreenProps = {
   team: MyFantasyTeam;
@@ -62,6 +63,9 @@ export function FantasyTeamScreen(props: FantasyTeamScreenProps): React.JSX.Elem
         nextFixtures={props.nextFixtures}
         nowMs={props.nowMs}
       />
+      {props.gameweeks.length > 0 ? (
+        <ShareSquadButton teamId={props.team.id} teamName={props.team.name} />
+      ) : null}
       <ButtonLink href={FANTASY_LEADERBOARD_PATH} variant="secondary" fullWidth>
         {fantasyCopy.leaderboard}
       </ButtonLink>

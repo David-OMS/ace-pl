@@ -30,14 +30,34 @@ export function pickPriceChangeWindow(args: {
   return { gameDayId: latest.id, fromMs: previous?.ms ?? 0, toMs: latest.ms };
 }
 
-/** Net transfers (in − out) per player from transfer rows. */
-export function netTransfersByPlayer(
+export type TransferCounts = { transfersIn: number; transfersOut: number };
+
+/** Transfers in and out per player from transfer rows. */
+export function transferCountsByPlayer(
   rows: readonly { player_in_id: string; player_out_id: string }[],
-): Map<string, number> {
-  const net = new Map<string, number>();
+): Map<string, TransferCounts> {
+  const counts = new Map<string, TransferCounts>();
+  const bump = (id: string, key: keyof TransferCounts): void => {
+    const row = counts.get(id) ?? { transfersIn: 0, transfersOut: 0 };
+    row[key] += 1;
+    counts.set(id, row);
+  };
   for (const row of rows) {
-    net.set(row.player_in_id, (net.get(row.player_in_id) ?? 0) + 1);
-    net.set(row.player_out_id, (net.get(row.player_out_id) ?? 0) - 1);
+    bump(row.player_in_id, "transfersIn");
+    bump(row.player_out_id, "transfersOut");
   }
-  return net;
+  return counts;
+}
+
+/** The open window for the monitor: since the last passed deadline, up to the next one. */
+export function currentTransferWindow(args: {
+  days: readonly PriceWindowDay[];
+  nowMs: number;
+  deadlineMs: (playedOn: string) => number;
+}): PriceChangeWindow | null {
+  const deadlines = args.days.map((day) => ({ id: day.id, ms: args.deadlineMs(day.playedOn) }));
+  const next = deadlines.find((d) => d.ms > args.nowMs);
+  if (!next) return null;
+  const previous = [...deadlines].reverse().find((d) => d.ms <= args.nowMs);
+  return { gameDayId: next.id, fromMs: previous?.ms ?? 0, toMs: args.nowMs };
 }

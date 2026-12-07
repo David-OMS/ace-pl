@@ -1,3 +1,5 @@
+import { crestInkForBackground } from "@/theme/crest-ink";
+
 import { predictionCopy } from "../copy";
 import { toPercentages, totalVotes } from "../domain/tally-picks";
 import { PREDICTION_PICKS, type PollState, type PredictionPick } from "../types";
@@ -12,6 +14,7 @@ type PredictionResultBarsProps = {
   compact: boolean;
 };
 
+/** One split bar in team colours (draw in grey), with a legend underneath. */
 export function PredictionResultBars({
   poll,
   labels,
@@ -19,33 +22,39 @@ export function PredictionResultBars({
   compact,
 }: PredictionResultBarsProps): React.JSX.Element {
   const percent = toPercentages(poll.counts);
+  const total = totalVotes(poll.counts);
   return (
-    <>
-      <ul className={`flex flex-col ${compact ? "gap-1.5" : "gap-3"}`}>
+    <div className="flex flex-col gap-2">
+      <div
+        className={`flex overflow-hidden border-2 border-line bg-line-soft ${compact ? "h-7" : "h-9"}`}
+      >
+        {PREDICTION_PICKS.filter((pick) => percent[pick] > 0).map((pick, index) => (
+          <span
+            key={pick}
+            className={`grid origin-left animate-poll-grow place-items-center overflow-hidden text-xs font-bold whitespace-nowrap ${colors[pick] ? "" : "bg-draw"}`}
+            style={{
+              width: `${percent[pick]}%`,
+              backgroundColor: colors[pick] ?? undefined,
+              color: colors[pick] ? crestInkForBackground(colors[pick]) : undefined,
+              animationDelay: `${index * 120}ms`,
+            }}
+          >
+            {percent[pick] >= 12 ? `${percent[pick]}%` : ""}
+          </span>
+        ))}
+      </div>
+      <ul className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted">
         {PREDICTION_PICKS.map((pick) => (
-          <li key={pick} className="flex flex-col gap-1">
-            <div
-              className={`flex items-center justify-between gap-2 ${compact ? "text-xs" : "text-sm"}`}
-            >
-              <span className={poll.myPick === pick ? "font-bold" : "text-muted"}>
-                {labels[pick]}
-                {poll.myPick === pick ? ` · ${predictionCopy.yourPick}` : ""}
-              </span>
-              <span className="font-display">{percent[pick]}%</span>
-            </div>
-            <div className={`${compact ? "h-1.5" : "h-2"} rounded-full bg-line-soft`}>
-              <div
-                className={`h-full origin-left animate-poll-grow rounded-full ${colors[pick] ? "" : "bg-hero"} ${percent[pick] > 0 ? "ring-1 ring-black/25" : ""}`}
-                style={{ width: `${percent[pick]}%`, backgroundColor: colors[pick] ?? undefined }}
-              />
-            </div>
+          <li key={pick} className={poll.myPick === pick ? "font-bold text-ink" : ""}>
+            {poll.myPick === pick ? "✓ " : ""}
+            {labels[pick]} {percent[pick]}%
           </li>
         ))}
+        <li>
+          {predictionCopy.totalVotes(total)}
+          {poll.open ? "" : ` · ${predictionCopy.closed}`}
+        </li>
       </ul>
-      <p className={compact ? "text-[11px] text-muted" : "text-xs text-muted"}>
-        {predictionCopy.totalVotes(totalVotes(poll.counts))}
-        {poll.open ? "" : ` · ${predictionCopy.closed}`}
-      </p>
-    </>
+    </div>
   );
 }

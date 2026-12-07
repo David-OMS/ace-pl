@@ -1,0 +1,18 @@
+import {
+  FANTASY_PRICE_CEILING,
+  FANTASY_PRICE_FLOOR,
+  FANTASY_PRICE_MAX_STEPS_PER_GW,
+  FANTASY_PRICE_STEP,
+  FANTASY_PRICE_TRANSFERS_IN_PER_RISE,
+  FANTASY_PRICE_TRANSFERS_OUT_PER_FALL,
+} from "./fantasy";
+
+/** The live automatic price rule, in one object for the engine and the admin monitor. */
+export const FANTASY_PRICE_RULES = {
+  floor: FANTASY_PRICE_FLOOR,
+  ceiling: FANTASY_PRICE_CEILING,
+  step: FANTASY_PRICE_STEP,
+  inPerRise: FANTASY_PRICE_TRANSFERS_IN_PER_RISE,
+  outPerFall: FANTASY_PRICE_TRANSFERS_OUT_PER_FALL,
+  maxStepsPerGw: FANTASY_PRICE_MAX_STEPS_PER_GW,
+} as const;

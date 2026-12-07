@@ -7,7 +7,7 @@ type FormDotsProps = {
 
 export function FormDots({ results, teamId }: FormDotsProps): React.JSX.Element {
   return (
-    <div className="flex gap-1">
+    <div className="flex gap-0.5">
       {results.map((result, index) => (
         <FormDot key={`${teamId}-${index}-${result}`} result={result} />
       ))}
@@ -17,5 +17,13 @@ export function FormDots({ results, teamId }: FormDotsProps): React.JSX.Element 
 
 function FormDot({ result }: { result: FormResult }): React.JSX.Element {
   const tone = result === "W" ? "bg-win" : result === "D" ? "bg-draw" : "bg-loss";
-  return <span className={`inline-block size-2.5 ${tone}`} title={result} aria-label={result} />;
+  return (
+    <span
+      className={`inline-grid size-4 place-items-center text-[9px] leading-none font-bold text-hero ${tone}`}
+      title={result}
+      aria-label={result}
+    >
+      {result}
+    </span>
+  );
 }

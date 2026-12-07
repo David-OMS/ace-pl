@@ -15,20 +15,25 @@ type HomeNextFixturesProps = {
 
 export function HomeNextFixtures({ fixtures, polls }: HomeNextFixturesProps): React.JSX.Element {
   return (
-    <section className="flex flex-col gap-2">
+    <section className="flex flex-col gap-3">
       <div className="flex items-end justify-between px-1">
-        <h2 className="font-display text-lg uppercase">{homeCopy.nextFixtures}</h2>
+        <div>
+          <h2 className="font-display text-2xl uppercase">{homeCopy.nextFixtures}</h2>
+          <p className="text-sm font-bold text-muted">{homeCopy.whoWillWin}</p>
+        </div>
         <SoftNavLink href={FAN_FIXTURES_PATH} className="text-xs font-bold text-muted">
           {homeCopy.allFixtures}
         </SoftNavLink>
       </div>
-      <Card className="px-3 py-1">
-        {fixtures.length === 0 ? (
-          <p className="py-3 text-sm text-muted">{homeCopy.noFixtures}</p>
-        ) : (
-          <ul>
-            {fixtures.map((fixture) => (
-              <li key={fixture.id}>
+      {fixtures.length === 0 ? (
+        <Card>
+          <p className="text-sm text-muted">{homeCopy.noFixtures}</p>
+        </Card>
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {fixtures.map((fixture) => (
+            <li key={fixture.id}>
+              <Card className="px-3 py-3">
                 <FixturePairRow
                   href={fanFixturePath(fixture.id)}
                   homeName={fixture.homeTeamName}
@@ -38,11 +43,11 @@ export function HomeNextFixtures({ fixtures, polls }: HomeNextFixturesProps): Re
                   centre={formatKickoffTime(fixture.kickoffTime)}
                   below={<FixturePoll fixture={fixture} poll={polls[fixture.id]} />}
                 />
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
