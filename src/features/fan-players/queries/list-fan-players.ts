@@ -9,6 +9,8 @@ import { playerPhotoUrl } from "@/lib/players/player-photo-url";
 import { createPublicSupabaseClient } from "@/lib/supabase/public-client";
 
 import type { FanPlayerListItem } from "../domain/filter-fan-players";
+import { resolveFantasyPrice } from "../domain/resolve-fantasy-price";
+import { loadFanStatScope } from "./load-fan-stat-scope";
 
 type MembershipRow = {
   player_id: string;
@@ -23,21 +25,41 @@ type PlayerRow = {
 };
 
 export function listFanPlayers(): Promise<FanPlayerListItem[]> {
-  return fanPublicCache("fan-players", readFanPlayers);
+  return fanPublicCache("fan-players-v2", readFanPlayers);
 }
 
 async function readFanPlayers(): Promise<FanPlayerListItem[]> {
   const supabase = createPublicSupabaseClient();
-  const tournament = await resolveFanTournament();
-  const [playersResult, membershipsResult] = await Promise.all([
+  const tournamentId = (await resolveFanTournament())?.id ?? null;
+  const [playersResult, membershipsResult, pricesResult, scope] = await Promise.all([
     supabase.from("players").select("id, name, position, photo_path").eq("is_active", true),
-    loadMemberships(tournament?.id ?? null),
+    loadMemberships(tournamentId),
+    supabase.from("fantasy_player_prices").select("player_id, price"),
+    loadFanStatScope(tournamentId),
   ]);
 
   if (playersResult.error) throw playersResult.error;
   if (membershipsResult.error) throw membershipsResult.error;
+  if (pricesResult.error) throw pricesResult.error;
 
-  return mapFanPlayerList(playersResult.data ?? [], membershipsResult.data ?? []);
+  return withPriceAndPoints(
+    mapFanPlayerList(playersResult.data ?? [], membershipsResult.data ?? []),
+    pricesResult.data ?? [],
+    scope.fantasyPoints,
+  );
+}
+
+function withPriceAndPoints(
+  players: readonly FanPlayerListItem[],
+  prices: readonly { player_id: string; price: number }[],
+  points: ReadonlyMap<string, number>,
+): FanPlayerListItem[] {
+  const priceById = new Map(prices.map((row) => [row.player_id, Number(row.price)]));
+  return players.map((player) => ({
+    ...player,
+    priceMillions: resolveFantasyPrice(priceById.get(player.id) ?? null),
+    points: points.get(player.id) ?? 0,
+  }));
 }
 
 async function loadMemberships(tournamentId: string | null) {

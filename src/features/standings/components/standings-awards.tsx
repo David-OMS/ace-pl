@@ -5,18 +5,20 @@ import type { StandingTeamRow } from "../queries/get-tournament-standings";
 type StandingsAwardsProps = {
   rows: readonly StandingTeamRow[];
   formByTeam: ReadonlyMap<string, readonly FormResult[]>;
+  redCardsByTeam: Readonly<Record<string, number>>;
 };
 
 type Award = { title: string; row: StandingTeamRow; detail: string };
 
 const FORM_POINTS: Record<FormResult, number> = { W: 3, D: 1, L: 0 };
 
-/** Four headline cards from the table: goals, defence, form and wins. */
+/** Four headline cards: goals, defence, form and red cards. */
 export function StandingsAwards({
   rows,
   formByTeam,
+  redCardsByTeam,
 }: StandingsAwardsProps): React.JSX.Element | null {
-  const awards = buildAwards(rows, formByTeam);
+  const awards = buildAwards(rows, formByTeam, redCardsByTeam);
   if (awards.length === 0) return null;
   const copy = standingsCopy.awards;
   return (
@@ -41,6 +43,7 @@ export function StandingsAwards({
 function buildAwards(
   rows: readonly StandingTeamRow[],
   formByTeam: ReadonlyMap<string, readonly FormResult[]>,
+  redCardsByTeam: Readonly<Record<string, number>>,
 ): Award[] {
   const played = rows.filter((row) => row.played > 0);
   if (played.length === 0) return [];
@@ -50,7 +53,8 @@ function buildAwards(
   const goals = best(played, (row) => row.goalsFor);
   const defence = best(played, (row) => -row.goalsAgainst);
   const form = best(played, formPoints);
-  const wins = best(played, (row) => row.won);
+  const reds = (row: StandingTeamRow): number => redCardsByTeam[row.teamId] ?? 0;
+  const mostReds = best(played, reds);
   return [
     { title: copy.mostGoals, row: goals, detail: copy.scored(goals.goalsFor) },
     { title: copy.bestDefence, row: defence, detail: copy.conceded(defence.goalsAgainst) },
@@ -59,7 +63,7 @@ function buildAwards(
       row: form,
       detail: copy.formPoints(formPoints(form), (formByTeam.get(form.teamId) ?? []).length * 3),
     },
-    { title: copy.mostWins, row: wins, detail: copy.wins(wins.won) },
+    { title: copy.mostRedCards, row: mostReds, detail: copy.redCards(reds(mostReds)) },
   ];
 }
 

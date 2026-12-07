@@ -7,6 +7,10 @@ export type FanPlayerListItem = {
   photoUrl: string | null;
   teamName: string | null;
   teamColor: string | null;
+  /** Fantasy price in millions. */
+  priceMillions?: number;
+  /** Fantasy points this tournament. */
+  points?: number;
 };
 
 export function filterFanPlayers(

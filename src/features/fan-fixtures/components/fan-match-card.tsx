@@ -2,7 +2,6 @@ import type { Route } from "next";
 
 import { PredictionPoll, type PollState } from "@/features/predictions";
 import { formatKickoffTime } from "@/lib/dates/format-kickoff-time";
-import { crestInkForBackground } from "@/theme/crest-ink";
 import { SoftNavLink } from "@/ui/soft-nav-link";
 import { TeamCrest } from "@/ui/team-crest";
 
@@ -14,7 +13,7 @@ type FanMatchCardProps = {
   poll: PollState | null;
 };
 
-/** Upcoming match as a kit-coloured card: each half in the club colour, kickoff in the middle. */
+/** Upcoming match card: plain sides, club colour on the crests and poll only, kickoff in the middle. */
 export function FanMatchCard({ fixture, href, poll }: FanMatchCardProps): React.JSX.Element {
   return (
     <article className="overflow-hidden rounded-card border-2 border-line bg-surface shadow-offset">
@@ -44,8 +43,7 @@ export function FanMatchCard({ fixture, href, poll }: FanMatchCardProps): React.
 function KitSide(props: { name: string; color: string; away?: boolean }): React.JSX.Element {
   return (
     <span
-      className={`flex min-w-0 items-center gap-3 p-3 font-bold sm:p-4 sm:text-lg ${props.away ? "flex-row-reverse text-right" : ""}`}
-      style={{ backgroundColor: props.color, color: crestInkForBackground(props.color) }}
+      className={`flex min-w-0 items-center gap-3 bg-surface p-3 font-bold sm:p-4 sm:text-lg ${props.away ? "flex-row-reverse text-right" : ""}`}
     >
       <TeamCrest name={props.name} color={props.color} size="lg" />
       <span className="min-w-0 leading-tight [overflow-wrap:anywhere]">{props.name}</span>

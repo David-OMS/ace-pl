@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 
+import { PLAYER_POSITIONS, type PlayerPosition } from "@/config/player-positions";
 import type { LeaderboardMetric } from "@/features/leaderboards";
 import { TextField } from "@/ui/text-field";
 
@@ -78,8 +79,11 @@ function RosterList(args: {
   excludeId: string | null;
   heading: string | null;
 }): React.JSX.Element {
+  const [position, setPosition] = useState<PlayerPosition | null>(null);
   const pool = args.players.filter((player) => player.id !== args.excludeId);
-  const visible = args.filtered.filter((player) => player.id !== args.excludeId);
+  const visible = args.filtered.filter(
+    (player) => player.id !== args.excludeId && (!position || player.position === position),
+  );
 
   return (
     <>
@@ -91,6 +95,7 @@ function RosterList(args: {
         onChange={(event) => args.onQuery(event.target.value)}
         placeholder={fanPlayersCopy.searchPlaceholder}
       />
+      <PositionTabs value={position} onChange={setPosition} />
       {pool.length === 0 ? (
         <p className="text-sm text-muted">{fanPlayersCopy.emptyRoster}</p>
       ) : visible.length === 0 ? (
@@ -127,5 +132,37 @@ function ViewChip({
     >
       {label}
     </button>
+  );
+}
+
+function PositionTabs(props: {
+  value: PlayerPosition | null;
+  onChange: (value: PlayerPosition | null) => void;
+}): React.JSX.Element {
+  const options: { label: string; value: PlayerPosition | null }[] = [
+    { label: fanPlayersCopy.allPositions, value: null },
+    ...PLAYER_POSITIONS.map((code) => ({ label: fanPlayersCopy.position(code), value: code })),
+  ];
+  return (
+    <div className="flex gap-2 overflow-x-auto pb-1">
+      {options.map((option) => {
+        const active = option.value === props.value;
+        return (
+          <button
+            key={option.label}
+            type="button"
+            aria-pressed={active}
+            onClick={() => props.onChange(option.value)}
+            className={`min-h-11 shrink-0 border-2 border-line px-4 font-bold ${
+              active
+                ? "bg-ink text-canvas"
+                : "bg-surface text-ink hover:bg-accent hover:text-on-accent"
+            }`}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }
