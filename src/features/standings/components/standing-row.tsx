@@ -4,16 +4,18 @@ import { SoftNavLink } from "@/ui/soft-nav-link";
 import { useSoftNavOptional } from "@/ui/soft-nav-context";
 import { TeamCrest } from "@/ui/team-crest";
 
+import type { FormResult } from "../domain/calculate-form";
 import type { StandingTeamRow } from "../queries/get-tournament-standings";
 import { standingsTeamPath } from "../routes";
+import { FormDots } from "./form-dots";
 
-type StandingRowProps = { row: StandingTeamRow };
+type StandingRowProps = { row: StandingTeamRow; form?: readonly FormResult[] | undefined };
 
 /**
  * Whole-row navigate without absolute overlays — `position:relative` on `<tr>`
  * is unreliable and was covering the viewport (every click → one team).
  */
-export function StandingRow({ row }: StandingRowProps): React.JSX.Element {
+export function StandingRow({ row, form }: StandingRowProps): React.JSX.Element {
   const softNav = useSoftNavOptional();
   const href = standingsTeamPath(row.teamId);
 
@@ -45,6 +47,13 @@ export function StandingRow({ row }: StandingRowProps): React.JSX.Element {
       <td className="px-2 py-3 text-center">{row.goalsAgainst}</td>
       <td className="px-2 py-3 text-center">{formatGd(row.goalDifference)}</td>
       <td className="px-2 py-3 text-center font-display text-2xl leading-none">{row.points}</td>
+      {form ? (
+        <td className="px-3 py-3">
+          <span className="flex justify-end">
+            <FormDots results={form} teamId={row.teamId} />
+          </span>
+        </td>
+      ) : null}
     </tr>
   );
 }

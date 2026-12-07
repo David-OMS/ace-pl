@@ -23,3 +23,6 @@ export function pickTeamColor(used: readonly string[] = []): string {
   const pool = free.length > 0 ? free : TEAM_COLOR_PALETTE;
   return pool[Math.floor(Math.random() * pool.length)] ?? DEFAULT_TEAM_COLOR;
 }
+
+/** Fantasy pitch shirt for a player with no club colour on record. */
+export const NEUTRAL_KIT_COLOR = "#f4f4f0";

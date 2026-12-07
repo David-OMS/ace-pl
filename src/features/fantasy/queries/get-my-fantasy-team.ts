@@ -20,6 +20,8 @@ export type FantasyPickView = {
   isVice: boolean;
   clubTeamId: string | null;
   clubName: string | null;
+  /** Club kit colour for the pitch shirt; absent when the club isn't loaded. */
+  clubColor?: string | null;
 };
 
 export type MyFantasyTeam = {
@@ -99,12 +101,14 @@ async function loadPickPrices(
 async function loadPickClubs(
   tournamentId: string,
   playerIds: string[],
-): Promise<{ player_id: string; clubTeamId: string; clubName: string }[]> {
+): Promise<
+  { player_id: string; clubTeamId: string; clubName: string; clubColor: string | null }[]
+> {
   if (playerIds.length === 0) return [];
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("team_memberships")
-    .select("player_id, team_id, teams!inner(name)")
+    .select("player_id, team_id, teams!inner(name, color)")
     .eq("tournament_id", tournamentId)
     .in("player_id", playerIds);
   if (error) throw error;
@@ -112,5 +116,6 @@ async function loadPickClubs(
     player_id: row.player_id,
     clubTeamId: row.team_id,
     clubName: row.teams.name,
+    clubColor: row.teams.color,
   }));
 }

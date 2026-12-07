@@ -24,10 +24,10 @@ export function FanFixtureDayChips({
             key={day.id}
             type="button"
             onClick={() => onSelect(day.id)}
-            className={`shrink-0 border-2 px-3 py-1.5 text-xs font-extrabold tracking-wide uppercase ${
+            className={`min-h-11 shrink-0 border-2 border-line px-4 text-xs font-extrabold tracking-wide whitespace-nowrap uppercase ${
               active
-                ? "border-line bg-accent text-on-accent"
-                : "border-line-soft bg-surface text-muted"
+                ? "bg-ink text-canvas"
+                : "bg-surface text-ink hover:bg-accent hover:text-on-accent"
             }`}
           >
             {fanFixturesCopy.gameDayChip(day.gameweek, day.label)}

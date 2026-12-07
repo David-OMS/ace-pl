@@ -19,7 +19,7 @@ export type FanFixtureRowData = {
   awayTeamColor: string;
 };
 
-type FanFixtureRowProps = {
+export type FanFixtureRowProps = {
   fixture: FanFixtureRowData;
   href: Route;
   score: FixtureListScore | null;

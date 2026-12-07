@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 
@@ -33,7 +33,9 @@ export function FanPlayersListScreen({
 
   return (
     <div className="flex flex-col gap-4 px-4 py-4">
-      <h1 className="font-display text-2xl uppercase">{fanPlayersCopy.title}</h1>
+      <h1 className="font-display text-4xl leading-none uppercase sm:text-5xl">
+        {fanPlayersCopy.title}
+      </h1>
       <div className="flex gap-2">
         <ViewChip
           label={fanPlayersCopy.viewRoster}
@@ -94,7 +96,7 @@ function RosterList(args: {
       ) : visible.length === 0 ? (
         <p className="text-sm text-muted">{fanPlayersCopy.emptySearch}</p>
       ) : (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
           {visible.map((player) => (
             <li key={player.id}>
               <PlayerCard player={player} />

@@ -32,6 +32,7 @@ export function PitchSlotLine({
               key={slot.key}
               name={player.name}
               photoUrl={player.photoUrl}
+              kitColor={player.clubColor}
               meta={formatFantasyPrice(player.price)}
               tone={tone}
               onSelect={() => onOpen(slot)}

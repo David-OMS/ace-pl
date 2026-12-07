@@ -43,7 +43,9 @@ export function FantasyPublicTeamScreen({
       </SoftNavLink>
       <header className="flex flex-col gap-1">
         <p className="text-sm font-bold text-muted">{team.ownerName}</p>
-        <h1 className="truncate font-display text-2xl uppercase">{team.name}</h1>
+        <h1 className="truncate font-display text-4xl leading-none uppercase sm:text-5xl">
+          {team.name}
+        </h1>
         <p className="text-xs font-bold text-muted">
           {fantasyCopy.totalPoints} {team.totalPoints}
         </p>

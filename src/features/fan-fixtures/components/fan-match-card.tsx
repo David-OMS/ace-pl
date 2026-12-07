@@ -1,0 +1,53 @@
+import type { Route } from "next";
+
+import { PredictionPoll, type PollState } from "@/features/predictions";
+import { formatKickoffTime } from "@/lib/dates/format-kickoff-time";
+import { crestInkForBackground } from "@/theme/crest-ink";
+import { SoftNavLink } from "@/ui/soft-nav-link";
+import { TeamCrest } from "@/ui/team-crest";
+
+import type { FanFixtureRowData } from "./fan-fixture-row";
+
+type FanMatchCardProps = {
+  fixture: FanFixtureRowData;
+  href: Route;
+  poll: PollState | null;
+};
+
+/** Upcoming match as a kit-coloured card: each half in the club colour, kickoff in the middle. */
+export function FanMatchCard({ fixture, href, poll }: FanMatchCardProps): React.JSX.Element {
+  return (
+    <article className="overflow-hidden rounded-card border-2 border-line bg-surface shadow-offset">
+      <SoftNavLink href={href} className="grid min-h-20 grid-cols-[1fr_auto_1fr] items-stretch">
+        <KitSide name={fixture.homeTeamName} color={fixture.homeTeamColor} />
+        <span className="grid place-items-center border-x-2 border-line bg-surface px-3 text-center font-display text-2xl leading-none whitespace-nowrap">
+          {formatKickoffTime(fixture.kickoffTime)}
+        </span>
+        <KitSide name={fixture.awayTeamName} color={fixture.awayTeamColor} away />
+      </SoftNavLink>
+      {poll ? (
+        <div className="border-t-2 border-line p-3">
+          <PredictionPoll
+            variant="inline"
+            initial={poll}
+            homeName={fixture.homeTeamName}
+            awayName={fixture.awayTeamName}
+            colors={{ home: fixture.homeTeamColor, draw: null, away: fixture.awayTeamColor }}
+          />
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+function KitSide(props: { name: string; color: string; away?: boolean }): React.JSX.Element {
+  return (
+    <span
+      className={`flex min-w-0 items-center gap-2 p-3 font-bold ${props.away ? "flex-row-reverse text-right" : ""}`}
+      style={{ backgroundColor: props.color, color: crestInkForBackground(props.color) }}
+    >
+      <TeamCrest name={props.name} color={props.color} />
+      <span className="min-w-0 leading-tight [overflow-wrap:anywhere]">{props.name}</span>
+    </span>
+  );
+}
