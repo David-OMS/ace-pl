@@ -1,5 +1,6 @@
 export const standingsCopy = {
   title: "League",
+  tableTitle: "League table",
   empty: "No results yet.",
   noTournament: "No tournament to show.",
   formTitle: "Form",
@@ -18,5 +19,17 @@ export const standingsCopy = {
     goalsAgainst: "GA",
     goalDifference: "GD",
     points: "Pts",
+    form: "Form",
+  },
+  awards: {
+    label: "Season highlights",
+    mostGoals: "Most goals",
+    bestDefence: "Best defence",
+    formTeam: "Form team",
+    mostCards: "Most cards",
+    scored: (n: number): string => `${n} scored`,
+    conceded: (n: number): string => `${n} conceded`,
+    formPoints: (points: number, max: number): string => `${points} pts from ${max}`,
+    cards: (n: number): string => `${n} card${n === 1 ? "" : "s"}`,
   },
 } as const;

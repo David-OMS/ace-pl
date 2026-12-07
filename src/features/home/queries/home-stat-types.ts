@@ -7,6 +7,8 @@ export type HomeStatEntry = {
   position: PlayerPosition;
   photoUrl: string | null;
   value: number;
+  teamName: string | null;
+  teamColor: string | null;
 };
 
 export type HomeStatBoard = {

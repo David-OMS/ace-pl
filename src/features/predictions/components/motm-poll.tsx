@@ -72,7 +72,7 @@ function SideButtons(args: {
           className="flex min-h-11 items-center justify-between gap-2 border-2 border-line px-2 text-left text-sm font-bold active:bg-accent active:text-on-accent disabled:opacity-60"
         >
           <span className="truncate">{player.name}</span>
-          <span className="text-[10px] text-muted">{player.position}</span>
+          <span className="text-[0.6875rem] text-muted">{player.position}</span>
         </button>
       ))}
     </div>

@@ -61,9 +61,13 @@ export function opponentsByClub(fixtures: readonly NextFixture[]): Map<string, C
 /** Short pitch label, e.g. "CHE (H)" or "CHE (H) · ARS (A)". */
 export function formatOpponents(opponents: readonly ClubOpponent[]): string {
   return opponents
-    .map(
-      (opp) =>
-        `${opp.name.replace(/\s+/g, "").slice(0, 3).toUpperCase()} (${opp.isHome ? "H" : "A"})`,
-    )
+    .map((opp) => `${shortClubName(opp.name)} (${opp.isHome ? "H" : "A"})`)
     .join(" · ");
+}
+
+/** "Bluegold FC" → "BLU"; a leading "The" is skipped, so "The Predators" → "PRED". */
+export function shortClubName(name: string): string {
+  const withoutThe = name.trim().replace(/^the\s+/i, "");
+  const length = withoutThe === name.trim() ? 3 : 4;
+  return withoutThe.replace(/\s+/g, "").slice(0, length).toUpperCase();
 }

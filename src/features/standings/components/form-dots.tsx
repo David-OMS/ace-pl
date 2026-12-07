@@ -19,7 +19,7 @@ function FormDot({ result }: { result: FormResult }): React.JSX.Element {
   const tone = result === "W" ? "bg-win" : result === "D" ? "bg-draw" : "bg-loss";
   return (
     <span
-      className={`inline-grid size-4 place-items-center text-[9px] leading-none font-bold text-hero ${tone}`}
+      className={`inline-grid size-4 place-items-center text-[0.625rem] leading-none font-bold text-hero ${tone}`}
       title={result}
       aria-label={result}
     >

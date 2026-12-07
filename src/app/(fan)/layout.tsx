@@ -6,7 +6,7 @@ import { SoftNavProvider } from "@/ui/soft-nav-context";
 type FanLayoutProps = Readonly<{ children: React.ReactNode }>;
 
 /**
- * Pages read at a comfortable width (phone column, wider on tablet/desktop).
+ * Pages use a phone column, widening on tablet and to the full 6xl grid on desktop.
  * A page that renders a `data-wide` element (home) opts into the full desktop width.
  */
 export default async function FanLayout({ children }: FanLayoutProps): Promise<React.JSX.Element> {
@@ -17,7 +17,7 @@ export default async function FanLayout({ children }: FanLayoutProps): Promise<R
         <header className="sticky top-0 z-30 border-b-2 border-line bg-canvas/95 backdrop-blur-sm">
           <FanBrandBar initialMode={initialMode} />
         </header>
-        <main className="mx-auto w-full max-w-xl flex-1 pb-24 has-[[data-wide]]:max-w-none md:max-w-3xl lg:pt-4 lg:pb-12 has-[[data-wide]]:lg:pt-0">
+        <main className="mx-auto w-full max-w-xl flex-1 pb-24 has-[[data-wide]]:max-w-none md:max-w-3xl lg:max-w-6xl lg:px-4 lg:pt-4 lg:pb-12 has-[[data-wide]]:lg:px-0 has-[[data-wide]]:lg:pt-0">
           <SoftNavBusy>{children}</SoftNavBusy>
         </main>
         <FanBottomNav />

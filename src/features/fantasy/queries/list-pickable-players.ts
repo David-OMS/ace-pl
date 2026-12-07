@@ -17,6 +17,7 @@ export type PickablePlayer = {
   price: number;
   clubTeamId: string | null;
   clubName: string | null;
+  clubColor?: string | null;
 };
 
 export async function listPickablePlayers(tournamentId: string): Promise<PickablePlayer[]> {
@@ -31,7 +32,7 @@ export async function listPickablePlayers(tournamentId: string): Promise<Pickabl
     supabase.from("fantasy_player_prices").select("player_id, rank, price"),
     supabase
       .from("team_memberships")
-      .select("player_id, team_id, teams!inner(id, name)")
+      .select("player_id, team_id, teams!inner(id, name, color)")
       .eq("tournament_id", tournamentId),
   ]);
 
@@ -45,28 +46,46 @@ export async function listPickablePlayers(tournamentId: string): Promise<Pickabl
       { rank: r.rank as FantasyRank, price: Number(r.price) },
     ]),
   );
-  const clubByPlayer = new Map(
-    (memberships.data ?? []).map((row) => [
-      row.player_id,
-      { clubTeamId: row.team_id as string, clubName: row.teams.name as string },
-    ]),
-  );
+  const clubByPlayer = clubsByPlayer(memberships.data ?? []);
 
   return (roster.data ?? [])
-    .map((row) => {
-      const player = row.players;
-      const priced = priceByPlayer.get(player.id);
-      const club = clubByPlayer.get(player.id);
-      return {
-        id: player.id,
-        name: player.name,
-        position: player.position,
-        photoUrl: playerPhotoUrl(player.photo_path),
-        rank: priced?.rank ?? "C",
-        price: priced?.price ?? FANTASY_PRICE_FLOOR,
-        clubTeamId: club?.clubTeamId ?? null,
-        clubName: club?.clubName ?? null,
-      };
-    })
+    .map((row) =>
+      toPickable(row.players, priceByPlayer.get(row.players.id), clubByPlayer.get(row.players.id)),
+    )
     .sort((a, b) => b.price - a.price || a.name.localeCompare(b.name));
 }
+
+type Club = { clubTeamId: string | null; clubName: string | null; clubColor: string | null };
+
+function clubsByPlayer(
+  rows: readonly {
+    player_id: string;
+    team_id: string;
+    teams: { name: string; color: string | null };
+  }[],
+): Map<string, Club> {
+  return new Map(
+    rows.map((row) => [
+      row.player_id,
+      { clubTeamId: row.team_id, clubName: row.teams.name, clubColor: row.teams.color },
+    ]),
+  );
+}
+
+function toPickable(
+  player: { id: string; name: string; position: PlayerPosition; photo_path: string | null },
+  priced: { rank: FantasyRank; price: number } | undefined,
+  club: Club | undefined,
+): PickablePlayer {
+  return {
+    id: player.id,
+    name: player.name,
+    position: player.position,
+    photoUrl: playerPhotoUrl(player.photo_path),
+    rank: priced?.rank ?? "C",
+    price: priced?.price ?? FANTASY_PRICE_FLOOR,
+    ...(club ?? NO_CLUB),
+  };
+}
+
+const NO_CLUB: Club = { clubTeamId: null, clubName: null, clubColor: null };

@@ -18,16 +18,16 @@ export type PitchSlotToneClasses = {
 export function pitchSlotToneClasses(tone: PitchSlotTone): PitchSlotToneClasses {
   if (tone === "pitch") {
     return {
-      nameClass: "text-on-hero",
-      metaClass: "text-on-hero/80",
-      emptyClass: "text-on-hero/80",
+      nameClass: "bg-hero text-on-hero",
+      metaClass: "bg-on-hero text-hero",
+      emptyClass: "text-on-hero",
       plusBorder: "border-on-hero/50",
       plusBg: "bg-pitch-alt text-on-hero",
     };
   }
   return {
-    nameClass: "text-ink",
-    metaClass: "text-muted",
+    nameClass: "bg-ink text-canvas",
+    metaClass: "bg-surface-alt text-ink",
     emptyClass: "text-muted",
     plusBorder: "border-line",
     plusBg: "bg-surface-alt text-ink",

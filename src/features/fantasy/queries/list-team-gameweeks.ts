@@ -7,6 +7,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server-client";
 import type { FantasyGameweekView } from "./get-fantasy-team-gameweek";
 import { loadFantasyPrices } from "./load-fantasy-prices";
 import { mapFantasyPicks } from "./map-fantasy-picks";
+import { withClubColors } from "./with-club-colors";
 
 type SnapshotPick = {
   game_day_id: string;
@@ -37,12 +38,18 @@ export async function listTeamGameweeks(args: {
     args.tournamentId,
     picks.map((pick) => pick.player_id),
   );
-  return weeks.map((week) =>
+  const views = weeks.map((week) =>
     toGameweekView(
       week,
       picks.filter((pick) => pick.game_day_id === week.game_day_id),
       ranks,
     ),
+  );
+  return Promise.all(
+    views.map(async (view) => ({
+      ...view,
+      picks: await withClubColors(view.picks, args.tournamentId),
+    })),
   );
 }
 

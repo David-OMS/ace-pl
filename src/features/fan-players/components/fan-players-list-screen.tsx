@@ -2,18 +2,18 @@
 
 import { useMemo, useState } from "react";
 
-import { fanPlayerPath } from "@/features/fan";
+import type { PlayerPosition } from "@/config/player-positions";
 import type { LeaderboardMetric } from "@/features/leaderboards";
-import { PlayerAvatar } from "@/ui/player-avatar";
-import { SoftNavLink } from "@/ui/soft-nav-link";
-import { TeamNameBadge } from "@/ui/team-name-badge";
 import { TextField } from "@/ui/text-field";
 
 import { fanPlayersCopy } from "../copy";
 import { filterFanPlayers, type FanPlayerListItem } from "../domain/filter-fan-players";
+import { sortFanPlayers, type FanPlayerSort } from "../domain/sort-fan-players";
 import type { FanLeaderboardRow } from "../queries/build-fan-player-stats";
+import { PlayerCard } from "./fan-player-card";
 import { MyRosterCard, type MyRosterPlayer } from "./my-roster-card";
 import { PlayerLeaderboardPanel } from "./player-leaderboard-panel";
+import { PositionTabs, SortSelect } from "./roster-controls";
 
 type View = "roster" | "stats";
 
@@ -36,7 +36,9 @@ export function FanPlayersListScreen({
 
   return (
     <div className="flex flex-col gap-4 px-4 py-4">
-      <h1 className="font-display text-2xl uppercase">{fanPlayersCopy.title}</h1>
+      <h1 className="font-display text-4xl leading-none uppercase sm:text-5xl">
+        {fanPlayersCopy.title}
+      </h1>
       <div className="flex gap-2">
         <ViewChip
           label={fanPlayersCopy.viewRoster}
@@ -79,8 +81,15 @@ function RosterList(args: {
   excludeId: string | null;
   heading: string | null;
 }): React.JSX.Element {
+  const [position, setPosition] = useState<PlayerPosition | null>(null);
+  const [sort, setSort] = useState<FanPlayerSort>("position");
   const pool = args.players.filter((player) => player.id !== args.excludeId);
-  const visible = args.filtered.filter((player) => player.id !== args.excludeId);
+  const visible = sortFanPlayers(
+    args.filtered.filter(
+      (player) => player.id !== args.excludeId && (!position || player.position === position),
+    ),
+    sort,
+  );
 
   return (
     <>
@@ -92,29 +101,19 @@ function RosterList(args: {
         onChange={(event) => args.onQuery(event.target.value)}
         placeholder={fanPlayersCopy.searchPlaceholder}
       />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <PositionTabs value={position} onChange={setPosition} />
+        <SortSelect value={sort} onChange={setSort} />
+      </div>
       {pool.length === 0 ? (
         <p className="text-sm text-muted">{fanPlayersCopy.emptyRoster}</p>
       ) : visible.length === 0 ? (
         <p className="text-sm text-muted">{fanPlayersCopy.emptySearch}</p>
       ) : (
-        <ul className="flex flex-col gap-1">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
           {visible.map((player) => (
             <li key={player.id}>
-              <SoftNavLink
-                href={fanPlayerPath(player.id)}
-                className="flex items-center gap-3 border-2 border-line-soft bg-surface px-3 py-2.5"
-              >
-                <PlayerAvatar name={player.name} photoUrl={player.photoUrl} size="md" />
-                <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold">{player.name}</p>
-                    <p className="text-xs text-muted">{fanPlayersCopy.position(player.position)}</p>
-                  </div>
-                  {player.teamName && player.teamColor ? (
-                    <TeamNameBadge name={player.teamName} color={player.teamColor} />
-                  ) : null}
-                </div>
-              </SoftNavLink>
+              <PlayerCard player={player} />
             </li>
           ))}
         </ul>
@@ -136,7 +135,7 @@ function ViewChip({
     <button
       type="button"
       onClick={onClick}
-      className={`border-2 px-3 py-1.5 text-[10px] font-extrabold tracking-wide uppercase ${
+      className={`border-2 px-3 py-1.5 text-[0.6875rem] font-extrabold tracking-wide uppercase ${
         active ? "border-line bg-accent text-on-accent" : "border-line-soft bg-surface text-muted"
       }`}
     >

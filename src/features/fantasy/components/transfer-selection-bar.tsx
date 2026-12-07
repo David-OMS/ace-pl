@@ -31,7 +31,7 @@ export function TransferSelectionBar(props: TransferSelectionBarProps): React.JS
                 {props.pick.isVice ? ` · ${fantasyCopy.vice}` : ""}
               </span>
             </p>
-            <p className="truncate text-[11px] text-muted">
+            <p className="truncate text-xs text-muted">
               {fantasyCopy.swapHintCompact(props.swapTargetNames)}
             </p>
           </div>

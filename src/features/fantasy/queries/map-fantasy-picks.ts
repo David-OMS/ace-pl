@@ -20,7 +20,12 @@ type PickRow = {
 };
 
 type RankRow = { player_id: string; rank: FantasyRank; price: number };
-type ClubRow = { player_id: string; clubTeamId: string; clubName: string };
+type ClubRow = {
+  player_id: string;
+  clubTeamId: string;
+  clubName: string;
+  clubColor?: string | null;
+};
 
 function resolvePurchasePrice(
   purchasePrice: number | null | undefined,
@@ -59,8 +64,20 @@ export function mapFantasyPicks(
       isBench: row.is_bench,
       isCaptain: row.is_captain,
       isVice: row.is_vice,
-      clubTeamId: club?.clubTeamId ?? null,
-      clubName: club?.clubName ?? null,
+      ...clubFields(club),
     };
   });
+}
+
+function clubFields(club: ClubRow | undefined): {
+  clubTeamId: string | null;
+  clubName: string | null;
+  clubColor: string | null;
+} {
+  if (!club) return { clubTeamId: null, clubName: null, clubColor: null };
+  return {
+    clubTeamId: club.clubTeamId,
+    clubName: club.clubName,
+    clubColor: club.clubColor ?? null,
+  };
 }

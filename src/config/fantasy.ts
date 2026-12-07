@@ -30,8 +30,10 @@ export const FANTASY_PRICE_TRANSFERS_OUT_PER_FALL = 5;
 /** Cap on movement per gameweek, in steps (3 × 0.1 = ±0.3m). */
 export const FANTASY_PRICE_MAX_STEPS_PER_GW = 3;
 
-/** Unused free transfers do not carry over. */
+/** Free transfers granted each new gameweek; unused ones carry over. */
 export const FANTASY_FREE_TRANSFERS_PER_GW = 1;
+/** Most free transfers a manager can bank by carrying them over. */
+export const FANTASY_MAX_BANKED_TRANSFERS = 5;
 export const FANTASY_EXTRA_TRANSFER_HIT = 5;
 
 /** Max players from one real club in a fantasy squad. */

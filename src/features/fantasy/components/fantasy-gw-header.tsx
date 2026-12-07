@@ -42,8 +42,16 @@ export function FantasyGwHeader(props: FantasyGwHeaderProps): React.JSX.Element 
         highestHref={summary ? highestSquadHref(summary) : null}
       />
       {deadlineDay ? (
-        <p className="text-center text-xs font-bold text-muted">
-          {formatFantasyDeadline(deadlineDay)}
+        <p
+          className="border-2 border-line px-3 py-2.5 text-center text-sm font-bold text-hazard-alt"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(135deg, var(--ace-hazard) 0 18px, color-mix(in srgb, var(--ace-hazard) 70%, white) 18px 36px)",
+          }}
+        >
+          <span className="bg-hazard-alt px-2 py-0.5 text-hazard">
+            {formatFantasyDeadline(deadlineDay)}
+          </span>
         </p>
       ) : null}
       {props.showEditActions ? (

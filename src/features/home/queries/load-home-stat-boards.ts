@@ -1,4 +1,4 @@
-import "server-only";
+﻿import "server-only";
 
 import { fanPublicCache } from "@/lib/cache/fan-public-cache";
 import { createPublicSupabaseClient } from "@/lib/supabase/public-client";
@@ -9,12 +9,12 @@ import type { HomeStatBoard } from "./home-stat-types";
 export type { HomeStatBoard, HomeStatEntry } from "./home-stat-types";
 
 export function loadHomeStatBoards(tournamentId: string): Promise<HomeStatBoard[]> {
-  return fanPublicCache(`home-stats:${tournamentId}`, () => readHomeStatBoards(tournamentId));
+  return fanPublicCache(`home-stats-v2:${tournamentId}`, () => readHomeStatBoards(tournamentId));
 }
 
 async function readHomeStatBoards(tournamentId: string): Promise<HomeStatBoard[]> {
   const supabase = createPublicSupabaseClient();
-  const [appearances, events, fixtures, players] = await Promise.all([
+  const [appearances, events, fixtures, players, teams] = await Promise.all([
     supabase
       .from("match_participations")
       .select("player_id, status, team_id, fixture_id, position, is_goalkeeper")
@@ -29,9 +29,10 @@ async function readHomeStatBoards(tournamentId: string): Promise<HomeStatBoard[]
       .eq("tournament_id", tournamentId)
       .in("status", ["completed", "walkover"]),
     supabase.from("players").select("id, name, position, photo_path"),
+    supabase.from("teams").select("id, name, color").eq("tournament_id", tournamentId),
   ]);
 
-  for (const result of [appearances, events, fixtures, players]) {
+  for (const result of [appearances, events, fixtures, players, teams]) {
     if (result.error) throw result.error;
   }
 
@@ -40,5 +41,6 @@ async function readHomeStatBoards(tournamentId: string): Promise<HomeStatBoard[]
     events: events.data ?? [],
     fixtures: fixtures.data ?? [],
     players: players.data ?? [],
+    teams: teams.data ?? [],
   });
 }

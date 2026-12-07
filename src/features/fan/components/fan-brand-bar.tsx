@@ -15,7 +15,10 @@ type FanBrandBarProps = { initialMode: ThemeMode };
 export function FanBrandBar({ initialMode }: FanBrandBarProps): React.JSX.Element {
   return (
     <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-4 px-4 pt-2 pb-3 md:max-w-3xl lg:max-w-6xl lg:px-8 lg:py-3">
-      <SoftNavLink href={FAN_HOME_PATH} className="font-display text-2xl tracking-wide uppercase">
+      <SoftNavLink
+        href={FAN_HOME_PATH}
+        className="font-display text-2xl tracking-wide uppercase lg:text-3xl"
+      >
         {fanCopy.brandPrimary}{" "}
         <span className="bg-accent px-1 text-on-accent">{fanCopy.brandAccent}</span>
       </SoftNavLink>

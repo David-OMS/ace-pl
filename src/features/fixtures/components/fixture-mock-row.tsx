@@ -39,7 +39,7 @@ export function FixtureMockRow({
       centre={centre}
       centreSub={
         fixture.status === "walkover" ? (
-          <span className="text-[9px] font-bold tracking-wide text-muted uppercase">WO</span>
+          <span className="text-[0.625rem] font-bold tracking-wide text-muted uppercase">WO</span>
         ) : undefined
       }
       trailing={

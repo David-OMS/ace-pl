@@ -6,6 +6,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server-client";
 import type { FantasyPickView } from "./get-my-fantasy-team";
 import { loadFantasyPrices } from "./load-fantasy-prices";
 import { mapFantasyPicks } from "./map-fantasy-picks";
+import { withClubColors } from "./with-club-colors";
 
 export type FantasyGameweekPickView = FantasyPickView & {
   appliedPoints: number;
@@ -27,7 +28,8 @@ export async function getFantasyTeamGameweek(args: {
 }): Promise<FantasyGameweekView | null> {
   const snap = await loadSnapshot(args.teamId, args.gameDayId);
   if (!snap) return null;
-  return mapGameweekView(snap);
+  const view = await mapGameweekView(snap);
+  return { ...view, picks: await withClubColors(view.picks, args.tournamentId) };
 }
 
 async function loadSnapshot(teamId: string, gameDayId: string) {

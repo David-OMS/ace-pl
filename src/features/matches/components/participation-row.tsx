@@ -50,7 +50,7 @@ export function ParticipationRow({
             : "border-line bg-surface"
         }`}
       >
-        <span className="bg-surface-alt px-1 py-0.5 text-[9px] font-extrabold tracking-wide">
+        <span className="bg-surface-alt px-1 py-0.5 text-[0.625rem] font-extrabold tracking-wide">
           {player.position}
         </span>
         <span className="flex-1 truncate">{player.name}</span>

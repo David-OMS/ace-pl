@@ -1,4 +1,4 @@
-import { FAN_FIXTURES_PATH, fanFixturePath } from "@/features/fan";
+﻿import { FAN_FIXTURES_PATH, fanFixturePath } from "@/features/fan";
 import { PredictionPoll, type PollState } from "@/features/predictions";
 import { formatKickoffTime } from "@/lib/dates/format-kickoff-time";
 import { Card } from "@/ui/card";
@@ -17,10 +17,7 @@ export function HomeNextFixtures({ fixtures, polls }: HomeNextFixturesProps): Re
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-end justify-between px-1">
-        <div>
-          <h2 className="font-display text-2xl uppercase">{homeCopy.nextFixtures}</h2>
-          <p className="text-sm font-bold text-muted">{homeCopy.whoWillWin}</p>
-        </div>
+        <h2 className="font-display text-2xl uppercase lg:text-3xl">{homeCopy.nextFixtures}</h2>
         <SoftNavLink href={FAN_FIXTURES_PATH} className="text-xs font-bold text-muted">
           {homeCopy.allFixtures}
         </SoftNavLink>

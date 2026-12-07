@@ -47,10 +47,12 @@ export function FanFixturesScreen({
   }
 
   return (
-    <div className="flex flex-col gap-4 px-4 py-4">
-      <div className="flex items-end justify-between gap-2 px-1">
-        <h1 className="font-display text-xl uppercase">{fanFixturesCopy.title}</h1>
-        <p className="text-xs text-muted">{tournamentName}</p>
+    <div className="flex flex-col gap-5 px-4 py-4 lg:gap-6">
+      <div className="flex flex-col gap-1">
+        <p className="text-sm font-bold text-muted">{tournamentName}</p>
+        <h1 className="font-display text-4xl leading-none uppercase sm:text-5xl">
+          {fanFixturesCopy.title}
+        </h1>
       </div>
       <FanFixtureDayChips gameDays={board.gameDays} selectedId={selectedId} onSelect={selectDay} />
       {board.undated.length > 0 ? (

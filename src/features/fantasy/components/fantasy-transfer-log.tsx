@@ -12,7 +12,7 @@ export function FantasyTransferLog({ rows }: FantasyTransferLogProps): React.JSX
 
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="font-display text-lg uppercase">{fantasyCopy.transferLog}</h2>
+      <h2 className="font-display text-2xl uppercase lg:text-3xl">{fantasyCopy.transferLog}</h2>
       <p className="px-1 text-xs text-muted">{fantasyCopy.transferLogHint}</p>
       <Card className="flex flex-col p-0">
         {rows.map((row) => (
@@ -24,7 +24,7 @@ export function FantasyTransferLog({ rows }: FantasyTransferLogProps): React.JSX
               <p className="truncate text-sm font-bold">
                 {row.playerOutName} → {row.playerInName}
               </p>
-              <p className="text-[10px] font-bold tracking-wide text-muted uppercase">
+              <p className="text-[0.6875rem] font-bold tracking-wide text-muted uppercase">
                 {formatTransferWhen(row.createdAt)}
               </p>
             </div>

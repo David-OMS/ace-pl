@@ -71,7 +71,7 @@ function ScoreSide({
       <TeamCrest name={name} color={color} size="md" />
       <span className="w-full truncate">{name}</span>
       {scorers.length > 0 ? (
-        <ul className="flex w-full flex-col gap-0.5 text-[10px] font-bold text-on-hero/80">
+        <ul className="flex w-full flex-col gap-0.5 text-[0.6875rem] font-bold text-on-hero/80">
           {scorers.map((line, index) => (
             <li key={`${line.playerName}-${index}`} className="truncate">
               {line.playerName}

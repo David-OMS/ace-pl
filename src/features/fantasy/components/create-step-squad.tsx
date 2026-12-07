@@ -55,7 +55,7 @@ export function CreateStepSquad(props: CreateStepSquadProps): React.JSX.Element 
         ))}
       </FantasyPitchSurface>
       <div className="rounded-card border-2 border-line bg-surface p-3">
-        <p className="mb-2 text-[11px] font-bold tracking-wider text-muted uppercase">
+        <p className="mb-2 text-xs font-bold tracking-wider text-muted uppercase">
           {fantasyCopy.bench}
         </p>
         <PitchSlotLine slots={slots.filter((s) => s.isBench)} {...lineProps} />

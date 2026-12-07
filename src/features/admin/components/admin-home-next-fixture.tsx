@@ -39,7 +39,7 @@ export function AdminHomeNextFixture({
         <ScoreSide name={fixture.homeTeamName} color={fixture.homeTeamColor} />
         <div className="flex flex-col items-center gap-0.5 text-center">
           <span className="font-display text-4xl tracking-wide text-accent">vs</span>
-          <span className="text-[10px] font-bold tracking-widest text-white/60 uppercase">
+          <span className="text-[0.6875rem] font-bold tracking-widest text-white/60 uppercase">
             {home.tapToEnter}
           </span>
         </div>

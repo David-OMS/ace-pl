@@ -38,40 +38,50 @@ type FantasyTeamScreenProps = {
 
 export function FantasyTeamScreen(props: FantasyTeamScreenProps): React.JSX.Element {
   return (
-    <FantasyTheme className="flex flex-col gap-4 px-4 py-4 pb-8">
-      <header className="flex flex-col gap-1">
-        <p className="text-sm font-bold text-muted">{props.ownerName}</p>
-        <h1 className="truncate font-display text-2xl uppercase">{props.team.name}</h1>
-        <p className="text-xs font-bold text-muted">
+    <FantasyTheme wide className="flex flex-col gap-4 px-4 py-4 pb-8">
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-bold text-muted">{props.ownerName}</p>
+          <h1 className="truncate font-display text-4xl leading-none uppercase sm:text-5xl">
+            {props.team.name}
+          </h1>
+        </div>
+        <p className="bg-hero px-3 py-2 text-sm font-bold text-on-hero">
           {fantasyCopy.rankOf(props.myRank, props.leaderboard.length || 1)}
         </p>
       </header>
       <ClubLimitBanner picks={props.team.picks} />
-      <FantasyGwPanel
-        days={props.gameDays}
-        gameweeks={props.gameweeks}
-        livePicks={props.team.picks}
-        liveFormation={props.team.formation}
-        initialGameDayId={props.selectedGameDayId}
-        initialTopPlayers={props.topPlayers}
-        summaries={props.summaries}
-        transferWindow={props.transferWindow}
-        freeTransfers={props.team.freeTransfers}
-        showEditActions
-        showDeadline
-        showTopPlayers
-        nextFixtures={props.nextFixtures}
-        nowMs={props.nowMs}
-      />
-      {props.gameweeks.length > 0 ? (
-        <ShareSquadButton teamId={props.team.id} teamName={props.team.name} />
-      ) : null}
-      <ButtonLink href={FANTASY_LEADERBOARD_PATH} variant="secondary" fullWidth>
-        {fantasyCopy.leaderboard}
-      </ButtonLink>
-      <FantasyLeaderboardMini rows={props.leaderboard} highlightUserId={props.userId} />
-      <FantasyTransferLog rows={props.transfers} />
-      <FantasyScoringTable />
+      <div className="grid items-start gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-8">
+        <div className="flex flex-col gap-4">
+          <FantasyGwPanel
+            days={props.gameDays}
+            gameweeks={props.gameweeks}
+            livePicks={props.team.picks}
+            liveFormation={props.team.formation}
+            initialGameDayId={props.selectedGameDayId}
+            initialTopPlayers={props.topPlayers}
+            summaries={props.summaries}
+            transferWindow={props.transferWindow}
+            freeTransfers={props.team.freeTransfers}
+            showEditActions
+            showDeadline
+            showTopPlayers
+            nextFixtures={props.nextFixtures}
+            nowMs={props.nowMs}
+          />
+        </div>
+        <div className="flex flex-col gap-4">
+          {props.gameweeks.length > 0 ? (
+            <ShareSquadButton teamId={props.team.id} teamName={props.team.name} />
+          ) : null}
+          <ButtonLink href={FANTASY_LEADERBOARD_PATH} variant="secondary" fullWidth>
+            {fantasyCopy.leaderboard}
+          </ButtonLink>
+          <FantasyLeaderboardMini rows={props.leaderboard} highlightUserId={props.userId} />
+          <FantasyTransferLog rows={props.transfers} />
+          <FantasyScoringTable />
+        </div>
+      </div>
     </FantasyTheme>
   );
 }

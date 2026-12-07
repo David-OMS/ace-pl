@@ -19,7 +19,7 @@ export type FanFixtureRowData = {
   awayTeamColor: string;
 };
 
-type FanFixtureRowProps = {
+export type FanFixtureRowProps = {
   fixture: FanFixtureRowData;
   href: Route;
   score: FixtureListScore | null;
@@ -43,7 +43,7 @@ export function FanFixtureRow({
       centre={centreLabel(fixture, score)}
       centreSub={
         fixture.status === "walkover" ? (
-          <span className="text-[9px] font-bold tracking-wide text-muted uppercase">
+          <span className="text-[0.625rem] font-bold tracking-wide text-muted uppercase">
             {fanFixturesCopy.statuses.walkover}
           </span>
         ) : undefined

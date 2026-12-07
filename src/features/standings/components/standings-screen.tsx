@@ -1,10 +1,11 @@
 import { SamePagePending } from "@/ui/same-page-pending";
 
+import { getTeamCards } from "../queries/get-team-cards";
 import { getTournamentForm } from "../queries/get-tournament-form";
 import type { StandingsTournamentChip } from "../queries/list-standings-tournaments";
 import type { TournamentStandings } from "../queries/get-tournament-standings";
 import { standingsCopy } from "../copy";
-import { StandingsForm } from "./standings-form";
+import { StandingsAwards } from "./standings-awards";
 import { StandingsTable } from "./standings-table";
 import { StandingsTournamentChips } from "./standings-tournament-chips";
 
@@ -19,21 +20,33 @@ export async function StandingsScreen({
   tournaments,
   selectedTournamentId,
 }: StandingsScreenProps): Promise<React.JSX.Element> {
-  const formRows = selectedTournamentId ? await getTournamentForm(selectedTournamentId) : [];
+  const [formRows, cardsByTeam] = selectedTournamentId
+    ? await Promise.all([
+        getTournamentForm(selectedTournamentId),
+        getTeamCards(selectedTournamentId),
+      ])
+    : [[], {}];
+  const formByTeam = new Map(formRows.map((row) => [row.teamId, row.results]));
 
   return (
-    <div className="flex flex-col gap-4 px-4 py-4">
+    <div className="flex flex-col gap-5 px-4 py-4 lg:gap-6">
       <StandingsTournamentChips tournaments={tournaments} selectedId={selectedTournamentId} />
       <SamePagePending>
         <div className="flex flex-col gap-4">
           {standings ? (
             <>
-              <div className="flex items-end justify-between gap-2 px-1">
-                <h1 className="font-display text-xl uppercase">{standingsCopy.title}</h1>
-                <p className="text-xs text-muted">{standings.tournamentName}</p>
+              <div className="flex flex-col gap-1">
+                <p className="text-sm font-bold text-muted">{standings.tournamentName}</p>
+                <h1 className="font-display text-4xl leading-none uppercase sm:text-5xl">
+                  {standingsCopy.tableTitle}
+                </h1>
               </div>
-              <StandingsTable rows={standings.rows} />
-              <StandingsForm rows={orderFormByTable(formRows, standings.rows)} />
+              <StandingsTable rows={standings.rows} formByTeam={formByTeam} />
+              <StandingsAwards
+                rows={standings.rows}
+                formByTeam={formByTeam}
+                cardsByTeam={cardsByTeam}
+              />
             </>
           ) : (
             <p className="text-sm text-muted">{standingsCopy.noTournament}</p>
@@ -42,15 +55,4 @@ export async function StandingsScreen({
       </SamePagePending>
     </div>
   );
-}
-
-function orderFormByTable(
-  formRows: Awaited<ReturnType<typeof getTournamentForm>>,
-  tableRows: TournamentStandings["rows"],
-): Awaited<ReturnType<typeof getTournamentForm>> {
-  const byId = new Map(formRows.map((row) => [row.teamId, row]));
-  return tableRows.flatMap((row) => {
-    const form = byId.get(row.teamId);
-    return form ? [form] : [];
-  });
 }

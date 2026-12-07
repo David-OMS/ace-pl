@@ -6,7 +6,7 @@ export function FantasyScoringTable(): React.JSX.Element {
   const rows = fantasyScoringRows();
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="font-display text-lg uppercase">{fantasyCopy.scoringTitle}</h2>
+      <h2 className="font-display text-2xl uppercase lg:text-3xl">{fantasyCopy.scoringTitle}</h2>
       <p className="text-xs text-muted">{fantasyCopy.scoringHint}</p>
       <div className="overflow-x-auto rounded-card border-2 border-line bg-surface">
         <table className="w-full min-w-[20rem] text-left text-xs">

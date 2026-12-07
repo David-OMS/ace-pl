@@ -1,10 +1,13 @@
-import { PlayerAvatar } from "@/ui/player-avatar";
+import { NEUTRAL_KIT_COLOR } from "@/config/team-colors";
 
+import { KitShirt } from "./kit-shirt";
 import { pitchSlotToneClasses, type PitchSlotTone } from "./pitch-slot-tone";
 
 type FantasyPitchSlotProps = {
   name: string;
-  photoUrl: string | null;
+  /** Kept for callers; the pitch draws kit shirts instead of photos. */
+  photoUrl?: string | null;
+  kitColor?: string | null | undefined;
   badge?: string | null;
   meta?: string | undefined;
   tone?: PitchSlotTone;
@@ -24,7 +27,7 @@ type EmptyPitchSlotProps = {
 // eslint-disable-next-line complexity -- slot chrome variants
 export function FantasyPitchSlot({
   name,
-  photoUrl,
+  kitColor = null,
   badge = null,
   meta,
   tone = "pitch",
@@ -36,23 +39,17 @@ export function FantasyPitchSlot({
   const { nameClass, metaClass } = pitchSlotToneClasses(tone);
   const dimClass = dimmed ? "opacity-40" : "";
   const body = (
-    <>
-      <div className="relative">
-        <PlayerAvatar name={name} photoUrl={photoUrl} size="md" />
-        {badge ? (
-          <span className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-card bg-accent text-[10px] font-bold text-on-accent">
-            {badge}
-          </span>
-        ) : null}
-      </div>
-      <p className={`w-full truncate text-center text-[10px] font-bold ${nameClass}`}>{name}</p>
-      {meta ? (
-        <p className={`w-full truncate text-center text-[10px] font-bold ${metaClass}`}>{meta}</p>
-      ) : null}
-    </>
+    <SlotBody
+      name={name}
+      kitColor={kitColor}
+      badge={badge}
+      meta={meta}
+      nameClass={nameClass}
+      metaClass={metaClass}
+    />
   );
 
-  const className = `relative flex w-16 flex-col items-center gap-1 ${dimClass}`;
+  const className = `relative flex w-[4.6rem] flex-col items-center sm:w-24 ${dimClass}`;
   if (!onSelect) return <div className={className}>{body}</div>;
 
   const ringClass = selected
@@ -73,21 +70,55 @@ export function EmptyPitchSlot({
   tone = "pitch",
   onSelect,
 }: EmptyPitchSlotProps): React.JSX.Element {
-  const { emptyClass, plusBorder, plusBg } = pitchSlotToneClasses(tone);
+  const { emptyClass } = pitchSlotToneClasses(tone);
   return (
     <button
       type="button"
       onClick={onSelect}
-      className="relative flex w-16 flex-col items-center gap-1"
+      className={`relative flex w-[4.6rem] flex-col items-center gap-1 sm:w-24 ${tone === "pitch" ? "" : "rounded-card bg-pitch py-1"}`}
     >
-      <span
-        className={`grid size-10 place-items-center border-2 border-dashed text-xs font-bold ${plusBorder} ${plusBg}`}
-      >
-        +
-      </span>
-      <span className={`w-full truncate text-center text-[10px] font-bold ${emptyClass}`}>
+      <KitShirt color={null} className="h-11 w-[3.3rem] sm:h-14 sm:w-[4.2rem]" />
+      <span className={`w-full truncate text-center text-[0.6875rem] font-bold ${emptyClass}`}>
         {label}
       </span>
     </button>
+  );
+}
+
+function SlotBody(props: {
+  name: string;
+  kitColor: string | null;
+  badge: string | null;
+  meta: string | undefined;
+  nameClass: string;
+  metaClass: string;
+}): React.JSX.Element {
+  const { name, kitColor, badge, meta, nameClass, metaClass } = props;
+  return (
+    <>
+      <div className="relative">
+        <KitShirt
+          color={kitColor ?? NEUTRAL_KIT_COLOR}
+          className="h-11 w-[3.3rem] drop-shadow-[0_3px_0_rgb(0_0_0_/_0.35)] sm:h-14 sm:w-[4.2rem]"
+        />
+        {badge ? (
+          <span className="absolute -top-1 -right-1.5 grid size-5 place-items-center border-2 border-hero bg-accent text-[0.6875rem] font-bold text-on-accent">
+            {badge}
+          </span>
+        ) : null}
+      </div>
+      <p
+        className={`max-w-full truncate px-1.5 py-px text-center text-xs font-bold sm:text-xs ${nameClass}`}
+      >
+        {name}
+      </p>
+      {meta ? (
+        <p
+          className={`max-w-full truncate px-1.5 text-center text-[0.6875rem] font-bold ${metaClass}`}
+        >
+          {meta}
+        </p>
+      ) : null}
+    </>
   );
 }

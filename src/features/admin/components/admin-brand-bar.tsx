@@ -14,7 +14,7 @@ export function AdminBrandBar({ initialMode }: AdminBrandBarProps): React.JSX.El
           {adminCopy.brandPrimary}{" "}
           <span className="bg-accent px-1 text-on-accent">{adminCopy.brandAccent}</span>
         </p>
-        <span className="bg-hot px-1.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-on-hot uppercase">
+        <span className="bg-hot px-1.5 py-0.5 text-[0.6875rem] font-bold tracking-[0.14em] text-on-hot uppercase">
           {adminCopy.tag}
         </span>
       </div>

@@ -56,11 +56,15 @@ type PlayerDb = {
   photo_path: string | null;
 };
 
+type TeamDb = { id: string; name: string; color: string | null };
+type TeamInfo = { name: string; color: string | null };
+
 export function buildHomeStatBoards(input: {
   appearances: readonly AppearanceDb[];
   events: readonly EventDb[];
   fixtures: readonly FixtureDb[];
   players: readonly PlayerDb[];
+  teams?: readonly TeamDb[];
 }): HomeStatBoard[] {
   const positionById = new Map(input.players.map((p) => [p.id, p.position]));
   const appearances = input.appearances.map((row) => ({
@@ -69,9 +73,10 @@ export function buildHomeStatBoards(input: {
   }));
   const totals = buildTotals({ ...input, appearances });
   const playerById = new Map(input.players.map((p) => [p.id, p]));
+  const teamByPlayer = teamsByPlayer(input.appearances, input.teams ?? []);
   return HOME_METRICS.map((metric) => ({
     metric,
-    entries: mapEntries(topByMetric(totals, metric, TOP_N), metric, playerById),
+    entries: mapEntries(topByMetric(totals, metric, TOP_N), metric, { playerById, teamByPlayer }),
   }));
 }
 
@@ -141,19 +146,36 @@ function cleanSheetsFor(input: {
   );
 }
 
+/** Each player's club in this tournament (the team they last appeared for). */
+function teamsByPlayer(
+  appearances: readonly AppearanceDb[],
+  teams: readonly TeamDb[],
+): Map<string, TeamInfo> {
+  const teamById = new Map(teams.map((t) => [t.id, { name: t.name, color: t.color }]));
+  const result = new Map<string, TeamInfo>();
+  for (const row of appearances) {
+    const team = teamById.get(row.team_id);
+    if (team) result.set(row.player_id, team);
+  }
+  return result;
+}
+
 function mapEntries(
   rows: PlayerStatTotals[],
   metric: LeaderboardMetric,
-  playerById: Map<string, PlayerDb>,
+  lookups: { playerById: Map<string, PlayerDb>; teamByPlayer: Map<string, TeamInfo> },
 ): HomeStatEntry[] {
   return rows.map((row) => {
-    const player = playerById.get(row.playerId);
+    const player = lookups.playerById.get(row.playerId);
+    const team = lookups.teamByPlayer.get(row.playerId);
     return {
       playerId: row.playerId,
       name: player?.name ?? "?",
       position: player?.position ?? "MID",
       photoUrl: playerPhotoUrl(player?.photo_path),
       value: row[metric],
+      teamName: team?.name ?? null,
+      teamColor: team?.color ?? null,
     };
   });
 }

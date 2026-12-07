@@ -29,7 +29,7 @@ export function FantasyPitchOutfield(props: FantasyPitchLinesProps): React.JSX.E
   return (
     <>
       {lineKeys.map((line) => (
-        <div key={line} className="flex flex-wrap justify-center gap-3">
+        <div key={line} className="flex justify-center gap-1 sm:gap-4">
           {props.slots
             .filter((s) => s.line === line)
             .map((slot) => (
@@ -78,6 +78,7 @@ function PitchCell(
       <FantasyPitchSlot
         name={pick.name}
         photoUrl={pick.photoUrl}
+        kitColor={pick.clubColor}
         badge={badgeFor(pick)}
         meta={override?.meta ?? (onSelect ? formatFantasyPrice(pick.price) : undefined)}
         tone={tone}

@@ -63,7 +63,7 @@ function FormationSheet(args: {
   return (
     <FantasyBottomSheet onClose={args.onClose} maxHeightClass="max-h-[70vh]">
       <div className="flex items-center justify-between border-b-2 border-line px-4 py-3">
-        <p className="font-display text-lg uppercase">{fantasyCopy.pickFormation}</p>
+        <p className="font-display text-2xl uppercase lg:text-3xl">{fantasyCopy.pickFormation}</p>
         <button type="button" className="text-sm font-bold" onClick={args.onClose}>
           {fantasyCopy.closePicker}
         </button>

@@ -14,7 +14,7 @@ export function HomeFraudWatch({ entries }: HomeFraudWatchProps): React.JSX.Elem
 
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="px-1 font-display text-lg uppercase">{fraudWatchCopy.title}</h2>
+      <h2 className="px-1 font-display text-2xl uppercase lg:text-3xl">{fraudWatchCopy.title}</h2>
       <div className="bg-[repeating-linear-gradient(-45deg,var(--color-hazard)_0_14px,var(--color-hazard-alt)_14px_28px)] p-3">
         <ul className="flex flex-col gap-2">
           {entries.map((entry) => (

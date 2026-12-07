@@ -5,6 +5,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server-client";
 import type { FantasyPickView, MyFantasyTeam } from "./get-my-fantasy-team";
 import { loadFantasyPrices } from "./load-fantasy-prices";
 import { mapFantasyPicks } from "./map-fantasy-picks";
+import { withClubColors } from "./with-club-colors";
 
 export type PublicFantasyTeam = MyFantasyTeam & {
   ownerName: string;
@@ -34,7 +35,10 @@ export async function getFantasyTeamById(teamId: string): Promise<PublicFantasyT
 
   const playerIds = (pickRows ?? []).map((p) => p.player_id);
   const ranks = await loadFantasyPrices(playerIds);
-  const picks: FantasyPickView[] = mapFantasyPicks(pickRows ?? [], ranks);
+  const picks: FantasyPickView[] = await withClubColors(
+    mapFantasyPicks(pickRows ?? [], ranks),
+    team.tournament_id,
+  );
 
   return {
     id: team.id,
