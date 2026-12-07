@@ -38,7 +38,7 @@ export default async function TournamentFixturesPage({
   const scores = await loadFanFixtureScores(scoreInputs);
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 pb-4">
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 pb-4 md:max-w-3xl">
       <PageHeader
         title={fixturesCopy.manageTitle}
         back={{ href: adminTournamentPath(tournament.id), label: tournament.name }}

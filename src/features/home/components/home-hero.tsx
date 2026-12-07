@@ -9,8 +9,10 @@ type HomeHeroProps = { hero: HomeHeroData | null; nowMs: number };
 export function HomeHero({ hero, nowMs }: HomeHeroProps): React.JSX.Element {
   if (!hero) {
     return (
-      <section className="border-b-2 border-line bg-accent px-4 py-6 text-on-accent">
-        <p className="font-display text-2xl uppercase">{homeCopy.tournamentIdle}</p>
+      <section className="border-b-2 border-line bg-accent py-6 text-on-accent">
+        <p className="mx-auto max-w-xl px-4 font-display text-2xl uppercase md:max-w-3xl lg:max-w-6xl lg:px-8">
+          {homeCopy.tournamentIdle}
+        </p>
       </section>
     );
   }
@@ -22,7 +24,7 @@ export function HomeHero({ hero, nowMs }: HomeHeroProps): React.JSX.Element {
         aria-hidden
         className="pointer-events-none absolute -top-16 -right-16 size-72 rounded-full border-[24px] border-on-accent/10"
       />
-      <div className="relative flex flex-col gap-5 px-4 py-6">
+      <div className="relative mx-auto flex max-w-xl flex-col gap-5 px-4 py-6 md:max-w-3xl lg:max-w-6xl lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-8 lg:py-12">
         <HeroIntro hero={hero} />
         {showDeadline && hero.deadlineMs !== null ? (
           <DeadlineBox
@@ -38,7 +40,7 @@ export function HomeHero({ hero, nowMs }: HomeHeroProps): React.JSX.Element {
 
 function DeadlineBox(props: { deadlineMs: number; label: string; nowMs: number }) {
   return (
-    <div className="flex flex-col gap-3 bg-hero p-4 text-on-hero shadow-[6px_6px_0_var(--ace-hot)]">
+    <div className="flex flex-col gap-3 bg-hero p-4 text-on-hero shadow-[6px_6px_0_var(--ace-hot)] lg:w-96 lg:shrink-0 lg:p-6">
       <p className="text-sm font-bold text-accent">{homeCopy.fantasyDeadline(props.label)}</p>
       <DeadlineCountdown deadlineMs={props.deadlineMs} initialNowMs={props.nowMs} />
       <a
@@ -83,11 +85,11 @@ function HeroStat({ value, label }: { value: string; label: string }): React.JSX
 
 function HeroIntro({ hero }: { hero: HomeHeroData }): React.JSX.Element {
   return (
-    <div className="flex flex-col">
+    <div className="flex min-w-0 flex-1 flex-col">
       <p className="text-xs font-bold">
         {hero.gameweekLabel ? homeCopy.heroEyebrow(hero.gameweekLabel) : homeCopy.heroIdle}
       </p>
-      <h1 className="mt-1 font-display text-4xl leading-none uppercase sm:text-5xl">
+      <h1 className="mt-1 font-display text-4xl leading-none uppercase sm:text-5xl lg:text-7xl">
         {hero.tournamentName}
       </h1>
       <p className="mt-2 text-sm font-bold">

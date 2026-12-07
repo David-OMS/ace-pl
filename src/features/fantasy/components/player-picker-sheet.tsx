@@ -36,7 +36,7 @@ export function PlayerPickerSheet({
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end bg-ink/40">
       <button type="button" className="min-h-0 flex-1" aria-label="Close" onClick={onClose} />
-      <div className="max-h-[70vh] overflow-hidden rounded-t-card border-2 border-line bg-surface">
+      <div className="mx-auto max-h-[70vh] w-full max-w-xl overflow-hidden rounded-t-card border-2 border-line bg-surface md:max-w-2xl">
         <PickerHeader slot={slot} onClose={onClose} />
         {hasPlayer ? (
           <button

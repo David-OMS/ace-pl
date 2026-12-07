@@ -59,7 +59,7 @@ function SheetPanel(args: {
     <div
       role="dialog"
       aria-modal="true"
-      className={`pointer-events-auto ${args.maxHeightClass} overflow-hidden rounded-t-card bg-surface ${frame}`}
+      className={`pointer-events-auto mx-auto w-full max-w-xl md:max-w-2xl ${args.maxHeightClass} overflow-hidden rounded-t-card bg-surface ${frame}`}
     >
       {args.children}
     </div>

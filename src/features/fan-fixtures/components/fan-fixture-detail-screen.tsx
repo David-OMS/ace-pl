@@ -27,7 +27,7 @@ export function FanFixtureDetailScreen({
 }: FanFixtureDetailScreenProps): React.JSX.Element {
   const { match, mode, showScore } = detail;
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-4">
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-4 md:max-w-3xl">
       <PageHeader
         title={fanFixturesCopy.detailTitle}
         back={{ href: FAN_FIXTURES_PATH, label: fanFixturesCopy.back }}

@@ -15,7 +15,7 @@ type PlayerEditScreenProps = {
 
 export function PlayerEditScreen({ player, claimUrl }: PlayerEditScreenProps): React.JSX.Element {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4">
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4 md:max-w-3xl">
       <PageHeader
         title={player ? player.name : playersCopy.newPlayerTitle}
         back={{ href: ADMIN_PLAYERS_PATH, label: playersCopy.backToPlayers }}

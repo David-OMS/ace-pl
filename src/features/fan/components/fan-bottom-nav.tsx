@@ -12,10 +12,10 @@ export function FanBottomNav(): React.JSX.Element {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-surface pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-surface pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
       aria-label="Main"
     >
-      <ul className="mx-auto flex max-w-xl justify-around px-1 pt-2">
+      <ul className="mx-auto flex max-w-xl justify-around px-1 pt-2 md:max-w-3xl">
         {FAN_NAV_ITEMS.map((item) => {
           const active = isFanNavActive(pathname, item);
           return (

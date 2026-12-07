@@ -39,7 +39,7 @@ export function AdminHomeScreen({
       : null;
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 pb-4">
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 pb-4 md:max-w-3xl">
       {ready ? (
         <>
           <AdminHomeNextFixture fixture={snapshot.nextFixture} />
