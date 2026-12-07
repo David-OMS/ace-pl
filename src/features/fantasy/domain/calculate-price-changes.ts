@@ -48,7 +48,7 @@ export function projectPrice(player: PriceSnapshot, rules: PriceChangeRules): nu
   return clampPrice(player.price + priceSteps(player, rules) * rules.step, rules);
 }
 
-/** One gameweek evaluation (ACE PL rule: +0.1m per 7 in, −0.1m per 5 out). */
+/** One gameweek evaluation (ACE PL rule: +0.1m per 2 in, −0.1m per 2 out). */
 export function calculatePriceChanges(
   players: readonly PriceSnapshot[],
   rules: PriceChangeRules,
