@@ -101,7 +101,9 @@ export function FantasyTransfersScreen({
           <Icon icon={ChevronLeft} size="sm" />
           {fantasyCopy.backToFantasy}
         </SoftNavLink>
-        <h1 className="truncate font-display text-lg uppercase">{fantasyCopy.transfersTitle}</h1>
+        <h1 className="truncate font-display text-2xl uppercase lg:text-3xl">
+          {fantasyCopy.transfersTitle}
+        </h1>
       </header>
       <TransfersAllowance
         bank={draft.bank}

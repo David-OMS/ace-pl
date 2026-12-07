@@ -35,7 +35,9 @@ function StatCell({
       : stat[cell.key];
   return (
     <div className="border-2 border-line-soft bg-surface px-2 py-2 text-center">
-      <dt className="text-[10px] font-bold tracking-wide text-muted uppercase">{cell.label}</dt>
+      <dt className="text-[0.6875rem] font-bold tracking-wide text-muted uppercase">
+        {cell.label}
+      </dt>
       <dd className="font-display text-lg">{value}</dd>
     </div>
   );

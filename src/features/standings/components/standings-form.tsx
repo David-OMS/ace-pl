@@ -12,7 +12,7 @@ export function StandingsForm({ rows }: StandingsFormProps): React.JSX.Element |
 
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="font-display text-lg uppercase">{standingsCopy.formTitle}</h2>
+      <h2 className="font-display text-2xl uppercase lg:text-3xl">{standingsCopy.formTitle}</h2>
       <Card className="p-0">
         <ul>
           {rows.map((row) => (

@@ -29,7 +29,7 @@ export function FixturesDayGroup({
           {fixturesCopy.gameweekHeading(group.gameDay.gameweek ?? 0, group.gameDay.label)}
         </h3>
         <span
-          className={`border px-2 py-0.5 text-[10px] font-extrabold tracking-wide uppercase ${
+          className={`border px-2 py-0.5 text-[0.6875rem] font-extrabold tracking-wide uppercase ${
             live ? "border-line bg-accent text-on-accent" : "border-line bg-surface-alt text-ink"
           }`}
         >

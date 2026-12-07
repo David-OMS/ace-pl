@@ -55,7 +55,7 @@ function ScoreCell(args: {
         {display}
       </p>
       <p
-        className={`text-[10px] font-bold tracking-wide uppercase ${args.emphasize ? "" : "text-muted"}`}
+        className={`text-[0.6875rem] font-bold tracking-wide uppercase ${args.emphasize ? "" : "text-muted"}`}
       >
         {args.label}
         {args.linked ? " ›" : ""}

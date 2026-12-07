@@ -20,9 +20,9 @@ export function FanTopNav(): React.JSX.Element {
             <li key={item.href}>
               <SoftNavLink
                 href={item.href}
-                className={`flex min-h-10 items-center gap-2 border-2 px-3 text-sm font-bold ${
+                className={`flex min-h-11 items-center gap-2 border-2 px-4 text-base font-bold ${
                   active
-                    ? "border-line bg-accent text-on-accent"
+                    ? "border-line bg-ink text-canvas"
                     : "border-transparent text-muted hover:border-line hover:text-ink"
                 }`}
               >

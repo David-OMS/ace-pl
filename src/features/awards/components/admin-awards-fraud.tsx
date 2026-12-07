@@ -85,7 +85,7 @@ export function AdminAwardsFraud({
         <form action={addAction} className="flex flex-col gap-2">
           <SelectField label={awardsCopy.pickSubject} name="subject" options={options} />
           <label className="flex flex-col gap-1">
-            <span className="text-[10px] font-extrabold tracking-wide text-muted uppercase">
+            <span className="text-[0.6875rem] font-extrabold tracking-wide text-muted uppercase">
               {awardsCopy.captionLabel}
             </span>
             <input

@@ -12,7 +12,7 @@ export function HomeFantasyCard({ fantasy }: HomeFantasyCardProps): React.JSX.El
   return (
     <section className="flex flex-col gap-2">
       <div className="flex items-end justify-between px-1">
-        <h2 className="font-display text-lg uppercase">{homeCopy.fantasy}</h2>
+        <h2 className="font-display text-2xl uppercase lg:text-3xl">{homeCopy.fantasy}</h2>
         {fantasy.kind === "has_team" ? (
           <SoftNavLink href={FAN_FANTASY_PATH} className="text-xs font-bold text-muted">
             {homeCopy.fantasyOpen}

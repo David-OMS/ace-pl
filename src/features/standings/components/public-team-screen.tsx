@@ -26,7 +26,7 @@ export function PublicTeamScreen({ team, backHref }: PublicTeamScreenProps): Rea
         </div>
       </div>
       <section className="flex flex-col gap-2">
-        <h2 className="font-display text-lg uppercase">{standingsCopy.squadTitle}</h2>
+        <h2 className="font-display text-2xl uppercase lg:text-3xl">{standingsCopy.squadTitle}</h2>
         {team.squad.length === 0 ? (
           <p className="text-sm text-muted">{standingsCopy.squadEmpty}</p>
         ) : (

@@ -78,7 +78,7 @@ export function EmptyPitchSlot({
       className={`relative flex w-[4.6rem] flex-col items-center gap-1 sm:w-24 ${tone === "pitch" ? "" : "rounded-card bg-pitch py-1"}`}
     >
       <KitShirt color={null} className="h-11 w-[3.3rem] sm:h-14 sm:w-[4.2rem]" />
-      <span className={`w-full truncate text-center text-[10px] font-bold ${emptyClass}`}>
+      <span className={`w-full truncate text-center text-[0.6875rem] font-bold ${emptyClass}`}>
         {label}
       </span>
     </button>
@@ -102,18 +102,20 @@ function SlotBody(props: {
           className="h-11 w-[3.3rem] drop-shadow-[0_3px_0_rgb(0_0_0_/_0.35)] sm:h-14 sm:w-[4.2rem]"
         />
         {badge ? (
-          <span className="absolute -top-1 -right-1.5 grid size-5 place-items-center border-2 border-hero bg-accent text-[10px] font-bold text-on-accent">
+          <span className="absolute -top-1 -right-1.5 grid size-5 place-items-center border-2 border-hero bg-accent text-[0.6875rem] font-bold text-on-accent">
             {badge}
           </span>
         ) : null}
       </div>
       <p
-        className={`max-w-full truncate px-1.5 py-px text-center text-[11px] font-bold sm:text-xs ${nameClass}`}
+        className={`max-w-full truncate px-1.5 py-px text-center text-xs font-bold sm:text-xs ${nameClass}`}
       >
         {name}
       </p>
       {meta ? (
-        <p className={`max-w-full truncate px-1.5 text-center text-[10px] font-bold ${metaClass}`}>
+        <p
+          className={`max-w-full truncate px-1.5 text-center text-[0.6875rem] font-bold ${metaClass}`}
+        >
           {meta}
         </p>
       ) : null}

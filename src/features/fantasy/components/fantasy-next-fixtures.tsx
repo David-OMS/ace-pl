@@ -13,10 +13,10 @@ export function FantasyNextFixtures({ next }: FantasyNextFixturesProps): React.J
   return (
     <section className="rounded-card border-2 border-line bg-surface p-3">
       <div className="mb-2 flex items-baseline justify-between gap-2">
-        <p className="text-[11px] font-bold tracking-wider text-muted uppercase">
+        <p className="text-xs font-bold tracking-wider text-muted uppercase">
           {fantasyCopy.nextFixturesTitle(next.gameweek)}
         </p>
-        <p className="text-[11px] font-bold text-muted">{formatGameDay(next.playedOn)}</p>
+        <p className="text-xs font-bold text-muted">{formatGameDay(next.playedOn)}</p>
       </div>
       <ul>
         {next.fixtures.map((fixture) => (

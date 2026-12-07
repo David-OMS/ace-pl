@@ -36,7 +36,7 @@ export function FixturesPanel({
         <div className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-2">
             <h3 className="font-display text-lg uppercase">{fixturesCopy.undatedTitle}</h3>
-            <span className="border border-hot bg-hot px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-on-hot uppercase">
+            <span className="border border-hot bg-hot px-2 py-0.5 text-[0.6875rem] font-extrabold tracking-wide text-on-hot uppercase">
               {fixturesCopy.undatedPill}
             </span>
           </div>

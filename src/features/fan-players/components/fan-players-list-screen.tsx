@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 
@@ -121,7 +121,7 @@ function ViewChip({
     <button
       type="button"
       onClick={onClick}
-      className={`border-2 px-3 py-1.5 text-[10px] font-extrabold tracking-wide uppercase ${
+      className={`border-2 px-3 py-1.5 text-[0.6875rem] font-extrabold tracking-wide uppercase ${
         active ? "border-line bg-accent text-on-accent" : "border-line-soft bg-surface text-muted"
       }`}
     >

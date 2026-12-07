@@ -19,7 +19,7 @@ export function PlayerCard({ player }: { player: FanPlayerListItem }): React.JSX
         className="flex items-end justify-between gap-2 px-3 pt-4 pb-3"
         style={{ backgroundColor: color, color: crestInkForBackground(color) }}
       >
-        <span className="bg-hero px-2 py-0.5 text-[11px] font-bold text-on-hero">
+        <span className="bg-hero px-2 py-0.5 text-xs font-bold text-on-hero">
           {fanPlayersCopy.position(player.position)}
         </span>
         <PlayerAvatar name={player.name} photoUrl={player.photoUrl} size="lg" />

@@ -22,7 +22,7 @@ export function FantasyGwTopPlayers({
   return (
     <section className="flex flex-col gap-2">
       <div className="flex items-end justify-between px-1">
-        <h2 className="font-display text-lg uppercase">{fantasyCopy.gwTopPlayers}</h2>
+        <h2 className="font-display text-2xl uppercase lg:text-3xl">{fantasyCopy.gwTopPlayers}</h2>
         <SoftNavLink
           href={fantasyGwPlayersPath(gameDayId)}
           className="text-xs font-bold text-muted"

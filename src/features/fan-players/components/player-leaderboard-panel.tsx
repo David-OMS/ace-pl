@@ -89,7 +89,7 @@ function MetricChip({
     <button
       type="button"
       onClick={onClick}
-      className={`shrink-0 border-2 px-2.5 py-1 text-[10px] font-extrabold tracking-wide uppercase ${
+      className={`shrink-0 border-2 px-2.5 py-1 text-[0.6875rem] font-extrabold tracking-wide uppercase ${
         active ? "border-line bg-accent text-on-accent" : "border-line-soft bg-surface text-muted"
       }`}
     >

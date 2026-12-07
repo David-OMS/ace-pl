@@ -38,7 +38,7 @@ export function DeadlineCountdown({
             <span className="font-display text-3xl tabular-nums sm:text-4xl">
               {String(value).padStart(2, "0")}
             </span>
-            <span className="text-[11px] font-bold text-on-hero/70">{unit.label}</span>
+            <span className="text-xs font-bold text-on-hero/70">{unit.label}</span>
           </div>
         );
       })}

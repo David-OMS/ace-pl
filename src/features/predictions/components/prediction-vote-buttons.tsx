@@ -22,10 +22,10 @@ export function PredictionVoteButtons({
   compact,
   onVote,
 }: PredictionVoteButtonsProps): React.JSX.Element {
-  const size = compact ? "px-1 py-1.5 text-xs" : "px-2 py-3 text-sm";
+  const size = compact ? "min-h-11 px-1 py-2 text-sm" : "min-h-12 px-2 py-3 text-base";
   return (
     <>
-      <p className={compact ? "text-[11px] text-muted" : "text-sm text-muted"}>
+      <p className={compact ? "text-sm text-muted" : "text-base text-muted"}>
         {predictionCopy.prompt}
       </p>
       <div className="grid grid-cols-3 gap-2">
@@ -37,7 +37,7 @@ export function PredictionVoteButtons({
               type="button"
               disabled={pending}
               onClick={() => onVote(pick)}
-              className={`rounded-xl border-2 border-line font-bold break-words transition-transform active:scale-95 disabled:opacity-60 ${fill ? "" : "bg-surface"} ${size}`}
+              className={`rounded-card border-2 border-line font-bold break-words transition-transform active:scale-95 disabled:opacity-60 ${fill ? "" : "bg-surface"} ${size}`}
               style={
                 fill ? { backgroundColor: fill, color: crestInkForBackground(fill) } : undefined
               }

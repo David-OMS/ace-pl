@@ -41,12 +41,12 @@ export function AdminAwardsBaller({
     <section className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="font-display text-lg uppercase">{awardsCopy.ballerTitle}</h2>
-        <span className="border border-line bg-surface-alt px-2 py-0.5 text-[10px] font-extrabold tracking-wide uppercase">
+        <span className="border border-line bg-surface-alt px-2 py-0.5 text-[0.6875rem] font-extrabold tracking-wide uppercase">
           {statusLabel}
         </span>
       </div>
       <Card className="flex flex-col gap-2">
-        <p className="text-[11px] font-extrabold tracking-wide text-muted uppercase">
+        <p className="text-xs font-extrabold tracking-wide text-muted uppercase">
           {awardsCopy.ballerShortlist}
         </p>
         {list.length === 0 ? (
@@ -69,7 +69,7 @@ export function AdminAwardsBaller({
             <input type="hidden" name="tournamentId" value={tournamentId} />
             <input type="hidden" name="tournamentName" value={tournamentName} />
             <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-extrabold tracking-wide text-muted uppercase">
+              <span className="text-[0.6875rem] font-extrabold tracking-wide text-muted uppercase">
                 {awardsCopy.votingDeadline}
               </span>
               <input

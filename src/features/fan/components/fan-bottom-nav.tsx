@@ -22,7 +22,7 @@ export function FanBottomNav(): React.JSX.Element {
             <li key={item.href} className="flex-1">
               <SoftNavLink
                 href={item.href}
-                className={`flex min-h-11 flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${
+                className={`flex min-h-11 flex-col items-center justify-center gap-0.5 text-xs font-bold ${
                   active ? "text-ink" : "text-muted"
                 }`}
               >

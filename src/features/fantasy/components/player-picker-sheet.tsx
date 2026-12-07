@@ -63,7 +63,7 @@ function PickerHeader({
   return (
     <div className="flex items-center justify-between border-b-2 border-line px-4 py-3">
       <div>
-        <p className="font-display text-lg uppercase">
+        <p className="font-display text-2xl uppercase lg:text-3xl">
           {slot.isBench ? fantasyCopy.bench : slot.position}
         </p>
         <p className="text-xs text-muted">{fantasyCopy.pickFromPool}</p>

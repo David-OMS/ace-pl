@@ -37,7 +37,7 @@ function StatBox({ label, value }: { label: string; value: string }): React.JSX.
   return (
     <div className="rounded-card border-2 border-line bg-surface px-2 py-3 text-center">
       <p className="font-display text-2xl">{value}</p>
-      <p className="text-[10px] font-bold tracking-wide text-muted uppercase">{label}</p>
+      <p className="text-[0.6875rem] font-bold tracking-wide text-muted uppercase">{label}</p>
     </div>
   );
 }

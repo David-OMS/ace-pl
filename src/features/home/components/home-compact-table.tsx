@@ -23,7 +23,7 @@ export function HomeCompactTable({ rows }: HomeCompactTableProps): React.JSX.Ele
   return (
     <section className="flex flex-col gap-2">
       <div className="flex items-end justify-between px-1">
-        <SoftNavLink href={FAN_LEAGUE_PATH} className="font-display text-lg uppercase">
+        <SoftNavLink href={FAN_LEAGUE_PATH} className="font-display text-2xl uppercase lg:text-3xl">
           {homeCopy.table}
         </SoftNavLink>
         <SoftNavLink href={FAN_LEAGUE_PATH} className="text-xs font-bold text-muted">
@@ -46,7 +46,7 @@ function TableHeader(): React.JSX.Element {
   return (
     <SoftNavLink
       href={FAN_LEAGUE_PATH}
-      className={`${ROW_GRID} border-b-2 border-l-[6px] border-b-line border-l-transparent py-2 text-[10px] font-extrabold tracking-wide text-muted uppercase`}
+      className={`${ROW_GRID} border-b-2 border-l-[6px] border-b-line border-l-transparent py-2 text-[0.6875rem] font-extrabold tracking-wide text-muted uppercase`}
     >
       <span>{standingsCopy.columns.pos}</span>
       <span>{standingsCopy.columns.team}</span>

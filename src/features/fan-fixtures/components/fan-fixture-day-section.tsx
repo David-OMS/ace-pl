@@ -36,7 +36,7 @@ export function FanFixtureDaySection({
     <section className="flex flex-col gap-2">
       <DayHeading label={group.gameDay.label} upcoming={resolvedPill === "upcoming"} />
       {upcoming.length > 0 ? (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="flex flex-col gap-4">
           {upcoming.map((fixture) => (
             <FanMatchCard
               key={fixture.id}
@@ -65,7 +65,7 @@ function DayHeading(props: { label: string; upcoming: boolean }): React.JSX.Elem
     <div className="flex items-baseline justify-between gap-2 px-1">
       <h2 className="font-display text-2xl uppercase">{props.label}</h2>
       <span
-        className={`border px-2 py-0.5 text-[10px] font-extrabold tracking-wide uppercase ${
+        className={`border px-2 py-0.5 text-[0.6875rem] font-extrabold tracking-wide uppercase ${
           props.upcoming
             ? "border-line bg-accent text-on-accent"
             : "border-line bg-surface-alt text-ink"

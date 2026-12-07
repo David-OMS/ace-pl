@@ -46,7 +46,7 @@ export function FantasyPitchView({
         <FantasyPitchOutfield {...shared} />
       </FantasyPitchSurface>
       <div className="rounded-card border-2 border-line bg-surface p-3">
-        <p className="mb-2 text-[11px] font-bold tracking-wider text-muted uppercase">
+        <p className="mb-2 text-xs font-bold tracking-wider text-muted uppercase">
           Bench · auto-sub
         </p>
         <FantasyPitchBench {...shared} />
