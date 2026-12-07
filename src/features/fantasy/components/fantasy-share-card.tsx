@@ -1,6 +1,7 @@
 import { SHARE_IMAGE_COLORS as C } from "@/config/share-image";
 
 import type { FantasyGameweekPickView } from "../queries/get-fantasy-team-gameweek";
+import { ShareKitShirt } from "./share-kit-shirt";
 
 export type FantasyShareCardData = {
   teamName: string;
@@ -44,7 +45,7 @@ function Pitch({ starters }: { starters: readonly FantasyGameweekPickView[] }) {
         justifyContent: "space-around",
         flexGrow: 1,
         margin: "0 56px",
-        padding: "24px 0",
+        padding: "12px 0",
         border: `6px solid ${C.ink}`,
         borderBottom: "none",
         backgroundImage: `repeating-linear-gradient(180deg, ${C.grass} 0px, ${C.grass} 70px, ${C.grassAlt} 70px, ${C.grassAlt} 140px)`,
@@ -68,6 +69,7 @@ function PlayerChip({ pick, dark = false }: { pick: FantasyGameweekPickView; dar
   const badge = pick.isCaptain ? " (C)" : pick.isVice ? " (V)" : "";
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 200 }}>
+      <ShareKitShirt color={pick.clubColor} width={dark ? 64 : 104} />
       <div
         style={{
           display: "flex",
@@ -75,7 +77,8 @@ function PlayerChip({ pick, dark = false }: { pick: FantasyGameweekPickView; dar
           fontWeight: 800,
           background: dark ? C.paper : C.ink,
           color: dark ? C.ink : C.white,
-          padding: "6px 12px",
+          padding: "4px 12px",
+          marginTop: 4,
           maxWidth: 200,
           overflow: "hidden",
         }}
@@ -106,7 +109,7 @@ function ShareTopBar({ label }: { label: string }): React.JSX.Element {
         justifyContent: "space-between",
         alignItems: "center",
         background: C.lime,
-        padding: "36px 56px",
+        padding: "28px 56px",
         borderBottom: `6px solid ${C.ink}`,
       }}
     >
@@ -134,7 +137,7 @@ function ShareSummary({ data }: { data: FantasyShareCardData }): React.JSX.Eleme
         display: "flex",
         justifyContent: "space-between",
         alignItems: "flex-end",
-        padding: "36px 56px 28px",
+        padding: "28px 56px 24px",
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", maxWidth: 680 }}>
@@ -175,7 +178,7 @@ function ShareBench({ bench }: { bench: readonly FantasyGameweekPickView[] }) {
         display: "flex",
         alignItems: "center",
         gap: 24,
-        padding: "20px 56px",
+        padding: "16px 56px",
         background: C.white,
         borderTop: `6px solid ${C.ink}`,
       }}
