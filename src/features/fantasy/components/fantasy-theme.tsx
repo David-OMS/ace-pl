@@ -3,11 +3,7 @@ type FantasyThemeProps = {
   className?: string;
 };
 
-/** Local Retro Kit scope for fantasy screens. */
+/** Fantasy screens share the site theme (lime/ink, green grass pitch). */
 export function FantasyTheme({ children, className = "" }: FantasyThemeProps): React.JSX.Element {
-  return (
-    <div data-theme="retro" className={`min-h-full bg-canvas text-ink ${className}`}>
-      {children}
-    </div>
-  );
+  return <div className={`min-h-full bg-canvas text-ink ${className}`}>{children}</div>;
 }

@@ -43,6 +43,8 @@ export const homeCopy = {
   statsLink: "Stats →",
   fantasy: "Your fantasy",
   fantasyOpen: "Open →",
+  fantasyOpenButton: "Open",
+  fantasyPoints: (points: number): string => `${points} pts`,
   fantasyCreate: "Create a team",
   fantasySignIn: "Sign in to play fantasy",
   fantasyIdle: "Pick your squad once you're signed in.",

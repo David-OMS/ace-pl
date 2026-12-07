@@ -48,7 +48,13 @@ export function PredictionPoll({
       {poll.myPick !== null || !poll.open ? (
         <PredictionResultBars poll={poll} labels={labels} colors={colors} compact={compact} />
       ) : (
-        <PredictionVoteButtons labels={labels} pending={pending} compact={compact} onVote={vote} />
+        <PredictionVoteButtons
+          labels={labels}
+          colors={colors}
+          pending={pending}
+          compact={compact}
+          onVote={vote}
+        />
       )}
       {failed ? <p className="text-xs text-muted">{predictionCopy.error}</p> : null}
     </>

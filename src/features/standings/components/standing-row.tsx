@@ -19,7 +19,7 @@ export function StandingRow({ row }: StandingRowProps): React.JSX.Element {
 
   return (
     <tr
-      className="cursor-pointer border-b border-line-soft last:border-b-0"
+      className={`cursor-pointer border-b border-line-soft last:border-b-0 ${row.position === 1 ? "bg-accent/35" : ""}`}
       onClick={() => softNav?.navigate(href)}
       onKeyDown={(event) => {
         if (event.key !== "Enter" && event.key !== " ") return;
@@ -28,7 +28,9 @@ export function StandingRow({ row }: StandingRowProps): React.JSX.Element {
       }}
       tabIndex={0}
     >
-      <td className="px-2 py-3 font-bold">{row.position}</td>
+      <td className="border-l-[6px] px-2 py-3 font-bold" style={{ borderLeftColor: row.teamColor }}>
+        {row.position}
+      </td>
       <td className="px-2 py-3" onClick={(event) => event.stopPropagation()}>
         <SoftNavLink href={href} className="inline-flex items-center gap-2 font-bold">
           <TeamCrest name={row.teamName} color={row.teamColor} />
@@ -42,7 +44,7 @@ export function StandingRow({ row }: StandingRowProps): React.JSX.Element {
       <td className="px-2 py-3 text-center">{row.goalsFor}</td>
       <td className="px-2 py-3 text-center">{row.goalsAgainst}</td>
       <td className="px-2 py-3 text-center">{formatGd(row.goalDifference)}</td>
-      <td className="px-2 py-3 text-center font-bold">{row.points}</td>
+      <td className="px-2 py-3 text-center font-display text-2xl leading-none">{row.points}</td>
     </tr>
   );
 }

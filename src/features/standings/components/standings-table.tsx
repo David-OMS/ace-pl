@@ -11,11 +11,11 @@ export function StandingsTable({ rows }: StandingsTableProps): React.JSX.Element
   }
 
   return (
-    <div className="overflow-x-auto rounded-card border-2 border-line bg-surface">
+    <div className="overflow-x-auto rounded-card border-2 border-line bg-surface shadow-offset">
       <table className="w-full min-w-[32rem] border-collapse text-sm">
         <thead>
           <tr className="border-b-2 border-line text-left text-xs font-bold tracking-wider text-muted uppercase">
-            <th className="px-2 py-3">{cols.pos}</th>
+            <th className="border-l-[6px] border-l-transparent px-2 py-3">{cols.pos}</th>
             <th className="px-2 py-3">{cols.team}</th>
             <th className="px-2 py-3 text-center">{cols.played}</th>
             <th className="px-2 py-3 text-center">{cols.won}</th>

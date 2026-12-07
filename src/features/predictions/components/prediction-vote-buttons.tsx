@@ -1,10 +1,15 @@
+import { crestInkForBackground } from "@/theme/crest-ink";
+
 import { predictionCopy } from "../copy";
 import { PREDICTION_PICKS, type PredictionPick } from "../types";
+import type { PollColors } from "./prediction-result-bars";
 
 export type PollLabels = Record<PredictionPick, string>;
 
 type PredictionVoteButtonsProps = {
   labels: PollLabels;
+  /** Team colours fill the home/away buttons; draw stays neutral. */
+  colors: PollColors;
   pending: boolean;
   compact: boolean;
   onVote: (pick: PredictionPick) => void;
@@ -12,6 +17,7 @@ type PredictionVoteButtonsProps = {
 
 export function PredictionVoteButtons({
   labels,
+  colors,
   pending,
   compact,
   onVote,
@@ -23,17 +29,23 @@ export function PredictionVoteButtons({
         {predictionCopy.prompt}
       </p>
       <div className="grid grid-cols-3 gap-2">
-        {PREDICTION_PICKS.map((pick) => (
-          <button
-            key={pick}
-            type="button"
-            disabled={pending}
-            onClick={() => onVote(pick)}
-            className={`rounded-xl border border-line-soft font-bold break-words transition-transform active:scale-95 disabled:opacity-60 ${size}`}
-          >
-            {labels[pick]}
-          </button>
-        ))}
+        {PREDICTION_PICKS.map((pick) => {
+          const fill = pick === "draw" ? null : colors[pick];
+          return (
+            <button
+              key={pick}
+              type="button"
+              disabled={pending}
+              onClick={() => onVote(pick)}
+              className={`rounded-xl border-2 border-line font-bold break-words transition-transform active:scale-95 disabled:opacity-60 ${fill ? "" : "bg-surface"} ${size}`}
+              style={
+                fill ? { backgroundColor: fill, color: crestInkForBackground(fill) } : undefined
+              }
+            >
+              {labels[pick]}
+            </button>
+          );
+        })}
       </div>
     </>
   );

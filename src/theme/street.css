@@ -19,8 +19,8 @@
   --ace-loss: #ff3d00;
   --ace-hazard: #ffcc00;
   --ace-hazard-alt: #111111;
-  --ace-pitch: #1f1f1f;
-  --ace-pitch-alt: #262626;
+  --ace-pitch: #1f8f3f;
+  --ace-pitch-alt: #25a148;
   --ace-offset-shadow: #111111;
 
   --ace-font-display: var(--ace-font-anton);
@@ -40,7 +40,7 @@
   --ace-hero: #000000;
   --ace-win: #7bdc5a;
   --ace-draw: #6a6a6a;
-  --ace-pitch: #151515;
-  --ace-pitch-alt: #1b1b1b;
+  --ace-pitch: #1a7a35;
+  --ace-pitch-alt: #1f8a3d;
   --ace-offset-shadow: #d4ff00;
 }
