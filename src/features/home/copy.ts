@@ -14,7 +14,7 @@ export const homeCopy = {
   form: "Form",
   table: "Table",
   fullTable: "Full table →",
-  nextFixtures: "Next fixtures",
+  nextFixtures: "Who will win?",
   allFixtures: "All →",
   noFixtures: "No upcoming fixtures.",
   rotating: {
