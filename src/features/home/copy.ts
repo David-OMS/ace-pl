@@ -29,7 +29,6 @@ export const homeCopy = {
   table: "Table",
   fullTable: "Full table →",
   nextFixtures: "Next fixtures",
-  whoWillWin: "Who will win?",
   allFixtures: "All →",
   noFixtures: "No upcoming fixtures.",
   rotating: {

@@ -5,20 +5,20 @@ import type { StandingTeamRow } from "../queries/get-tournament-standings";
 type StandingsAwardsProps = {
   rows: readonly StandingTeamRow[];
   formByTeam: ReadonlyMap<string, readonly FormResult[]>;
-  redCardsByTeam: Readonly<Record<string, number>>;
+  cardsByTeam: Readonly<Record<string, number>>;
 };
 
 type Award = { title: string; row: StandingTeamRow; detail: string };
 
 const FORM_POINTS: Record<FormResult, number> = { W: 3, D: 1, L: 0 };
 
-/** Four headline cards: goals, defence, form and red cards. */
+/** Four headline cards: goals, defence, form and cards. */
 export function StandingsAwards({
   rows,
   formByTeam,
-  redCardsByTeam,
+  cardsByTeam,
 }: StandingsAwardsProps): React.JSX.Element | null {
-  const awards = buildAwards(rows, formByTeam, redCardsByTeam);
+  const awards = buildAwards(rows, formByTeam, cardsByTeam);
   if (awards.length === 0) return null;
   const copy = standingsCopy.awards;
   return (
@@ -43,7 +43,7 @@ export function StandingsAwards({
 function buildAwards(
   rows: readonly StandingTeamRow[],
   formByTeam: ReadonlyMap<string, readonly FormResult[]>,
-  redCardsByTeam: Readonly<Record<string, number>>,
+  cardsByTeam: Readonly<Record<string, number>>,
 ): Award[] {
   const played = rows.filter((row) => row.played > 0);
   if (played.length === 0) return [];
@@ -53,8 +53,8 @@ function buildAwards(
   const goals = best(played, (row) => row.goalsFor);
   const defence = best(played, (row) => -row.goalsAgainst);
   const form = best(played, formPoints);
-  const reds = (row: StandingTeamRow): number => redCardsByTeam[row.teamId] ?? 0;
-  const mostReds = best(played, reds);
+  const cards = (row: StandingTeamRow): number => cardsByTeam[row.teamId] ?? 0;
+  const mostCards = best(played, cards);
   return [
     { title: copy.mostGoals, row: goals, detail: copy.scored(goals.goalsFor) },
     { title: copy.bestDefence, row: defence, detail: copy.conceded(defence.goalsAgainst) },
@@ -63,7 +63,7 @@ function buildAwards(
       row: form,
       detail: copy.formPoints(formPoints(form), (formByTeam.get(form.teamId) ?? []).length * 3),
     },
-    { title: copy.mostRedCards, row: mostReds, detail: copy.redCards(reds(mostReds)) },
+    { title: copy.mostCards, row: mostCards, detail: copy.cards(cards(mostCards)) },
   ];
 }
 

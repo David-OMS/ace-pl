@@ -3,19 +3,19 @@ import "server-only";
 import { fanPublicCache } from "@/lib/cache/fan-public-cache";
 import { createPublicSupabaseClient } from "@/lib/supabase/public-client";
 
-/** Red cards per team in completed matches (team = who the player turned out for that match). */
-export function getTeamRedCards(tournamentId: string): Promise<Record<string, number>> {
-  return fanPublicCache(`red-cards:${tournamentId}`, () => readTeamRedCards(tournamentId));
+/** Yellow + red cards per team in completed matches (team = who the player turned out for). */
+export function getTeamCards(tournamentId: string): Promise<Record<string, number>> {
+  return fanPublicCache(`team-cards:${tournamentId}`, () => readTeamCards(tournamentId));
 }
 
-async function readTeamRedCards(tournamentId: string): Promise<Record<string, number>> {
+async function readTeamCards(tournamentId: string): Promise<Record<string, number>> {
   const supabase = createPublicSupabaseClient();
   const [events, participations] = await Promise.all([
     supabase
       .from("match_events")
       .select("fixture_id, player_id, quantity")
       .eq("tournament_id", tournamentId)
-      .eq("event_type", "red_card"),
+      .in("event_type", ["yellow_card", "red_card"]),
     supabase
       .from("match_participations")
       .select("fixture_id, player_id, team_id")

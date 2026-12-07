@@ -1,6 +1,6 @@
 import { SamePagePending } from "@/ui/same-page-pending";
 
-import { getTeamRedCards } from "../queries/get-team-red-cards";
+import { getTeamCards } from "../queries/get-team-cards";
 import { getTournamentForm } from "../queries/get-tournament-form";
 import type { StandingsTournamentChip } from "../queries/list-standings-tournaments";
 import type { TournamentStandings } from "../queries/get-tournament-standings";
@@ -20,10 +20,10 @@ export async function StandingsScreen({
   tournaments,
   selectedTournamentId,
 }: StandingsScreenProps): Promise<React.JSX.Element> {
-  const [formRows, redCardsByTeam] = selectedTournamentId
+  const [formRows, cardsByTeam] = selectedTournamentId
     ? await Promise.all([
         getTournamentForm(selectedTournamentId),
-        getTeamRedCards(selectedTournamentId),
+        getTeamCards(selectedTournamentId),
       ])
     : [[], {}];
   const formByTeam = new Map(formRows.map((row) => [row.teamId, row.results]));
@@ -45,7 +45,7 @@ export async function StandingsScreen({
               <StandingsAwards
                 rows={standings.rows}
                 formByTeam={formByTeam}
-                redCardsByTeam={redCardsByTeam}
+                cardsByTeam={cardsByTeam}
               />
             </>
           ) : (

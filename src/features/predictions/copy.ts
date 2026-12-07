@@ -1,6 +1,6 @@
 export const predictionCopy = {
-  title: "Who will win??",
-  prompt: "Who will win?? Cast your votes",
+  title: "Who will win?",
+  prompt: "Who will win? Cast your vote!",
   draw: "Draw",
   yourPick: "Your pick",
   closed: "Voting closed",

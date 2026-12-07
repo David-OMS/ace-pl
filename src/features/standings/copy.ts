@@ -26,10 +26,10 @@ export const standingsCopy = {
     mostGoals: "Most goals",
     bestDefence: "Best defence",
     formTeam: "Form team",
-    mostRedCards: "Most red cards",
+    mostCards: "Most cards",
     scored: (n: number): string => `${n} scored`,
     conceded: (n: number): string => `${n} conceded`,
     formPoints: (points: number, max: number): string => `${points} pts from ${max}`,
-    redCards: (n: number): string => `${n} red card${n === 1 ? "" : "s"}`,
+    cards: (n: number): string => `${n} card${n === 1 ? "" : "s"}`,
   },
 } as const;

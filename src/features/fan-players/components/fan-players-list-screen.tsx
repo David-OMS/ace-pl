@@ -2,16 +2,18 @@
 
 import { useMemo, useState } from "react";
 
-import { PLAYER_POSITIONS, type PlayerPosition } from "@/config/player-positions";
+import type { PlayerPosition } from "@/config/player-positions";
 import type { LeaderboardMetric } from "@/features/leaderboards";
 import { TextField } from "@/ui/text-field";
 
 import { fanPlayersCopy } from "../copy";
 import { filterFanPlayers, type FanPlayerListItem } from "../domain/filter-fan-players";
+import { sortFanPlayers, type FanPlayerSort } from "../domain/sort-fan-players";
 import type { FanLeaderboardRow } from "../queries/build-fan-player-stats";
 import { PlayerCard } from "./fan-player-card";
 import { MyRosterCard, type MyRosterPlayer } from "./my-roster-card";
 import { PlayerLeaderboardPanel } from "./player-leaderboard-panel";
+import { PositionTabs, SortSelect } from "./roster-controls";
 
 type View = "roster" | "stats";
 
@@ -80,9 +82,13 @@ function RosterList(args: {
   heading: string | null;
 }): React.JSX.Element {
   const [position, setPosition] = useState<PlayerPosition | null>(null);
+  const [sort, setSort] = useState<FanPlayerSort>("position");
   const pool = args.players.filter((player) => player.id !== args.excludeId);
-  const visible = args.filtered.filter(
-    (player) => player.id !== args.excludeId && (!position || player.position === position),
+  const visible = sortFanPlayers(
+    args.filtered.filter(
+      (player) => player.id !== args.excludeId && (!position || player.position === position),
+    ),
+    sort,
   );
 
   return (
@@ -95,7 +101,10 @@ function RosterList(args: {
         onChange={(event) => args.onQuery(event.target.value)}
         placeholder={fanPlayersCopy.searchPlaceholder}
       />
-      <PositionTabs value={position} onChange={setPosition} />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <PositionTabs value={position} onChange={setPosition} />
+        <SortSelect value={sort} onChange={setSort} />
+      </div>
       {pool.length === 0 ? (
         <p className="text-sm text-muted">{fanPlayersCopy.emptyRoster}</p>
       ) : visible.length === 0 ? (
@@ -132,37 +141,5 @@ function ViewChip({
     >
       {label}
     </button>
-  );
-}
-
-function PositionTabs(props: {
-  value: PlayerPosition | null;
-  onChange: (value: PlayerPosition | null) => void;
-}): React.JSX.Element {
-  const options: { label: string; value: PlayerPosition | null }[] = [
-    { label: fanPlayersCopy.allPositions, value: null },
-    ...PLAYER_POSITIONS.map((code) => ({ label: fanPlayersCopy.position(code), value: code })),
-  ];
-  return (
-    <div className="flex gap-2 overflow-x-auto pb-1">
-      {options.map((option) => {
-        const active = option.value === props.value;
-        return (
-          <button
-            key={option.label}
-            type="button"
-            aria-pressed={active}
-            onClick={() => props.onChange(option.value)}
-            className={`min-h-11 shrink-0 border-2 border-line px-4 font-bold ${
-              active
-                ? "bg-ink text-canvas"
-                : "bg-surface text-ink hover:bg-accent hover:text-on-accent"
-            }`}
-          >
-            {option.label}
-          </button>
-        );
-      })}
-    </div>
   );
 }

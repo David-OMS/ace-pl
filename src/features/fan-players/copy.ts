@@ -15,6 +15,13 @@ export const fanPlayersCopy = {
   cardPoints: "Points",
   noClub: "No club",
   allPositions: "All",
+  sortLabel: "Sort by",
+  sort: {
+    position: "Position",
+    points: "Points (high to low)",
+    price: "Price (high to low)",
+    team: "Team (A to Z)",
+  },
   scopeTournament: "This tournament",
   scopeAllTime: "All-time",
   statsScore: "Stats score",
