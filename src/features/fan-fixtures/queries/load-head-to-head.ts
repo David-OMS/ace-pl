@@ -9,10 +9,14 @@ import {
   type HeadToHeadMeeting,
   type HeadToHeadRecord,
 } from "../domain/summarize-head-to-head";
+import type { MeetingEvents } from "../domain/group-meeting-events";
 import { loadFanFixtureScores } from "./load-fan-fixture-scores";
+import { loadMeetingEvents } from "./load-meeting-events";
+
+export type HeadToHeadMeetingWithEvents = HeadToHeadMeeting & { events: MeetingEvents };
 
 export type HeadToHead = {
-  meetings: HeadToHeadMeeting[];
+  meetings: HeadToHeadMeetingWithEvents[];
   record: HeadToHeadRecord;
   aForm: readonly FormResult[];
   bForm: readonly FormResult[];
@@ -40,8 +44,17 @@ export async function loadHeadToHead(args: {
   const bIds = new Set(teams.data.filter((t) => t.name === args.b.name).map((t) => t.id));
   const meetings = await loadMeetings({ fixtureId: args.fixtureId, aIds, bIds });
   const formOf = (teamId: string) => form.find((row) => row.teamId === teamId)?.results ?? [];
+  const shown = meetings.slice(0, MAX_MEETINGS);
+  const events = await loadMeetingEvents(
+    supabase,
+    shown.map((meeting) => meeting.fixtureId),
+    aIds,
+  );
   return {
-    meetings: meetings.slice(0, MAX_MEETINGS),
+    meetings: shown.map((meeting) => ({
+      ...meeting,
+      events: events.get(meeting.fixtureId) ?? { a: [], b: [] },
+    })),
     record: summarizeHeadToHead(meetings),
     aForm: formOf(args.a.id),
     bForm: formOf(args.b.id),

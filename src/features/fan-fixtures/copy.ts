@@ -22,6 +22,7 @@ export const fanFixturesCopy = {
     firstMeeting: "First meeting between these clubs.",
     form: "Current form (oldest → latest)",
     noForm: "No games yet",
+    ownGoal: "(OG)",
   },
   lineups: "Lineups",
   squadsTitle: "Squads",

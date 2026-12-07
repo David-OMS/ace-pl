@@ -24,14 +24,14 @@ export const fanPlayersCopy = {
   },
   scopeTournament: "This tournament",
   scopeAllTime: "All-time",
-  statsScore: "Stats score",
+  statsScore: "Total points",
   stat: {
     apps: "Apps",
     goals: "Goals",
     assists: "Assists",
     motm: "MOTM",
     cards: "Cards",
-    fantasy: "Stats score",
+    fantasy: "Total points",
   },
   cards: (yellow: number, red: number): string => (red > 0 ? `${yellow}Y ${red}R` : `${yellow}`),
   leaderboard: {
