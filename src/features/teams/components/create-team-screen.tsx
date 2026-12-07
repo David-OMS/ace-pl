@@ -24,7 +24,7 @@ type CreateTeamScreenProps = {
 
 export function CreateTeamScreen(props: CreateTeamScreenProps): React.JSX.Element {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4">
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4 md:max-w-3xl">
       <PageHeader
         title={teamsCopy.createTitle}
         back={{ href: props.backHref, label: props.tournamentName }}

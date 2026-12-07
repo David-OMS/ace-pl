@@ -17,14 +17,16 @@ type HomeScreenProps = {
 
 export function HomeScreen({ snapshot, polls, nowMs }: HomeScreenProps): React.JSX.Element {
   return (
-    <div className="flex flex-col gap-6">
+    <div data-wide className="flex flex-col gap-6 lg:gap-8">
       <HomeHero hero={snapshot.hero} nowMs={nowMs} />
-      <div className="flex flex-col gap-6 px-4">
+      <div className="mx-auto grid w-full max-w-xl items-start gap-6 px-4 md:max-w-3xl lg:max-w-6xl lg:grid-cols-2 lg:gap-8 lg:px-8">
         <HomeCompactTable rows={snapshot.tableRows} />
         <HomeNextFixtures fixtures={snapshot.nextFixtures} polls={polls} />
         <HomeRotatingStats boards={snapshot.statBoards} />
-        <HomeFraudWatch entries={snapshot.fraudWatch} />
-        <HomeFantasyCard fantasy={snapshot.fantasy} />
+        <div className="flex flex-col gap-6 lg:gap-8">
+          <HomeFraudWatch entries={snapshot.fraudWatch} />
+          <HomeFantasyCard fantasy={snapshot.fantasy} />
+        </div>
       </div>
     </div>
   );

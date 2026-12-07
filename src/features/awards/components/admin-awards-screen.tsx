@@ -19,7 +19,7 @@ export function AdminAwardsScreen({
   title,
 }: AdminAwardsScreenProps): React.JSX.Element {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 pb-4">
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 pb-4 md:max-w-3xl">
       <PageHeader title={title} />
       {snapshot ? (
         <p className="text-xs font-bold text-muted uppercase">{snapshot.tournamentName}</p>

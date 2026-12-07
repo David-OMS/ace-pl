@@ -35,7 +35,7 @@ export function TournamentHubScreen({
   const needsFixtures = !hasFixtures && teams.length > 0;
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 pb-4">
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 pb-4 md:max-w-3xl">
       <PageHeader
         title={tournament.name}
         back={{ href: ADMIN_TOURNAMENTS_PATH, label: tournamentsCopy.backToTournaments }}

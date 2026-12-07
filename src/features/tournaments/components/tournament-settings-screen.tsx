@@ -16,7 +16,7 @@ export function TournamentSettingsScreen({
   tournament,
 }: TournamentSettingsScreenProps): React.JSX.Element {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4">
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4 md:max-w-3xl">
       <PageHeader
         title={tournamentsCopy.settingsTitle}
         back={{

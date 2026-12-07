@@ -15,7 +15,7 @@ export function AdminBottomNav(): React.JSX.Element {
       className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-surface pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       aria-label="Admin"
     >
-      <ul className="mx-auto flex max-w-xl justify-around px-1 pt-2">
+      <ul className="mx-auto flex max-w-xl justify-around px-1 pt-2 md:max-w-3xl">
         {ADMIN_NAV_ITEMS.map((item) => {
           const active = isAdminNavActive(pathname, item);
           return (

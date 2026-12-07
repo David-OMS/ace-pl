@@ -11,7 +11,7 @@ export default async function AdminLayout({
   const initialMode = await readThemeMode();
   return (
     <SoftNavProvider>
-      <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col bg-canvas">
+      <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col bg-canvas md:max-w-3xl">
         <AdminBrandBar initialMode={initialMode} />
         <div className="flex-1 pb-24">
           <SoftNavBusy blocks={3}>{children}</SoftNavBusy>
