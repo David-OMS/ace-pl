@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { runAutomaticPriceChanges } from "@/features/fantasy";
 import { resolveFanTournament } from "@/features/home";
+import { notifyAdminsOfPriceRun } from "@/features/notifications/server";
 import { serverEnv } from "@/lib/env/server-env";
 import { logger } from "@/lib/logger";
 
@@ -19,9 +20,19 @@ export async function GET(request: Request): Promise<NextResponse> {
     if (!tournament) return NextResponse.json({ status: "no_tournament" });
     const result = await runAutomaticPriceChanges(tournament.id, Date.now());
     logger.info("fantasy_price_run", { result });
+    if (result.status === "done") await notifyAdmins(result);
     return NextResponse.json(result);
   } catch (error) {
     logger.error("fantasy_price_run_failed", { error });
     return NextResponse.json({ error: "failed" }, { status: 500 });
+  }
+}
+
+/** Best effort: a failed push must not turn a successful price run into a 500. */
+async function notifyAdmins(run: Parameters<typeof notifyAdminsOfPriceRun>[0]): Promise<void> {
+  try {
+    await notifyAdminsOfPriceRun(run);
+  } catch (error) {
+    logger.error("admin_price_push_failed", { error });
   }
 }

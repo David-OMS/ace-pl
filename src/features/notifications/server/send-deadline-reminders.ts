@@ -1,19 +1,14 @@
 import "server-only";
 
-import webpush from "web-push";
-
 import { gameweekDeadlineMs } from "@/features/fantasy";
 import { resolveFanTournament } from "@/features/home";
-import { publicEnv } from "@/lib/env/public-env";
-import { serverEnv } from "@/lib/env/server-env";
-import { logger } from "@/lib/logger";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin-client";
 
 import { notificationsCopy } from "../copy";
 import { pickDeadlineReminder, type DeadlineReminder } from "../domain/pick-deadline-reminder";
+import { configureWebPush, pushOne } from "./push-one";
 
 const WINDOW_MS = 24 * 60 * 60 * 1000;
-const GONE = new Set([404, 410]);
 const TIME_FORMAT = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Africa/Lagos",
   hour: "2-digit",
@@ -27,14 +22,10 @@ export type ReminderRunResult =
 
 /** Push "deadline tonight" to every opted-in browser once per gameweek. */
 export async function sendDeadlineReminders(nowMs: number): Promise<ReminderRunResult> {
-  const publicKey = publicEnv.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
-  if (!publicKey || !serverEnv.VAPID_PRIVATE_KEY || !serverEnv.VAPID_SUBJECT) {
-    return { status: "not_configured" };
-  }
+  if (!configureWebPush()) return { status: "not_configured" };
   const reminder = await findReminder(nowMs);
   if (!reminder) return { status: "no_deadline" };
 
-  webpush.setVapidDetails(serverEnv.VAPID_SUBJECT, publicKey, serverEnv.VAPID_PRIVATE_KEY);
   const supabase = createSupabaseAdminClient();
   const subs = await supabase
     .from("push_subscriptions")
@@ -72,24 +63,6 @@ async function findReminder(nowMs: number): Promise<DeadlineReminder | null> {
   if (error) throw error;
   const days = data.map((day, index) => ({ playedOn: day.played_on, gameweek: index + 1 }));
   return pickDeadlineReminder({ days, nowMs, windowMs: WINDOW_MS, deadlineMs: gameweekDeadlineMs });
-}
-
-async function pushOne(
-  row: { endpoint: string; p256dh: string; auth: string },
-  payload: string,
-): Promise<"sent" | "gone" | "failed"> {
-  try {
-    await webpush.sendNotification(
-      { endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } },
-      payload,
-      { TTL: 6 * 60 * 60 },
-    );
-    return "sent";
-  } catch (error) {
-    if (error instanceof webpush.WebPushError && GONE.has(error.statusCode)) return "gone";
-    logger.error("push_send_failed", { error });
-    return "failed";
-  }
 }
 
 async function markAndPrune(sentIds: string[], goneIds: string[], playedOn: string): Promise<void> {
