@@ -24,9 +24,9 @@ export const FANTASY_PRICE_STEP = 0.1;
 
 /** Automatic price changes after each deadline, from that gameweek's transfers. */
 /** +0.1m for every this-many managers transferring a player in. */
-export const FANTASY_PRICE_TRANSFERS_IN_PER_RISE = 7;
+export const FANTASY_PRICE_TRANSFERS_IN_PER_RISE = 2;
 /** −0.1m for every this-many managers transferring a player out. */
-export const FANTASY_PRICE_TRANSFERS_OUT_PER_FALL = 5;
+export const FANTASY_PRICE_TRANSFERS_OUT_PER_FALL = 2;
 /** Cap on movement per gameweek, in steps (3 × 0.1 = ±0.3m). */
 export const FANTASY_PRICE_MAX_STEPS_PER_GW = 3;
 
