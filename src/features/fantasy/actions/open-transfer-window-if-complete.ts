@@ -30,7 +30,7 @@ export async function openTransferWindowIfComplete(args: {
   const fixtures = (data ?? []).map((row) => ({ status: row.status as FixtureStatus }));
   if (!gameDayFixturesFinished(fixtures)) return;
 
-  await refreshFreeTransfers(args.tournamentId);
+  await refreshFreeTransfers(args.tournamentId, args.gameDayId);
 }
 
 export async function countUnfinishedFixtures(gameDayId: string): Promise<number> {

@@ -1,5 +1,3 @@
-import { ButtonLink } from "@/ui/button-link";
-
 import { fantasyCopy } from "../copy";
 import type { FantasyGameweekView } from "../queries/get-fantasy-team-gameweek";
 import type { MyFantasyTeam } from "../queries/get-my-fantasy-team";
@@ -10,7 +8,6 @@ import type { FantasyLeaderboardRow } from "../queries/list-fantasy-leaderboard"
 import type { GameDayTopPlayer } from "../queries/list-game-day-top-players";
 import type { FantasyTransferLogRow } from "../queries/list-my-fantasy-transfers";
 import type { TransferWindowMode } from "../queries/get-transfer-window";
-import { FANTASY_LEADERBOARD_PATH } from "../routes";
 import { ClubLimitBanner } from "./club-limit-banner";
 import { FantasyGwPanel } from "./fantasy-gw-panel";
 import { FantasyLeaderboardMini } from "./fantasy-leaderboard-mini";
@@ -74,9 +71,6 @@ export function FantasyTeamScreen(props: FantasyTeamScreenProps): React.JSX.Elem
           {props.gameweeks.length > 0 ? (
             <ShareSquadButton teamId={props.team.id} teamName={props.team.name} />
           ) : null}
-          <ButtonLink href={FANTASY_LEADERBOARD_PATH} variant="secondary" fullWidth>
-            {fantasyCopy.leaderboard}
-          </ButtonLink>
           <FantasyLeaderboardMini rows={props.leaderboard} highlightUserId={props.userId} />
           <FantasyTransferLog rows={props.transfers} />
           <FantasyScoringTable />
