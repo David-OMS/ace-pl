@@ -16,6 +16,7 @@ export const fanFixturesCopy = {
   gameDayChip: (gameweek: number, dateLabel: string): string =>
     gameweek > 0 ? `GW ${gameweek} · ${dateLabel}` : dateLabel,
   detailTitle: "Match",
+  matchDetails: "Match details →",
   h2h: {
     title: "Head to head",
     draws: "Draws",

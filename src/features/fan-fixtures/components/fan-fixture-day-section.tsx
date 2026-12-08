@@ -36,7 +36,7 @@ export function FanFixtureDaySection({
     <section className="flex flex-col gap-2">
       <DayHeading label={group.gameDay.label} upcoming={resolvedPill === "upcoming"} />
       {upcoming.length > 0 ? (
-        <div className="flex flex-col gap-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {upcoming.map((fixture) => (
             <FanMatchCard
               key={fixture.id}
