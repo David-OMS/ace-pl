@@ -16,8 +16,8 @@ type PredictionPollProps = {
   awayName: string;
   /** Bar colour per option (team colours); null falls back to the theme colour. */
   colors: PollColors;
-  /** "inline" sits under a fixture row (no card chrome, smaller type). */
-  variant?: "card" | "inline";
+  /** "inline" sits under a fixture row; "tile" is centred for the fixtures face-off card. */
+  variant?: "card" | "inline" | "tile";
 };
 
 export function PredictionPoll({
@@ -31,7 +31,7 @@ export function PredictionPoll({
   const [failed, setFailed] = useState(false);
   const [pending, startTransition] = useTransition();
   const labels: PollLabels = { home: homeName, draw: predictionCopy.draw, away: awayName };
-  const compact = variant === "inline";
+  const compact = variant !== "card";
 
   function vote(pick: PredictionPick): void {
     setFailed(false);
@@ -53,6 +53,7 @@ export function PredictionPoll({
           colors={colors}
           pending={pending}
           compact={compact}
+          tile={variant === "tile"}
           onVote={vote}
         />
       )}
