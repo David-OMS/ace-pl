@@ -12,6 +12,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server-client";
 
 import { ADMIN_PLAYERS_PATH, adminPlayerPath } from "../routes";
 import { playerInputSchema, readPlayerForm } from "../schemas/player-input-schema";
+import { joinOpenTournaments } from "./join-open-tournaments";
 
 export type PlayerFormState = ActionResult<{ savedAt: number }> | null;
 
@@ -37,7 +38,9 @@ export async function createPlayer(
     logger.error("create_player_failed", { error });
     return fail("save_failed");
   }
+  await joinOpenTournaments(supabase, data.id);
   revalidatePath(ADMIN_PLAYERS_PATH);
+  revalidatePath("/admin/tournaments", "layout");
   revalidateFanPublic();
   redirect(adminPlayerPath(data.id));
 }
