@@ -20,6 +20,7 @@ export function MatchEventsCard({ match, players }: MatchEventsCardProps): React
         fixtureId={match.fixtureId}
         events={match.events}
         locked={!match.canEditResult}
+        players={players}
       />
       {match.canEditResult ? (
         <AddEventForm

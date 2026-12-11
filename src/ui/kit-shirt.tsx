@@ -1,5 +1,3 @@
-import { useId } from "react";
-
 import { crestInkForBackground } from "@/theme/crest-ink";
 
 type KitShirtProps = {
@@ -11,9 +9,8 @@ type KitShirtProps = {
 const BODY = "M14 4 5 9.5l3.4 8.6 4.6-2.3V37h22V15.8l4.6 2.3L43 9.5 34 4q-10 5.6-20 0z";
 const COLLAR = "M14 4q10 5.6 20 0";
 
-/** Vector football shirt in club colours with light/shadow shading (no photos). */
+/** Vector football shirt in club colours with light/shadow shading. Used for club badges site-wide. */
 export function KitShirt({ color, className = "" }: KitShirtProps): React.JSX.Element {
-  const id = useId();
   if (!color) {
     return (
       <svg viewBox="0 0 48 40" className={className} aria-hidden>
@@ -32,6 +29,8 @@ export function KitShirt({ color, className = "" }: KitShirtProps): React.JSX.El
     );
   }
   const trim = crestInkForBackground(color);
+  // Same colour → same gradient, so a repeated id is harmless (and safe in server components).
+  const id = `kit-${color.replace(/[^0-9a-z]/gi, "")}`;
   return (
     <svg viewBox="0 0 48 40" className={className} aria-hidden>
       <defs>

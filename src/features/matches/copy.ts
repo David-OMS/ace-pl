@@ -2,6 +2,7 @@ import type { MatchEventType, ParticipationStatus } from "@/config/match-events"
 import type { ActionErrorCode } from "@/lib/action-result";
 
 export const matchesCopy = {
+  ownGoalTag: "(OG)",
   title: "Match entry",
   back: "Fixtures",
   home: "Home",

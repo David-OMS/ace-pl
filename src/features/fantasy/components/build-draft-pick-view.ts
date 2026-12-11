@@ -16,7 +16,7 @@ export type DraftPickContext = {
   prior: FantasyPickView | undefined;
 };
 
-// eslint-disable-next-line complexity -- five direct fallbacks are clearer together
+// eslint-disable-next-line complexity -- six direct fallbacks are clearer together
 function priorPickValue(prior: FantasyPickView | undefined, row: DraftPickRow) {
   return {
     photoUrl: prior?.photoUrl ?? null,
@@ -24,6 +24,7 @@ function priorPickValue(prior: FantasyPickView | undefined, row: DraftPickRow) {
     purchasePrice: prior?.purchasePrice ?? row.price,
     clubTeamId: prior?.clubTeamId ?? null,
     clubName: prior?.clubName ?? null,
+    clubColor: prior?.clubColor ?? null,
   };
 }
 
