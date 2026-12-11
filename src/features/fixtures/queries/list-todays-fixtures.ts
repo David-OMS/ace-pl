@@ -1,5 +1,6 @@
 import "server-only";
 
+import { DEFAULT_TEAM_COLOR } from "@/config/team-colors";
 import { leagueToday } from "@/lib/dates/league-today";
 import { createSupabaseServerClient } from "@/lib/supabase/server-client";
 
@@ -34,7 +35,7 @@ export async function listTodaysFixtures(): Promise<TodaysFixture[]> {
       )
       .in("status", ["published", "completed", "walkover", "postponed"])
       .order("kickoff_time"),
-    supabase.from("teams").select("id, name").in("tournament_id", tournamentIds),
+    supabase.from("teams").select("id, name, color").in("tournament_id", tournamentIds),
   ]);
 
   if (tournaments.error) throw tournaments.error;
@@ -43,6 +44,7 @@ export async function listTodaysFixtures(): Promise<TodaysFixture[]> {
 
   const tournamentName = new Map(tournaments.data.map((row) => [row.id, row.name]));
   const teamName = new Map(teams.data.map((row) => [row.id, row.name]));
+  const teamColor = new Map(teams.data.map((row) => [row.id, row.color || DEFAULT_TEAM_COLOR]));
 
   return fixtures.data.map((row) => ({
     id: row.id,
@@ -52,5 +54,7 @@ export async function listTodaysFixtures(): Promise<TodaysFixture[]> {
     status: row.status,
     homeTeamName: teamName.get(row.home_team_id) ?? "?",
     awayTeamName: teamName.get(row.away_team_id) ?? "?",
+    homeTeamColor: teamColor.get(row.home_team_id) ?? DEFAULT_TEAM_COLOR,
+    awayTeamColor: teamColor.get(row.away_team_id) ?? DEFAULT_TEAM_COLOR,
   }));
 }

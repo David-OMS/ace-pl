@@ -1,6 +1,6 @@
 import { NEUTRAL_KIT_COLOR } from "@/config/team-colors";
 
-import { KitShirt } from "./kit-shirt";
+import { KitShirt } from "@/ui/kit-shirt";
 import { pitchSlotToneClasses, type PitchSlotTone } from "./pitch-slot-tone";
 
 type FantasyPitchSlotProps = {

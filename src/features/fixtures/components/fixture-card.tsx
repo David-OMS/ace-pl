@@ -3,6 +3,7 @@ import type { Route } from "next";
 import type { FixtureStatus } from "@/config/fixture-status";
 import { formatKickoffTime } from "@/lib/dates/format-kickoff-time";
 import { SoftNavLink } from "@/ui/soft-nav-link";
+import { TeamCrest } from "@/ui/team-crest";
 
 import { fixturesCopy } from "../copy";
 
@@ -12,6 +13,8 @@ export type FixtureCardData = {
   status: FixtureStatus;
   homeTeamName: string;
   awayTeamName: string;
+  homeTeamColor: string;
+  awayTeamColor: string;
 };
 
 type FixtureCardProps = {
@@ -27,23 +30,20 @@ export function FixtureCard({ fixture, href, eyebrow }: FixtureCardProps): React
       href={href}
       className="flex min-h-16 items-center gap-3 rounded-card border-2 border-line bg-surface px-3 py-3"
     >
-      <TeamSide name={fixture.homeTeamName} />
+      <TeamSide name={fixture.homeTeamName} color={fixture.homeTeamColor} />
       <div className="flex w-24 flex-col items-center justify-center gap-0.5 text-center">
         {eyebrow ? <span className="text-xs font-bold text-muted">{eyebrow}</span> : null}
         <span className="font-display text-lg uppercase">{centreLabel(fixture)}</span>
       </div>
-      <TeamSide name={fixture.awayTeamName} />
+      <TeamSide name={fixture.awayTeamName} color={fixture.awayTeamColor} />
     </SoftNavLink>
   );
 }
 
-function TeamSide({ name }: { name: string }): React.JSX.Element {
-  const initial = name.trim().charAt(0).toUpperCase() || "?";
+function TeamSide({ name, color }: { name: string; color: string }): React.JSX.Element {
   return (
     <div className="flex min-w-0 flex-1 flex-col items-center gap-1">
-      <span className="flex size-9 items-center justify-center rounded-card border-2 border-line bg-canvas font-display text-sm">
-        {initial}
-      </span>
+      <TeamCrest name={name} color={color} size="md" />
       <span className="w-full truncate text-center text-sm font-bold">{name}</span>
     </div>
   );

@@ -75,6 +75,7 @@ function ScoreSide({
           {scorers.map((line, index) => (
             <li key={`${line.playerName}-${index}`} className="truncate">
               {line.playerName}
+              {line.isOwnGoal ? ` ${matchesCopy.ownGoalTag}` : ""}
               {line.assistName ? ` (${line.assistName})` : ""}
             </li>
           ))}
