@@ -39,7 +39,7 @@ async function readHomeHero(tournament: FanTournament): Promise<HomeHero> {
       .from("match_events")
       .select("quantity, event_type")
       .eq("tournament_id", tournament.id)
-      .eq("event_type", "goal"),
+      .in("event_type", ["goal", "own_goal"]),
   ]);
 
   for (const result of [gameDays, fixtures, events]) {

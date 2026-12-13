@@ -33,7 +33,7 @@ export function groupGoalScorers(args: {
     const isOwnGoal = event.eventType === "own_goal";
     const line = {
       playerName: event.playerName,
-      assistName: isOwnGoal ? null : event.assistPlayerName,
+      assistName: event.assistPlayerName,
       isOwnGoal,
     };
     const forHome = teamId === args.homeTeamId ? !isOwnGoal : isOwnGoal;

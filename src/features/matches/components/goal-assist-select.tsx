@@ -8,6 +8,7 @@ import { SelectField } from "@/ui/select-field";
 
 import { setGoalAssist } from "../actions/set-goal-assist";
 import { describeMatchesError, matchesCopy } from "../copy";
+import { assistCandidates } from "../domain/assist-candidates";
 import type { MatchEventRow } from "../queries/get-match-entry";
 import type { EventPlayerOption } from "./event-fields";
 
@@ -18,18 +19,18 @@ type GoalAssistSelectProps = {
   players: readonly EventPlayerOption[];
 };
 
-/** Assist picker on a saved goal: teammates of the scorer, or none. Saves on change. */
+/** Assist picker on a saved goal or own goal. Saves on change. */
 export function GoalAssistSelect(props: GoalAssistSelectProps): React.JSX.Element {
   const router = useRouter();
   const [value, setValue] = useState(props.event.assistPlayerId ?? "");
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const scorerTeam = props.players.find((p) => p.id === props.event.playerId)?.teamId;
   const options = [
     { value: "", label: matchesCopy.form.assistNone },
-    ...props.players
-      .filter((p) => p.teamId === scorerTeam && p.id !== props.event.playerId)
-      .map((p) => ({ value: p.id, label: p.name })),
+    ...assistCandidates(props.players, props.event.playerId, props.event.eventType).map((p) => ({
+      value: p.id,
+      label: p.name,
+    })),
   ];
 
   function save(next: string): void {
