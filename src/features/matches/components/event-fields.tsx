@@ -6,6 +6,7 @@ import { SelectField } from "@/ui/select-field";
 import { TextField } from "@/ui/text-field";
 
 import { matchesCopy } from "../copy";
+import { assistCandidates, takesAssist } from "../domain/assist-candidates";
 import { EVENT_TYPE_OPTIONS } from "../select-options";
 
 export type EventPlayerOption = {
@@ -28,13 +29,10 @@ export function EventFields({
 }: EventFieldsProps): React.JSX.Element {
   const { form } = matchesCopy;
   const [playerId, setPlayerId] = useState(players[0]?.id ?? "");
-  const scorer = players.find((p) => p.id === playerId);
   const playerOptions = players.map((p) => ({ value: p.id, label: p.name }));
   const assistOptions = [
     { value: "", label: form.assistNone },
-    ...players
-      .filter((p) => p.teamId === scorer?.teamId && p.id !== playerId)
-      .map((p) => ({ value: p.id, label: p.name })),
+    ...assistCandidates(players, playerId, eventType).map((p) => ({ value: p.id, label: p.name })),
   ];
 
   return (
@@ -54,9 +52,9 @@ export function EventFields({
         onChange={setPlayerId}
         required
       />
-      {eventType === "goal" ? (
+      {takesAssist(eventType) ? (
         <SelectField
-          key={`assist-${playerId}`}
+          key={`assist-${eventType}-${playerId}`}
           label={form.assist}
           name="assistPlayerId"
           options={assistOptions}

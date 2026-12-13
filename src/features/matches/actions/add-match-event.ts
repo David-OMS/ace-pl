@@ -7,6 +7,7 @@ import { checkAdminAccess } from "@/features/auth";
 import { fail, ok, type ActionResult } from "@/lib/action-result";
 import { logger } from "@/lib/logger";
 
+import { takesAssist } from "../domain/assist-candidates";
 import { insertMatchEvent } from "./insert-match-event";
 import { revalidateAfterMatchEdit } from "./revalidate-after-match-edit";
 
@@ -22,7 +23,7 @@ const schema = z.object({
 });
 
 function readAssist(eventType: string, raw: string): string | null {
-  if (eventType !== "goal" || !z.uuid().safeParse(raw).success) return null;
+  if (!takesAssist(eventType) || !z.uuid().safeParse(raw).success) return null;
   return raw;
 }
 

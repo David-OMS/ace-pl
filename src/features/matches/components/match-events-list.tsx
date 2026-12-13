@@ -8,6 +8,7 @@ import { removeMatchEvent, type RemoveMatchEventState } from "../actions/remove-
 import { describeMatchesError, matchesCopy } from "../copy";
 import type { MatchEventRow } from "../queries/get-match-entry";
 import type { EventPlayerOption } from "./event-fields";
+import { takesAssist } from "../domain/assist-candidates";
 import { GoalAssistSelect } from "./goal-assist-select";
 
 type MatchEventsListProps = {
@@ -72,7 +73,7 @@ function EventRow(props: EventRowProps): React.JSX.Element {
         </span>
         {locked ? null : <RemoveEventButton {...props} />}
       </div>
-      {!locked && event.eventType === "goal" && players.length > 0 ? (
+      {!locked && takesAssist(event.eventType) && players.length > 0 ? (
         <GoalAssistSelect
           tournamentId={props.tournamentId}
           fixtureId={props.fixtureId}

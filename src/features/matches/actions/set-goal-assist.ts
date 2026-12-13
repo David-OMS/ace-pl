@@ -7,6 +7,7 @@ import { fail, ok, type ActionResult } from "@/lib/action-result";
 import { logger } from "@/lib/logger";
 import { createSupabaseServerClient } from "@/lib/supabase/server-client";
 
+import { takesAssist } from "../domain/assist-candidates";
 import { revalidateAfterMatchEdit } from "./revalidate-after-match-edit";
 
 export type SetGoalAssistState = ActionResult<{ savedAt: number }> | null;
@@ -19,7 +20,7 @@ const schema = z.object({
   assistPlayerId: z.union([z.uuid(), z.literal("")]),
 });
 
-/** Add, change or clear the assist on a goal that's already saved. */
+/** Add, change or clear the assist on a saved goal or own goal. */
 export async function setGoalAssist(input: z.input<typeof schema>): Promise<SetGoalAssistState> {
   const parsed = schema.safeParse(input);
   if (!parsed.success) return fail("invalid_input");
@@ -35,8 +36,12 @@ export async function setGoalAssist(input: z.input<typeof schema>): Promise<SetG
     .eq("id", eventId)
     .eq("fixture_id", fixtureId)
     .maybeSingle();
-  if (goal.error || !goal.data || goal.data.event_type !== "goal") return fail("invalid_input");
-  if (assistId && !(await sameSide(fixtureId, goal.data.player_id, assistId))) {
+  if (goal.error || !goal.data || !takesAssist(goal.data.event_type)) return fail("invalid_input");
+  const ownGoal = goal.data.event_type === "own_goal";
+  if (
+    assistId &&
+    !(await validAssister({ fixtureId, scorerId: goal.data.player_id, assistId, ownGoal }))
+  ) {
     return fail("invalid_input");
   }
 
@@ -52,8 +57,14 @@ export async function setGoalAssist(input: z.input<typeof schema>): Promise<SetG
   return ok({ savedAt: Date.now() });
 }
 
-/** The assister must be a different player who turned out for the scorer's side. */
-async function sameSide(fixtureId: string, scorerId: string, assistId: string): Promise<boolean> {
+/** Goal: a teammate of the scorer. Own goal: a player on the side the goal counted for. */
+async function validAssister(args: {
+  fixtureId: string;
+  scorerId: string;
+  assistId: string;
+  ownGoal: boolean;
+}): Promise<boolean> {
+  const { fixtureId, scorerId, assistId, ownGoal } = args;
   if (scorerId === assistId) return false;
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
@@ -64,5 +75,6 @@ async function sameSide(fixtureId: string, scorerId: string, assistId: string): 
   if (error) return false;
   const scorer = data.find((row) => row.player_id === scorerId);
   const assist = data.find((row) => row.player_id === assistId);
-  return Boolean(scorer && assist && scorer.team_id === assist.team_id);
+  if (!scorer || !assist) return false;
+  return ownGoal ? scorer.team_id !== assist.team_id : scorer.team_id === assist.team_id;
 }
