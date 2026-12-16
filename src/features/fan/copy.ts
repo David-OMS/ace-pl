@@ -1,6 +1,8 @@
 export const fanCopy = {
   brandPrimary: "ACE",
   brandAccent: "BALLERZ",
+  brandLeague: "LEAGUE",
+  brandFull: "ACE BALLERZ LEAGUE",
   nav: {
     home: "Home",
     league: "League",
