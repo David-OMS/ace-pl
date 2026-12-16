@@ -1,7 +1,8 @@
 export const adminCopy = {
-  brand: "ACE BALLERZ",
+  brand: "ACE BALLERZ LEAGUE",
   brandPrimary: "ACE",
   brandAccent: "BALLERZ",
+  brandLeague: "LEAGUE",
   tag: "ADMIN",
   nav: {
     home: "Home",
