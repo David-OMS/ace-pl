@@ -5,6 +5,7 @@ import { fanPublicCache } from "@/lib/cache/fan-public-cache";
 import { createPublicSupabaseClient } from "@/lib/supabase/public-client";
 
 import { calculateForm, type FormResult } from "../domain/calculate-form";
+import { sortFixturesChronologically } from "../domain/sort-fixtures-chronologically";
 import { buildStandingFixtures } from "./build-standing-fixtures";
 
 export type FormDisplayRow = {
@@ -24,10 +25,11 @@ async function readTournamentForm(tournamentId: string): Promise<FormDisplayRow[
     supabase.from("teams").select("id, name, color").eq("tournament_id", tournamentId),
     supabase
       .from("fixtures")
-      .select("id, home_team_id, away_team_id, status, walkover_winner_team_id, kickoff_time")
+      .select(
+        "id, home_team_id, away_team_id, status, walkover_winner_team_id, kickoff_time, game_days(played_on)",
+      )
       .eq("tournament_id", tournamentId)
-      .in("status", ["completed", "walkover"])
-      .order("kickoff_time", { ascending: true }),
+      .in("status", ["completed", "walkover"]),
     supabase
       .from("match_events")
       .select("fixture_id, event_type, player_id")
@@ -45,7 +47,7 @@ async function readTournamentForm(tournamentId: string): Promise<FormDisplayRow[
 
   const teamRows = teams.data ?? [];
   const standingFixtures = buildStandingFixtures(
-    fixtures.data ?? [],
+    sortFixturesChronologically(fixtures.data ?? []),
     events.data ?? [],
     participations.data ?? [],
   );
