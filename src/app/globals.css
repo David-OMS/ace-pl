@@ -18,8 +18,9 @@
     }
   }
 
+  /* Ink, not accent: lime on the light canvas and lime hero is ~1:1 and disappears. */
   :focus-visible {
-    outline: 2px solid var(--ace-accent);
+    outline: 3px solid var(--ace-ink);
     outline-offset: 2px;
   }
 }

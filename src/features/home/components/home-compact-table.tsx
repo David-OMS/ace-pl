@@ -14,8 +14,10 @@ import type { HomeTableRow } from "../queries/get-home-snapshot";
 
 type HomeCompactTableProps = { rows: readonly HomeTableRow[] };
 
+/** Phones drop GD and show the last 3 results so team names have room. */
 const ROW_GRID =
-  "grid grid-cols-[1.25rem_minmax(0,1fr)_1.5rem_2rem_2rem_5.75rem] items-center gap-1 px-3";
+  "grid grid-cols-[1.25rem_minmax(0,1fr)_1.5rem_2rem_3.25rem] items-center gap-1 px-3 sm:grid-cols-[1.25rem_minmax(0,1fr)_1.5rem_2rem_2rem_5.75rem]";
+const MOBILE_FORM_COUNT = 3;
 
 export function HomeCompactTable({ rows }: HomeCompactTableProps): React.JSX.Element | null {
   if (rows.length === 0) return null;
@@ -23,9 +25,9 @@ export function HomeCompactTable({ rows }: HomeCompactTableProps): React.JSX.Ele
   return (
     <section className="flex flex-col gap-2">
       <div className="flex items-end justify-between px-1">
-        <SoftNavLink href={FAN_LEAGUE_PATH} className="font-display text-2xl uppercase lg:text-3xl">
-          {homeCopy.table}
-        </SoftNavLink>
+        <h2 className="font-display text-2xl uppercase lg:text-3xl">
+          <SoftNavLink href={FAN_LEAGUE_PATH}>{homeCopy.table}</SoftNavLink>
+        </h2>
         <SoftNavLink href={FAN_LEAGUE_PATH} className="text-xs font-bold text-muted">
           {homeCopy.fullTable}
         </SoftNavLink>
@@ -51,7 +53,7 @@ function TableHeader(): React.JSX.Element {
       <span>{standingsCopy.columns.pos}</span>
       <span>{standingsCopy.columns.team}</span>
       <span className="text-center">{standingsCopy.columns.played}</span>
-      <span className="text-center">{standingsCopy.columns.goalDifference}</span>
+      <span className="hidden text-center sm:block">{standingsCopy.columns.goalDifference}</span>
       <span className="text-center">{standingsCopy.columns.points}</span>
       <span className="text-right">{homeCopy.form}</span>
     </SoftNavLink>
@@ -71,11 +73,14 @@ function CompactRow({ row }: { row: HomeTableRow }): React.JSX.Element {
           <span className="truncate text-sm font-bold">{row.teamName}</span>
         </span>
         <span className="text-center text-sm font-bold">{row.played}</span>
-        <span className="text-center text-sm font-bold">
+        <span className="hidden text-center text-sm font-bold sm:block">
           {formatGoalDifference(row.goalDifference)}
         </span>
         <span className="text-center font-display text-xl">{row.points}</span>
-        <span className="flex justify-end">
+        <span className="flex justify-end sm:hidden">
+          <FormDots results={row.form.slice(-MOBILE_FORM_COUNT)} teamId={row.teamId} />
+        </span>
+        <span className="hidden justify-end sm:flex">
           <FormDots results={row.form} teamId={row.teamId} />
         </span>
       </SoftNavLink>

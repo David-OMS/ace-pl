@@ -10,4 +10,5 @@ export const fanCopy = {
   },
   profile: "Profile",
   signIn: "Sign in",
+  skipToContent: "Skip to content",
 } as const;

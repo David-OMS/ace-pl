@@ -34,19 +34,25 @@ export function MotmPoll({ initial, sides }: MotmPollProps): React.JSX.Element {
     <section className="flex flex-col gap-2">
       <h2 className="px-1 font-display text-lg uppercase">{predictionCopy.motmTitle}</h2>
       <Card className="flex flex-col gap-3">
-        {showResults ? (
-          <MotmResults poll={poll} sides={sides} />
-        ) : (
-          <>
-            <p className="text-sm text-muted">{predictionCopy.motmPrompt}</p>
-            <div className="grid grid-cols-2 gap-3">
-              {sides.map((side) => (
-                <SideButtons key={side.teamName} side={side} pending={pending} onVote={vote} />
-              ))}
-            </div>
-          </>
-        )}
-        {failed ? <p className="text-xs text-muted">{predictionCopy.error}</p> : null}
+        <div aria-live="polite" aria-busy={pending} className="flex flex-col gap-3">
+          {showResults ? (
+            <MotmResults poll={poll} sides={sides} />
+          ) : (
+            <>
+              <p className="text-sm text-muted">{predictionCopy.motmPrompt}</p>
+              <div className="grid grid-cols-2 gap-3">
+                {sides.map((side) => (
+                  <SideButtons key={side.teamName} side={side} pending={pending} onVote={vote} />
+                ))}
+              </div>
+            </>
+          )}
+          {failed ? (
+            <p role="alert" className="text-xs text-muted">
+              {predictionCopy.error}
+            </p>
+          ) : null}
+        </div>
       </Card>
     </section>
   );

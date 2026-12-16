@@ -43,3 +43,16 @@
     }
   }
 }
+
+/* Reduced motion: bars appear at their final width with a short fade. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-poll-grow {
+    animation: poll-fade 0.2s ease-out both;
+  }
+
+  @keyframes poll-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

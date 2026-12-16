@@ -1,4 +1,4 @@
-import { crestInkForBackground } from "@/theme/crest-ink";
+import { textInkForBackground } from "@/theme/crest-ink";
 
 import { predictionCopy } from "../copy";
 import { toPercentages, totalVotes } from "../domain/tally-picks";
@@ -35,7 +35,7 @@ export function PredictionResultBars({
             style={{
               width: `${percent[pick]}%`,
               backgroundColor: colors[pick] ?? undefined,
-              color: colors[pick] ? crestInkForBackground(colors[pick]) : undefined,
+              color: colors[pick] ? textInkForBackground(colors[pick]) : undefined,
               animationDelay: `${index * 120}ms`,
             }}
           >

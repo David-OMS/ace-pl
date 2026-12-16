@@ -43,8 +43,9 @@ export function PredictionPoll({
   }
 
   // Results only appear once this browser has voted (or voting has closed).
+  // aria-live: screen readers hear the results once the vote buttons are replaced.
   const body = (
-    <>
+    <div aria-live="polite" aria-busy={pending} className="flex flex-col gap-2">
       {poll.myPick !== null || !poll.open ? (
         <PredictionResultBars poll={poll} labels={labels} colors={colors} compact={compact} />
       ) : (
@@ -57,10 +58,14 @@ export function PredictionPoll({
           onVote={vote}
         />
       )}
-      {failed ? <p className="text-xs text-muted">{predictionCopy.error}</p> : null}
-    </>
+      {failed ? (
+        <p role="alert" className="text-xs text-muted">
+          {predictionCopy.error}
+        </p>
+      ) : null}
+    </div>
   );
 
-  if (compact) return <div className="flex flex-col gap-2">{body}</div>;
+  if (compact) return body;
   return <Card className="flex flex-col gap-3">{body}</Card>;
 }

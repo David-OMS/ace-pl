@@ -1,5 +1,5 @@
 import type { PlayerPosition } from "@/config/player-positions";
-import { crestInkForBackground } from "@/theme/crest-ink";
+import { textInkForBackground } from "@/theme/crest-ink";
 import { PlayerAvatar } from "@/ui/player-avatar";
 import { Card } from "@/ui/card";
 
@@ -25,7 +25,7 @@ export function PlayerDetailHero({
   teamColor = null,
 }: PlayerDetailHeroProps): React.JSX.Element {
   const kit = teamColor
-    ? { backgroundColor: teamColor, color: crestInkForBackground(teamColor) }
+    ? { backgroundColor: teamColor, color: textInkForBackground(teamColor) }
     : {};
   return (
     <Card className="flex items-center gap-4 p-4" style={kit}>

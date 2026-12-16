@@ -1,4 +1,4 @@
-import { crestInkForBackground } from "@/theme/crest-ink";
+import { textInkForBackground } from "@/theme/crest-ink";
 
 import { predictionCopy } from "../copy";
 import { PREDICTION_PICKS, type PredictionPick } from "../types";
@@ -45,7 +45,7 @@ export function PredictionVoteButtons({
               onClick={() => onVote(pick)}
               className={`rounded-card border-2 border-line font-bold break-words transition-transform active:scale-95 disabled:opacity-60 ${fill ? "" : "bg-surface"} ${size}`}
               style={
-                fill ? { backgroundColor: fill, color: crestInkForBackground(fill) } : undefined
+                fill ? { backgroundColor: fill, color: textInkForBackground(fill) } : undefined
               }
             >
               {labels[pick]}
