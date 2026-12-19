@@ -32,3 +32,8 @@ export function textInkForBackground(hex: string): string {
   const withWhite = 1.05 / (luminance + 0.05);
   return withInk > withWhite ? "#0e0e0e" : "#ffffff";
 }
+
+/** True when dark ink reads best on this colour (used to pick dark or light UI chrome). */
+export function isLightBackground(hex: string): boolean {
+  return textInkForBackground(hex) !== "#ffffff";
+}
