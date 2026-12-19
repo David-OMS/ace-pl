@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 
-import { markWrappedSeen } from "../actions/mark-wrapped-seen";
 import { wrappedCopy as copy } from "../copy";
 import { WRAPPED_FROM_GATE_PATH } from "../routes";
 import type { WrappedGateIntro } from "../types";
@@ -15,21 +14,25 @@ import { WrappedPhoto } from "./wrapped-photo";
 const CTA =
   "flex min-h-[52px] items-center justify-center gap-2 border-2 border-line text-base font-bold";
 
-/** Full-screen Wrapped intro shown over the home page until it's started or skipped. */
+/**
+ * Lives for one page load: a fresh open or refresh shows the intro again, but tapping
+ * Home while already browsing doesn't. Only ever set in the browser (event handlers).
+ */
+let dismissedThisLoad = false;
+
+/** Full-screen Wrapped intro shown over the home page each time the site is opened. */
 export function WrappedGate({ intro }: { intro: WrappedGateIntro }): React.JSX.Element | null {
-  const [open, setOpen] = useState(true);
-  const [pending, startTransition] = useTransition();
+  const [open, setOpen] = useState(() => !dismissedThisLoad);
   const router = useRouter();
   if (!open) return null;
   const skip = () => {
+    dismissedThisLoad = true;
     setOpen(false);
-    startTransition(() => markWrappedSeen());
   };
-  const start = () =>
-    startTransition(async () => {
-      await markWrappedSeen();
-      router.push(WRAPPED_FROM_GATE_PATH);
-    });
+  const start = () => {
+    dismissedThisLoad = true;
+    router.push(WRAPPED_FROM_GATE_PATH);
+  };
   return (
     <div
       role="dialog"
@@ -50,7 +53,7 @@ export function WrappedGate({ intro }: { intro: WrappedGateIntro }): React.JSX.E
           </button>
         </div>
         <GateHello intro={intro} />
-        <GateActions intro={intro} pending={pending} actions={{ start, skip }} />
+        <GateActions intro={intro} actions={{ start, skip }} />
       </div>
     </div>
   );
@@ -81,18 +84,12 @@ function GateHello({ intro }: { intro: WrappedGateIntro }): React.JSX.Element {
 
 function GateActions(props: {
   intro: WrappedGateIntro;
-  pending: boolean;
   actions: { start: () => void; skip: () => void };
 }): React.JSX.Element {
-  const { intro, pending, actions } = props;
+  const { intro, actions } = props;
   return (
     <>
-      <button
-        type="button"
-        onClick={actions.start}
-        disabled={pending}
-        className={`${CTA} bg-hero text-accent`}
-      >
+      <button type="button" onClick={actions.start} className={`${CTA} bg-hero text-accent`}>
         {intro.signInHref ? copy.gate.startVisitor : copy.gate.start} <span aria-hidden>→</span>
       </button>
       {intro.signInHref ? (

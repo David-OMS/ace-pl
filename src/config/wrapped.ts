@@ -4,9 +4,6 @@ export const WRAPPED = {
   enabled: true,
   seasonLabel: "2026",
   path: "/wrapped",
-  /** Set once a visitor starts or skips Wrapped, so it only takes over the first open. */
-  seenCookie: "abl_wrapped_2026_seen",
-  seenMaxAgeSeconds: 60 * 60 * 24 * 365,
   /** How many players the "Pick any baller" slide suggests after your own card. */
   recommendedCount: 6,
 } as const;

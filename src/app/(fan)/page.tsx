@@ -3,7 +3,7 @@ import { buildSignInHref, getCurrentUser, type CurrentUser } from "@/features/au
 import { getHomeSnapshot, HomeScreen } from "@/features/home";
 import { loadFixturePolls, readVoterId } from "@/features/predictions/server";
 import { WRAPPED_PATH, WrappedGate, WrappedHomeBanner } from "@/features/wrapped";
-import { buildGateIntro, hasSeenWrapped, loadWrapped } from "@/features/wrapped/server";
+import { buildGateIntro, loadWrapped } from "@/features/wrapped/server";
 
 export default async function HomePage(): Promise<React.JSX.Element> {
   const user = await getCurrentUser();
@@ -23,18 +23,16 @@ export default async function HomePage(): Promise<React.JSX.Element> {
   );
 }
 
-/** Season recap: full-screen on the first open, then a banner at the top of home. */
+/** Season recap: full-screen every time the site is opened, plus a banner at the top of home. */
 async function WrappedEntry({ user }: { user: CurrentUser | null }) {
   if (!WRAPPED.enabled) return null;
-  const [wrapped, seen] = await Promise.all([loadWrapped(user), hasSeenWrapped()]);
+  const wrapped = await loadWrapped(user);
   if (!wrapped) return null;
   const signInHref = user ? null : buildSignInHref(WRAPPED_PATH);
   return (
     <>
       <WrappedHomeBanner signedIn={user !== null} />
-      {seen ? null : (
-        <WrappedGate intro={buildGateIntro(wrapped.season, wrapped.viewer, signInHref)} />
-      )}
+      <WrappedGate intro={buildGateIntro(wrapped.season, wrapped.viewer, signInHref)} />
     </>
   );
 }
