@@ -303,6 +303,18 @@ isOneToOne: false
                     "created_at"?: string,"fixture_id"?: string,"id"?: string,"player_id"?: string,"voter_id"?: string
                   }
                   Relationships: []
+},"tots_votes": {
+                  Row: {
+                    "created_at": string,"formation": string,"player_ids": string[],"tournament_id": string,"updated_at": string,"voter_player_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"formation": string,"player_ids": string[],"tournament_id": string,"updated_at"?: string,"voter_player_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"formation"?: string,"player_ids"?: string[],"tournament_id"?: string,"updated_at"?: string,"voter_player_id"?: string
+                  }
+                  Relationships: []
 },"fixture_predictions": {
                   Row: {
                     "created_at": string,"fixture_id": string,"id": string,"pick": string,"voter_id": string

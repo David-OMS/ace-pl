@@ -8,6 +8,8 @@ type DeadlineCountdownProps = {
   deadlineMs: number;
   /** Server clock at render, so the first paint matches hydration. */
   initialNowMs: number;
+  /** Screen-reader label; defaults to the fantasy deadline. */
+  ariaLabel?: string;
 };
 
 const UNITS = [
@@ -21,6 +23,7 @@ const UNITS = [
 export function DeadlineCountdown({
   deadlineMs,
   initialNowMs,
+  ariaLabel = homeCopy.countdown.aria,
 }: DeadlineCountdownProps): React.JSX.Element {
   const [nowMs, setNowMs] = useState(initialNowMs);
   useEffect(() => {
@@ -30,7 +33,7 @@ export function DeadlineCountdown({
 
   const left = Math.max(0, deadlineMs - nowMs);
   return (
-    <div className="grid grid-cols-4 gap-2" role="timer" aria-label={homeCopy.countdown.aria}>
+    <div className="grid grid-cols-4 gap-2" role="timer" aria-label={ariaLabel}>
       {UNITS.map((unit) => {
         const value = Math.floor(left / unit.ms) % unit.mod;
         return (

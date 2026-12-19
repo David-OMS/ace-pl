@@ -2,6 +2,8 @@ import { WRAPPED } from "@/config/wrapped";
 import { buildSignInHref, getCurrentUser, type CurrentUser } from "@/features/auth";
 import { getHomeSnapshot, HomeScreen } from "@/features/home";
 import { loadFixturePolls, readVoterId } from "@/features/predictions/server";
+import { TotsHomeSection } from "@/features/tots-vote";
+import { loadTotsVote } from "@/features/tots-vote/server";
 import { WRAPPED_PATH, WrappedGate, WrappedHomeBanner } from "@/features/wrapped";
 import { buildGateIntro, loadWrapped } from "@/features/wrapped/server";
 
@@ -15,9 +17,11 @@ export default async function HomePage(): Promise<React.JSX.Element> {
   );
   // eslint-disable-next-line react-hooks/purity -- server request clock
   const nowMs = Date.now();
+  const tots = await loadTotsVote(user, nowMs);
   return (
     <>
       <WrappedEntry user={user} />
+      {tots ? <TotsHomeSection state={tots} nowMs={nowMs} /> : null}
       <HomeScreen snapshot={snapshot} polls={polls} nowMs={nowMs} />
     </>
   );
