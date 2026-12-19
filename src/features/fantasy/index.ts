@@ -16,6 +16,7 @@ export { FantasyLeaderboardScreen } from "./components/fantasy-leaderboard-scree
 export { FantasyRanksAdminScreen } from "./components/fantasy-ranks-admin-screen";
 export { FantasyTeamScreen } from "./components/fantasy-team-screen";
 export { FantasyShareCard } from "./components/fantasy-share-card";
+export { ShareKitShirt } from "./components/share-kit-shirt";
 export { FantasyTransferMonitor } from "./components/fantasy-transfer-monitor";
 export { FantasyTheme } from "./components/fantasy-theme";
 export { FantasyTransfersScreen } from "./components/fantasy-transfers-screen";
